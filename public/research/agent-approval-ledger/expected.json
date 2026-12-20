@@ -1,0 +1,10 @@
+{
+  "baselineCoveragePct": 37.5,
+  "baselineVisible": 3,
+  "fixture": "hypothetical-ecommerce-agent-decisions-v1",
+  "humanComprehensionMeasured": false,
+  "ledgerCoveragePct": 100.0,
+  "ledgerVisible": 8,
+  "requiredHolds": 4,
+  "totalDecisions": 8
+}
