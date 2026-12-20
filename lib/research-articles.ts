@@ -45,6 +45,7 @@ import { article as a25 } from '@/lib/analysis/articles/2026-ecommerce-archive-y
 
 import { article as a26 } from '@/lib/analysis/articles/ebay-insertion-fee-250-listings-2026'
 import { article as a27 } from '@/lib/analysis/articles/ai-in-ecommerce-2026-agentic-commerce-archive-study'
+import { article as a28 } from '@/lib/analysis/articles/ai-agent-approval-decision-ledger-test'
 
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
@@ -76,4 +77,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a25,
   a26,
   a27,
+  a28,
 ]
