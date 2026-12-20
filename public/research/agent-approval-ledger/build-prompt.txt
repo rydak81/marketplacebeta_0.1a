@@ -1,0 +1,14 @@
+Build a private ecommerce-agent approval ledger. Do not upload real catalog, customer or order data to an unapproved service.
+
+Input: one JSON object per proposed action with action_id, entity_id, field, prior_value, proposed_value, alternatives_considered, evidence_refs, evidence_state (complete, missing or conflict), consequence, reversible, and requested_action.
+
+Rules:
+1. Render the proposed value beside the prior value and alternatives.
+2. Explain the decision in one sentence and list the evidence references used.
+3. If evidence_state is missing or conflict, return HOLD. Never replace missing evidence with zero or an invented fact.
+4. Require explicit approval for price, inventory, compatibility, policy, refund or spend changes.
+5. Save the input snapshot, decision, reviewer response, timestamp and final outcome.
+6. Return aggregate counts only: proposed, approved, held, rejected and later reversed.
+
+Acceptance test: run fixture.json through check.py. The known-answer result is expected.json. This validates field visibility and hold routing only; it does not measure reviewer comprehension, accuracy, sales or profit.
+
