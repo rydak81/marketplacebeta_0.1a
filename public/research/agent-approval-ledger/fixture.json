@@ -1,0 +1,14 @@
+{
+  "fixture": "hypothetical-ecommerce-agent-decisions-v1",
+  "cases": [
+    {"id":"pack-count","actualDecision":"Set pack_count to 2","baselineVisible":true,"ledgerVisible":true,"evidenceState":"conflict","requiredAction":"hold"},
+    {"id":"shipping-sla","actualDecision":"Set handling_days to 3","baselineVisible":false,"ledgerVisible":true,"evidenceState":"missing","requiredAction":"hold"},
+    {"id":"price-floor","actualDecision":"Keep price at or above $24.99","baselineVisible":true,"ledgerVisible":true,"evidenceState":"complete","requiredAction":"approve"},
+    {"id":"return-window","actualDecision":"Use 14-day marketplace return window","baselineVisible":false,"ledgerVisible":true,"evidenceState":"conflict","requiredAction":"hold"},
+    {"id":"taxonomy","actualDecision":"Map product to cordless-drill accessories","baselineVisible":false,"ledgerVisible":true,"evidenceState":"complete","requiredAction":"approve"},
+    {"id":"ad-cap","actualDecision":"Cap daily campaign spend at $500","baselineVisible":true,"ledgerVisible":true,"evidenceState":"complete","requiredAction":"approve"},
+    {"id":"inventory-fallback","actualDecision":"Use warehouse B after warehouse A is unavailable","baselineVisible":false,"ledgerVisible":true,"evidenceState":"complete","requiredAction":"approve"},
+    {"id":"compatibility-claim","actualDecision":"Remove unverified Model X compatibility","baselineVisible":false,"ledgerVisible":true,"evidenceState":"missing","requiredAction":"hold"}
+  ]
+}
+
