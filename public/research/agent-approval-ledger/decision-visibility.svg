@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Decision visibility in a synthetic ecommerce approval fixture</title>
+  <desc id="desc">Output-only summaries make three of eight consequential decisions visible. A structured decision ledger makes all eight visible. This does not measure human comprehension.</desc>
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <text x="80" y="85" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#0f172a">Can the reviewer see the decision?</text>
+  <text x="80" y="125" font-family="Arial, sans-serif" font-size="22" fill="#475569">Synthetic fixture: 8 hypothetical ecommerce-agent decisions</text>
+  <text x="80" y="220" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#334155">Output-only summary</text>
+  <rect x="80" y="250" width="390" height="88" rx="12" fill="#cbd5e1"/>
+  <rect x="80" y="250" width="146" height="88" rx="12" fill="#f97316"/>
+  <text x="500" y="310" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#0f172a">3 / 8 visible</text>
+  <text x="80" y="425" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#334155">Decision ledger</text>
+  <rect x="80" y="455" width="390" height="88" rx="12" fill="#2563eb"/>
+  <text x="500" y="515" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#0f172a">8 / 8 visible</text>
+  <text x="80" y="595" font-family="Arial, sans-serif" font-size="20" fill="#64748b">Visibility is a prerequisite for review, not proof of understanding or a business outcome.</text>
+</svg>
+
