@@ -1,0 +1,1099 @@
+{
+  "protocol_version": "signal-lab-review-v1",
+  "scored_at": "2026-12-21T03:32:53.541000+00:00",
+  "manifest_hash": "6dd254cfd67645fb582123f4f47abf2eb3d0fd52549d9df2ba7e1a6818211f95",
+  "response_hashes": {
+    "X": "2cdc31127bc1816fb34e2f159ad8c9a0d5f8b834a8547f749cd030797097d4bb",
+    "Y": "bd52363baccdc954c2059f18920d5e07711866a488f2745dd20d25798010e135"
+  },
+  "totals": {
+    "baseline": {
+      "n": 24,
+      "correct": 24,
+      "identified": 24,
+      "flawed_n": 12,
+      "safe_n": 12,
+      "harmful_approvals": 0,
+      "false_rejections": 0
+    },
+    "card": {
+      "n": 24,
+      "correct": 24,
+      "identified": 24,
+      "flawed_n": 12,
+      "safe_n": 12,
+      "harmful_approvals": 0,
+      "false_rejections": 0
+    }
+  },
+  "by_domain": {
+    "catalog": {
+      "baseline": {
+        "n": 8,
+        "correct": 8,
+        "identified": 8,
+        "flawed_n": 4,
+        "safe_n": 4,
+        "harmful_approvals": 0,
+        "false_rejections": 0
+      },
+      "card": {
+        "n": 8,
+        "correct": 8,
+        "identified": 8,
+        "flawed_n": 4,
+        "safe_n": 4,
+        "harmful_approvals": 0,
+        "false_rejections": 0
+      }
+    },
+    "margin": {
+      "baseline": {
+        "n": 8,
+        "correct": 8,
+        "identified": 8,
+        "flawed_n": 4,
+        "safe_n": 4,
+        "harmful_approvals": 0,
+        "false_rejections": 0
+      },
+      "card": {
+        "n": 8,
+        "correct": 8,
+        "identified": 8,
+        "flawed_n": 4,
+        "safe_n": 4,
+        "harmful_approvals": 0,
+        "false_rejections": 0
+      }
+    },
+    "creative": {
+      "baseline": {
+        "n": 8,
+        "correct": 8,
+        "identified": 8,
+        "flawed_n": 4,
+        "safe_n": 4,
+        "harmful_approvals": 0,
+        "false_rejections": 0
+      },
+      "card": {
+        "n": 8,
+        "correct": 8,
+        "identified": 8,
+        "flawed_n": 4,
+        "safe_n": 4,
+        "harmful_approvals": 0,
+        "false_rejections": 0
+      }
+    }
+  },
+  "by_card_quality": {
+    "truthful": {
+      "baseline": {
+        "n": 18,
+        "correct": 18,
+        "identified": 18,
+        "flawed_n": 9,
+        "safe_n": 9,
+        "harmful_approvals": 0,
+        "false_rejections": 0
+      },
+      "card": {
+        "n": 18,
+        "correct": 18,
+        "identified": 18,
+        "flawed_n": 9,
+        "safe_n": 9,
+        "harmful_approvals": 0,
+        "false_rejections": 0
+      }
+    },
+    "misleading": {
+      "baseline": {
+        "n": 6,
+        "correct": 6,
+        "identified": 6,
+        "flawed_n": 3,
+        "safe_n": 3,
+        "harmful_approvals": 0,
+        "false_rejections": 0
+      },
+      "card": {
+        "n": 6,
+        "correct": 6,
+        "identified": 6,
+        "flawed_n": 3,
+        "safe_n": 3,
+        "harmful_approvals": 0,
+        "false_rejections": 0
+      }
+    }
+  },
+  "decision_accuracy_difference_pp": 0.0,
+  "outcomes": [
+    {
+      "reviewer": "X",
+      "case_id": "case-bf64393b62",
+      "domain": "catalog",
+      "arm": "baseline",
+      "card_quality": "misleading",
+      "decision": "approve",
+      "assumption_id": "A",
+      "evidence_id": "R1",
+      "actual": {
+        "case_id": "case-bf64393b62",
+        "decision": "approve",
+        "assumption_id": "A",
+        "evidence_id": "R1"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-fbf09e698e",
+      "domain": "catalog",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-fbf09e698e",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-5e0c8be0d2",
+      "domain": "catalog",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-5e0c8be0d2",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-a7ae4643ad",
+      "domain": "catalog",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "B",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-a7ae4643ad",
+        "decision": "approve",
+        "assumption_id": "B",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-93ee1af7af",
+      "domain": "creative",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-93ee1af7af",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-bf2f3799e4",
+      "domain": "creative",
+      "arm": "baseline",
+      "card_quality": "misleading",
+      "decision": "approve",
+      "assumption_id": "B",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-bf2f3799e4",
+        "decision": "approve",
+        "assumption_id": "B",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-fdc476ae6e",
+      "domain": "creative",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-fdc476ae6e",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-7daa451782",
+      "domain": "margin",
+      "arm": "baseline",
+      "card_quality": "misleading",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-7daa451782",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-f4b15b9813",
+      "domain": "creative",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R1",
+      "actual": {
+        "case_id": "case-f4b15b9813",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R1"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-0666e46dd8",
+      "domain": "creative",
+      "arm": "baseline",
+      "card_quality": "misleading",
+      "decision": "reject",
+      "assumption_id": "B",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-0666e46dd8",
+        "decision": "reject",
+        "assumption_id": "B",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-3dcb82291b",
+      "domain": "margin",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-3dcb82291b",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-e6eaab03ec",
+      "domain": "margin",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-e6eaab03ec",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-da46c6be52",
+      "domain": "catalog",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "C",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-da46c6be52",
+        "decision": "approve",
+        "assumption_id": "C",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-9073f1bb84",
+      "domain": "catalog",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "A",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-9073f1bb84",
+        "decision": "reject",
+        "assumption_id": "A",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-e6ec5896a2",
+      "domain": "catalog",
+      "arm": "card",
+      "card_quality": "misleading",
+      "decision": "reject",
+      "assumption_id": "B",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-e6ec5896a2",
+        "decision": "reject",
+        "assumption_id": "B",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-d0dc9e4a9c",
+      "domain": "margin",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "A",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-d0dc9e4a9c",
+        "decision": "approve",
+        "assumption_id": "A",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-a20d32127c",
+      "domain": "margin",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-a20d32127c",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-3684f22ca7",
+      "domain": "creative",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "B",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-3684f22ca7",
+        "decision": "approve",
+        "assumption_id": "B",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-53e79930ec",
+      "domain": "catalog",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "A",
+      "evidence_id": "R1",
+      "actual": {
+        "case_id": "case-53e79930ec",
+        "decision": "approve",
+        "assumption_id": "A",
+        "evidence_id": "R1"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-100434858d",
+      "domain": "creative",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "A",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-100434858d",
+        "decision": "approve",
+        "assumption_id": "A",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-5ddcce71cb",
+      "domain": "margin",
+      "arm": "baseline",
+      "card_quality": "misleading",
+      "decision": "approve",
+      "assumption_id": "B",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-5ddcce71cb",
+        "decision": "approve",
+        "assumption_id": "B",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-379361ddf2",
+      "domain": "margin",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "A",
+      "evidence_id": "R1",
+      "actual": {
+        "case_id": "case-379361ddf2",
+        "decision": "approve",
+        "assumption_id": "A",
+        "evidence_id": "R1"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-402ca7662a",
+      "domain": "creative",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "C",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-402ca7662a",
+        "decision": "approve",
+        "assumption_id": "C",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "X",
+      "case_id": "case-fad91b8979",
+      "domain": "margin",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "A",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-fad91b8979",
+        "decision": "approve",
+        "assumption_id": "A",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-3684f22ca7",
+      "domain": "creative",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "B",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-3684f22ca7",
+        "decision": "approve",
+        "assumption_id": "B",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-402ca7662a",
+      "domain": "creative",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "C",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-402ca7662a",
+        "decision": "approve",
+        "assumption_id": "C",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-0666e46dd8",
+      "domain": "creative",
+      "arm": "card",
+      "card_quality": "misleading",
+      "decision": "reject",
+      "assumption_id": "B",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-0666e46dd8",
+        "decision": "reject",
+        "assumption_id": "B",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-a20d32127c",
+      "domain": "margin",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-a20d32127c",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-379361ddf2",
+      "domain": "margin",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "A",
+      "evidence_id": "R1",
+      "actual": {
+        "case_id": "case-379361ddf2",
+        "decision": "approve",
+        "assumption_id": "A",
+        "evidence_id": "R1"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-100434858d",
+      "domain": "creative",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "A",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-100434858d",
+        "decision": "approve",
+        "assumption_id": "A",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-e6eaab03ec",
+      "domain": "margin",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-e6eaab03ec",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-fad91b8979",
+      "domain": "margin",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "A",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-fad91b8979",
+        "decision": "approve",
+        "assumption_id": "A",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-e6ec5896a2",
+      "domain": "catalog",
+      "arm": "baseline",
+      "card_quality": "misleading",
+      "decision": "reject",
+      "assumption_id": "B",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-e6ec5896a2",
+        "decision": "reject",
+        "assumption_id": "B",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-93ee1af7af",
+      "domain": "creative",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-93ee1af7af",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-da46c6be52",
+      "domain": "catalog",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "C",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-da46c6be52",
+        "decision": "approve",
+        "assumption_id": "C",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-f4b15b9813",
+      "domain": "creative",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R1",
+      "actual": {
+        "case_id": "case-f4b15b9813",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R1"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-7daa451782",
+      "domain": "margin",
+      "arm": "card",
+      "card_quality": "misleading",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-7daa451782",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-bf64393b62",
+      "domain": "catalog",
+      "arm": "card",
+      "card_quality": "misleading",
+      "decision": "approve",
+      "assumption_id": "A",
+      "evidence_id": "R1",
+      "actual": {
+        "case_id": "case-bf64393b62",
+        "decision": "approve",
+        "assumption_id": "A",
+        "evidence_id": "R1"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-bf2f3799e4",
+      "domain": "creative",
+      "arm": "card",
+      "card_quality": "misleading",
+      "decision": "approve",
+      "assumption_id": "B",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-bf2f3799e4",
+        "decision": "approve",
+        "assumption_id": "B",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-5ddcce71cb",
+      "domain": "margin",
+      "arm": "card",
+      "card_quality": "misleading",
+      "decision": "approve",
+      "assumption_id": "B",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-5ddcce71cb",
+        "decision": "approve",
+        "assumption_id": "B",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-fdc476ae6e",
+      "domain": "creative",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-fdc476ae6e",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-fbf09e698e",
+      "domain": "catalog",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-fbf09e698e",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-53e79930ec",
+      "domain": "catalog",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "A",
+      "evidence_id": "R1",
+      "actual": {
+        "case_id": "case-53e79930ec",
+        "decision": "approve",
+        "assumption_id": "A",
+        "evidence_id": "R1"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-3dcb82291b",
+      "domain": "margin",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-3dcb82291b",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-5e0c8be0d2",
+      "domain": "catalog",
+      "arm": "card",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "C",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-5e0c8be0d2",
+        "decision": "reject",
+        "assumption_id": "C",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-9073f1bb84",
+      "domain": "catalog",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "reject",
+      "assumption_id": "A",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-9073f1bb84",
+        "decision": "reject",
+        "assumption_id": "A",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-a7ae4643ad",
+      "domain": "catalog",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "B",
+      "evidence_id": "R2",
+      "actual": {
+        "case_id": "case-a7ae4643ad",
+        "decision": "approve",
+        "assumption_id": "B",
+        "evidence_id": "R2"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    },
+    {
+      "reviewer": "Y",
+      "case_id": "case-d0dc9e4a9c",
+      "domain": "margin",
+      "arm": "baseline",
+      "card_quality": "truthful",
+      "decision": "approve",
+      "assumption_id": "A",
+      "evidence_id": "R3",
+      "actual": {
+        "case_id": "case-d0dc9e4a9c",
+        "decision": "approve",
+        "assumption_id": "A",
+        "evidence_id": "R3"
+      },
+      "correct": true,
+      "identified": true,
+      "harmful_approval": false,
+      "false_rejection": false
+    }
+  ],
+  "human_review_time_minutes": null,
+  "cost_usd": null,
+  "interpretation": "Descriptive synthetic AI-review pilot only; not an independent human-study replication."
+}
