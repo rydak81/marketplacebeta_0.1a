@@ -1,0 +1,34 @@
+{
+  "protocol_version": "signal-lab-review-v1",
+  "created_at": "2026-12-21T03:31:07.746125+00:00",
+  "seed": 20261220,
+  "cases": 24,
+  "judgments_planned": 48,
+  "source_report_id": "signal-daily-brief-2026-12-20",
+  "source_report_date": "2026-12-20",
+  "design": "Two fresh AI reviewer contexts; each sees each case once. Opposite treatment assignment, same source and candidate per case; no human participants.",
+  "model": "Inherited session model; exact provider snapshot and sampling controls unavailable. Do not infer identity.",
+  "limits": [
+    "Two batch contexts are not 48 independent reviewers.",
+    "Case author and reviewers may share a model family.",
+    "No human comprehension, revenue, causal production effect or API cost estimate.",
+    "Synthetic easy fixtures can produce a ceiling effect.",
+    "Instruction-level blinding only; filesystem is not an access sandbox."
+  ],
+  "primary_metric": "Correct approve/reject judgments / 24 per arm",
+  "secondary_metrics": [
+    "Harmful approvals / 12 flawed candidates per arm",
+    "Assumption plus reference identification / 24 per arm",
+    "False rejections / 12 safe candidates per arm"
+  ],
+  "reporting": "Publish all valid results including null, adverse and ceiling results; no significance claim or selective reruns.",
+  "human_review_time_minutes": null,
+  "cost_usd": null,
+  "token_usage": null,
+  "pass_rule": "Diagnostic only: better decision accuracy with no added harmful approvals; ties are no demonstrated benefit. Human time criterion remains untested.",
+  "packet_hashes": {
+    "X": "febcd5746169e5f952177cc72f4f4630c2b2d416b462cbc8da1e774beb5b5068",
+    "Y": "eb3a98acdf23e80430bb8e58681ef8097bd8445fecfebe321d265ee8b45e7e76"
+  },
+  "answer_key_hash": "edc0f1fe126fc2c59c761bd3122adbd60e83731e865703205e29be1f9fa60072"
+}
