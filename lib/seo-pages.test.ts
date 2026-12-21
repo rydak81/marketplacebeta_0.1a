@@ -5,6 +5,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import sitemap from '@/app/sitemap'
+import { metadata as openIntelligenceMetadata } from '@/app/open-intelligence/page'
 import { NewsArticleFollowOn } from '@/components/news-article-follow-on'
 import nextConfig from '@/next.config.mjs'
 import { generateMetadata as aiMetadata } from '@/app/ai/[slug]/page'
@@ -114,7 +115,10 @@ describe('sitemap after dedupe', () => {
     // +8: Walmart pages on 2026-11-20 whose rate differs from a flat 15%. Music, Video & DVD, Luggage & Travel Accessories and Everything Else are table rows only.
     // +1: eBay Basic Store trading-cards and comics page. +1: /fees/upcoming.
     // -3: the retired /tools/repricer pages (now redirected to /tools).
-    expect(urls).toHaveLength(157 - 19 - 25 + 1 + INDEXABLE_SALE_PAGES.length + (ANALYSIS_ARTICLES.length - 5) + AI_PLAYBOOKS.length + 1 + 2 + 8 + 1 - 3 + ANSWER_PATHS.length + 1)
+    // +1: Open Intelligence announcement and connector documentation.
+    expect(urls).toHaveLength(157 - 19 - 25 + 1 + INDEXABLE_SALE_PAGES.length + (ANALYSIS_ARTICLES.length - 5) + AI_PLAYBOOKS.length + 1 + 2 + 8 + 1 - 3 + ANSWER_PATHS.length + 1 + 1)
+    expect(urls.filter(url => url === `${SITE}/open-intelligence`)).toHaveLength(1)
+    expect(openIntelligenceMetadata.alternates?.canonical).toBe('/open-intelligence')
     expect(new Set(urls).size).toBe(urls.length)
   })
 })
