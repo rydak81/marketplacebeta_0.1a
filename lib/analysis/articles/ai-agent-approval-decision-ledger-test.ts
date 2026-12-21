@@ -7,7 +7,7 @@ export const article: AnalysisArticle = {
   headline: 'If a reviewer cannot name the agent’s decision, approval is only a click',
   dek: 'OpenAI researchers correctly identified 51% of attempted, highest-importance agent decisions in a retrospective study. We translate that warning into a reproducible ecommerce approval-ledger test.',
   publishedOn: '2026-12-20',
-  updatedOn: '2026-12-20',
+  updatedOn: '2026-12-21',
   author: 'MarketplaceBeta Research',
   reviewMode: 'automated',
   readTime: '8 min',
@@ -86,6 +86,14 @@ export const article: AnalysisArticle = {
         'Download the [build prompt](/research/agent-approval-ledger/build-prompt.txt), [hypothetical fixture](/research/agent-approval-ledger/fixture.json), [checker](/research/agent-approval-ledger/check.py) and [known-answer output](/research/agent-approval-ledger/expected.json). First reproduce eight visible ledger decisions and four holds. Then create ten to twenty sanitized cases from one workflow, including straightforward actions, missing evidence and plausible conflicts.',
         'Ask reviewers to identify the proposed change, the decisive evidence and the correct hold or approval state before showing the answer. Record attempted, correct, unsure and skipped responses separately. Compare the same reviewers and cases with the existing interface and the ledger interface; randomize order if the sample permits. Do not use approval rate as the comprehension measure.',
         'Keep the pilot offline. An acceptable result needs a predeclared threshold for consequential cases, zero approvals on known missing/conflicting evidence, and review time that fits the operating window. Even a passing pilot does not authorize autonomous production changes; it establishes that the review interface is testable.'
+      ]
+    },
+    {
+      id: 'pilot-result',
+      title: 'The first pilot found a ceiling, not a benefit',
+      paragraphs: [
+        'The proposed test has now run on 24 fictional ecommerce cases. Both AI review conditions made 24 correct decisions out of 24, including all six cases with deliberately misleading decision cards. The zero-point difference does not show that cards are ineffective; it shows that this first acceptance set was too easy to distinguish the workflows.',
+        'Read the [full counter-result and reproducible evidence](/intelligence/analysis/ai-review-card-pilot-ceiling-result). The follow-up adds a harder acceptance-set template with safe, defective, and insufficient-evidence cohorts rather than treating a perfect score as deployment proof.'
       ]
     },
     {
