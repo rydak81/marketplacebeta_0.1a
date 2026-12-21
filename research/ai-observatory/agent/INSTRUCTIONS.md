@@ -41,3 +41,7 @@ Return the strongest supported finding, what changed in the database, source cov
 ## Success definition
 
 An expanding reproducible evidence library; fewer unsupported claims; timely corrections; useful decisions; qualified readers, subscribers and business inquiries. Reach is a measured outcome, never a promise. High content volume is not success by itself.
+
+## Research product standard and experiment routing (2026-12-20)
+
+Follow the four-part research standard in [RESEARCH-METHOD.md](../docs/RESEARCH-METHOD.md#research-product-standard--evidence-to-reusable-operator-tools-v1-2026-12-20). For eligible substantial original research, frame an operator decision and a falsifiable experiment proposal with control/baseline, data availability, evidence type, success criteria, feasible no-cost execution, candidate visual, public-safe reproducibility package and practical tool. Check existing studies and artifacts first. Route untested bounded proposals to Signal Lab via the existing private brief, link its completed studies when available and preserve the original claim and cutoff. Never imply a proposed test ran. Include explicit pending/blocked/not-applicable reasons rather than manufacturing results. A short timely fact report can remain useful without an experiment. Signal remains a private evidence and draft desk; publication authorization is unchanged.

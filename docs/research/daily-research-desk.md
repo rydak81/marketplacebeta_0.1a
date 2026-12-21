@@ -70,3 +70,16 @@ Signal adds a separate, private AI evidence library in the existing MarketplaceB
 Start with a decision a named operator can make. Put an accessible figure beside the claim it explains, with units, dates, a caption and inspectable aggregate values. Test a proposed workflow on a synthetic fixture or a permitted observed cohort. Report the actual result and the boundary of the inference once in the methods. Use the existing editorial attribution.
 
 For an automation story, give the reader a copyable prompt, the minimum input fields, a known-answer test, and a concrete first pilot. Include an example of missing or conflicting data and what the agent should do with it. Link machine-readable results to the canonical report and retain an executable reference when it makes the result reproducible. Evaluate operational performance before drawing conclusions about profit.
+
+## MarketplaceBeta research package release checklist (2026-12-20)
+
+Apply the [research product standard](../../research/ai-observatory/docs/RESEARCH-METHOD.md#research-product-standard--evidence-to-reusable-operator-tools-v1-2026-12-20) to substantial MarketplaceBeta original research, in addition to all existing editorial checks. Prefer a canonical research article plus connected companion/tool when material warrants it. Check completed Signal Lab runs and prior articles first. For each package verify:
+
+- [ ] Executed experiment/simulation or explicit reason it is proposed, blocked or inapplicable; assumptions and evidence type visible.
+- [ ] Meaningful accessible visualization or justified exception; values reproduce the reported results and retain units, limitations and labels.
+- [ ] Public-safe versioned download candidate with method/config, data/results, runnable code or instructions, expected output, rights and citation notes; actual link/file verified in deployment QA.
+- [ ] Useful operator artifact with inputs, steps, decision/hold gates, example and measurable success criterion.
+- [ ] Stable study ID and evidence links, source verification, privacy/license review, reproducible numbers, no unsupported model, seller or economic claims; maintain existing disclosure and correction policy.
+- [ ] Component status recorded, meaningful exceptions explained; mobile and accessible presentation tested. Do not fabricate a simulation to fill an article quota.
+
+Keep private artifacts private until cleared; the daily desk publishes only within existing authorized content scope. New infrastructure, production integrations, external data sharing or unapproved legal templates require separate review. Apply existing PR, test, build and live-link gates. Issue #276 is the exemplar for a technical proof + operational business companion + QA kit, not permission to publish its unreviewed materials.

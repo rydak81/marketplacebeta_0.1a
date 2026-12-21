@@ -124,3 +124,9 @@ as prominently as supporting ones. Do not tune the test to strengthen an article
 Future deliverable: source finding → executable protocol → actual results →
 limits → a practical test readers can reproduce. Notify Ryan for a new verified
 result or material blocker; otherwise keep repeated no-change checks quiet.
+
+## Required research package and handoff (2026-12-20)
+
+Apply the four-part [Research product standard](../docs/RESEARCH-METHOD.md#research-product-standard--evidence-to-reusable-operator-tools-v1-2026-12-20) to each eligible study. Before execution select the comparative visual and operator decision; after running, produce the full report, verified output, figure specification or actual figure, public-safe downloadable evidence candidate (README, config, code, data/results, hashes, tests and reproduction instructions), and a usable operator tool/checklist/worksheet. Record each component status, reason for any omissions and real artifact links. The existing private storage and publication handoff remain mandatory. No dummy downloads, invented evidence, or publication from Lab. If the experiment is blocked, report the protocol and practical next test without claiming results.
+
+Use the product-photo playbook and issue #276 as structural inspiration: technical replication → geometry variations → synthetic batch → sensitivity/financial scenario → operational QA. Treat its 1,000-SKU mix, hidden-feature frequency, perfect gate and return-rate assumptions as hypothetical inputs, not measurements. Predeclare and test assumptions, effect of imperfect QA, break-even and cash vs P&L accounting; label ROI ratios correctly. Only current official source verification can establish actual platform fee rules. Do not let client approval override product truth. Avoid unreviewed legal clauses. Do not displace a higher-value eligible experiment solely to copy this example.
