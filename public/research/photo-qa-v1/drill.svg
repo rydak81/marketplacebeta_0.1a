@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 520" role="img" aria-labelledby="t desc">
+<title id="t">One tag, two possible drill casings</title><desc id="desc">An opaque tag hides a section of yellow casing. A guessed plain fill erases the four dark squares visible in the reference.</desc>
+<defs>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffdf72"/><stop offset="1" stop-color="#f1a309"/></linearGradient>
+<g id="drill" stroke="#142a41" stroke-width="3" stroke-linejoin="round">
+<path fill="#253b50" d="M0 33h42V22h42v56H42V67H0z"/><path stroke="#9baeba" d="M10 42h28M10 51h28M10 60h28"/>
+<path fill="url(#gold)" d="M65 12Q95 0 197 7Q225 11 225 46L219 77L183 85L199 146H151L129 89L65 81Z"/>
+<path fill="#253b50" d="M96 84h31l6 22h-21zM139 138h70l9 24h-89zM150 90l18 1 13 38h-16z"/>
+<path d="M84 26v40M94 25v42M104 24v44M195 24h16m-16 8h16m-16 8h16" stroke="#38464e"/>
+</g></defs>
+<rect width="680" height="520" rx="18" fill="#eef4f6"/>
+<g font-family="Arial,sans-serif" fill="#122b42" text-anchor="middle" font-size="23" font-weight="bold">
+<text x="340" y="38">What did the camera see?</text>
+<use href="#drill" x="228" y="55"/><rect x="351" y="68" width="64" height="64" fill="white" stroke="#20354a" stroke-dasharray="5 3"/><text x="383" y="108" font-size="18">TAG</text>
+<path d="M340 224v18H170v20m170-20h170v20" stroke="#718794" fill="none" stroke-width="3"/>
+<use href="#drill" x="58" y="275"/><use href="#drill" x="398" y="275"/>
+<path fill="#13283b" d="M537 306h14v14h-14zM554 306h14v14h-14zM537 323h14v14h-14zM554 323h14v14h-14z"/>
+<circle cx="213" cy="320" r="32" stroke="#bc430c" stroke-width="4" fill="none"/><circle cx="553" cy="320" r="32" stroke="#007262" stroke-width="4" fill="none"/>
+<text x="170" y="472" fill="#a3380b">Guessed fill</text><text x="510" y="472" fill="#006556">Reference</text>
+<text x="170" y="500" font-size="19">Looks smooth</text><text x="510" y="500" font-size="19">Mark is present</text></g></svg>

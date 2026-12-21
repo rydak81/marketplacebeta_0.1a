@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo QA lab | MarketplaceBeta</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5%;max-width:900px;background:#f2f6f8;color:#142b41;font:17px/1.5 system-ui}section{background:white;padding:5%;border-radius:16px;margin:20px 0}a{color:#006956}h1,h2{line-height:1.15}h2{margin-top:0}input,select,button{font:inherit;padding:7px;border:1px solid #607987;border-radius:6px;background:white;color:inherit;max-width:100%}input[type=number]{width:100%}label{display:block;margin-bottom:10px}fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;min-width:0}.pair{display:flex;gap:5%;text-align:center}.pair div{width:100%}.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:#395067;padding:2px}.grid i{aspect-ratio:1;background:#ffc748}.grid .mark{background:#102134}.grid .tag{background:repeating-linear-gradient(45deg,#fff 0 4px,#cee2e9 4px 7px)}output{display:block;background:#e3f5ef;padding:14px;border-left:4px solid #00755f;margin-top:16px;overflow-wrap:anywhere}button{cursor:pointer}
+</style>
+<a href="/intelligence/analysis/product-photo-qa-accuracy-trap">MarketplaceBeta / Research</a>
+<h1>Would you release this photo?</h1>
+Synthetic lab · v1 · December 21, 2026. Runs locally with no uploads.
+<section><h2>01 / Move the marking</h2>
+<label>Mark position on B <select id="pos"><option value="4">Hidden</option><option value="2">Half visible</option><option value="1">Fully visible</option></select></label>
+<label>Show <select id="view"><option>Tagged photo</option><option>Guessed plain fill</option><option>Reference truth</option></select></label>
+<div class="pair"><div>A · Plain<div class="grid" id="a" aria-hidden="true"></div></div><div>B · Marked<div class="grid" id="b" aria-hidden="true"></div></div></div>
+<p>Yellow = casing · Stripes = tag · Navy = mark</p>
+<output id="reading"></output></section>
+<section><h2>02 / Plan a catalog review</h2>
+<p>One image per SKU. Assume background edits pass and plain fill misses each hidden mark. Missing references hold the image. Reviewers reject detected errors. All other images pass. Fractional counts are expectations.</p>
+<form id="model"><fieldset id="fields"></fieldset><button type="reset">Restore example</button>
+<output id="batch"></output>
+<h3>90-day break-even</h3>
+<p>Assume flagged or held defects are corrected before sale with volume preserved. Enter the share of associated extra returns actually prevented after repair. Include reshoots, delays and other costs in extras. Cash and contribution are alternative views of the same returns.</p>
+<output id="money"></output></form></section>
+<a href="kit.md">Agency field card</a> · <a href="results.json">Frozen results</a> · <a href="cases.csv" download>1,000 cases</a> · <a href="protocol.md">Protocol</a> · <a href="replay.py" download>Python</a> · <a href="hidden-detail-test-2026-12-09.sql" download>SQL</a> · <a href="SHA256SUMS">Hashes</a>
+<script>
+const el=id=>document.getElementById(id)
+function draw(){
+ const x=Number(el('pos').value), mode=el('view').selectedIndex
+ let visible=0
+ for(const id of ['a','b']){
+  el(id).replaceChildren()
+  for(let j=1;j<=6;j++)for(let i=1;i<=8;i++){
+   const covered=i>=3&&i<=6&&j>=2&&j<=5
+   const mark=id==='b'&&i>=x&&i<x+2&&(j===3||j===4)
+   if(mark&&!covered) visible++
+   const cell=document.createElement('i')
+   cell.className=covered&&mode===0?'tag':mark&&(!covered||mode===2)?'mark':''
+   el(id).append(cell)
+  }
+ }
+ el('reading').textContent='48 cells per view · 16 covered · '+visible+' tagged differences · 4 true differences. Showing '+el('view').value+' with '+(mode===2?4:visible)+' dark cells on B and none on A. Plain fill misses '+(4-visible)+' of 4. '+(visible===0?'Identical inputs. Request another shot.':visible<4?'A clue remains. Verify the rest.':'The full mark is visible.')
+}
+for(const id of ['pos','view']) el(id).onchange=draw
+draw()
+const inputs=[
+ ['SKUs',1000,10000000],['Surface edits %',60],['Hidden among surface %',15],['References available %',80],['Detection with reference %',75],['Orders per SKU',50,1000000],['Extra returns (pp)',12],['Prevention after repair %',100],['Cash loss $/return',13,100000],['Total contribution swing $/return',29.5,100000],['Backdrop minutes',2,10000],['Surface minutes',6,10000],['Labor $/hour',45,10000],['Extra costs $',0,100000000]]
+.map(([title,value,max=100],i)=>{
+ const label=document.createElement('label'), input=document.createElement('input')
+ Object.assign(input,{type:'number',min:i?0:1,max,step:i?'any':1,required:true,defaultValue:value})
+ label.append(title,input)
+ el('fields').append(label)
+ return input
+})
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2})
+function calc(){
+ el('money').replaceChildren()
+ if(inputs.some(i=>!i.validity.valid)){el('batch').textContent='Complete the fields within range. Percentages must be 0–100.';return}
+ const [n,s,h,r,d,u,p,e,c,m,a,b,w,z]=inputs.map(i=>i.valueAsNumber)
+ const surface=n*s/100, bad=surface*h/100, held=surface*(1-r/100), rejected=bad*r*d/10000, wrong=bad*r/100*(1-d/100)
+ const cost=((n-surface)*a+surface*b)*w/60+z, base=(bad-wrong)*u*e/100, avoided=base*p/100
+ el('batch').textContent='Unchecked errors '+fmt(bad)+' of '+fmt(n)+'. First review • '+fmt(held)+' held / '+fmt(rejected)+' rejected / '+fmt(n-held-rejected-wrong)+' correct releases / '+fmt(wrong)+' wrong releases.'
+ el('money').textContent='Cost $'+fmt(cost)+' • Expected returns avoided '+fmt(avoided)
+ for(const [name,v] of [['Cash',c],['Contribution',m]]){
+  const line=document.createElement('p'), gross=v*avoided
+  line.textContent=name+' • Benefit $'+fmt(gross)+' / net $'+fmt(gross-cost)+(cost?' / benefit-cost '+fmt(gross/cost)+'× / net ROI '+fmt(100*(gross-cost)/cost)+'%':' / ratios undefined')+' / break-even '+(base*v?fmt(100*cost/(base*v))+' pp':'unavailable')
+  el('money').append(line)
+ }
+}
+el('model').oninput=calc
+el('model').onreset=()=>queueMicrotask(calc)
+el('model').onsubmit=event=>event.preventDefault()
+calc()
+</script></html>

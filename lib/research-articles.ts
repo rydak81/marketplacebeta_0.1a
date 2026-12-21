@@ -47,6 +47,7 @@ import { article as a26 } from '@/lib/analysis/articles/ebay-insertion-fee-250-l
 import { article as a27 } from '@/lib/analysis/articles/ai-in-ecommerce-2026-agentic-commerce-archive-study'
 import { article as a28 } from '@/lib/analysis/articles/ai-agent-approval-decision-ledger-test'
 import { article as a29 } from '@/lib/analysis/articles/ai-review-card-pilot-ceiling-result'
+import { article as a30 } from '@/lib/analysis/articles/product-photo-qa-accuracy-trap'
 
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
@@ -80,4 +81,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a27,
   a28,
   a29,
+  a30,
 ]
