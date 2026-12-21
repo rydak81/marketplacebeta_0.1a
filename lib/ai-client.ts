@@ -15,6 +15,30 @@ interface AIResponse {
   model: string
 }
 
+/**
+ * The provider refused the request because the key's spending limit is
+ * reached (the AI Gateway answers 402 / quota_for_entity_exceeded; direct
+ * Anthropic reports a low credit balance). A retry cannot succeed until the
+ * budget is raised, so callers stop and report it instead of sending the
+ * rest of a batch into the same refusal.
+ */
+export class AIBudgetExceededError extends Error {
+  readonly status: number
+  constructor(status: number, body: string) {
+    super(`AI API ${status}: ${body}`)
+    this.name = 'AIBudgetExceededError'
+    this.status = status
+  }
+}
+
+export function isAIBudgetExceeded(error: unknown): error is AIBudgetExceededError {
+  return error instanceof AIBudgetExceededError
+}
+
+function isBudgetRefusal(status: number, body: string): boolean {
+  return status === 402 || body.includes('quota_for_entity_exceeded') || /credit balance is too low/i.test(body)
+}
+
 // Strip markdown code fences from AI responses (Claude sometimes wraps JSON in ```json blocks)
 function stripMarkdownFences(text: string): string {
   let cleaned = text.trim()
@@ -68,6 +92,7 @@ export async function callAI(options: AIRequestOptions): Promise<AIResponse> {
 
   if (!response.ok) {
     const errorBody = await response.text()
+    if (isBudgetRefusal(response.status, errorBody)) throw new AIBudgetExceededError(response.status, errorBody)
     throw new Error(`AI API ${response.status}: ${errorBody}`)
   }
 

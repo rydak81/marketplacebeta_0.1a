@@ -8,7 +8,7 @@ import { SponsorBriefLink } from '@/components/brief-cta'
 import { JsonLd } from '@/components/json-ld'
 import { UpgradeCta } from '@/components/upgrade-cta'
 import { FORECAST_EDITION, loadForecasts, scoreForecasts, type ForecastStatus } from '@/lib/forecasts'
-import { loadLatestAnalystRun } from '@/lib/analyst'
+import { analystRunFreshness, loadLatestAnalystRun } from '@/lib/analyst'
 
 const URL_ = 'https://marketplacebeta.com/intelligence/forecasts'
 const CTA = '/newsletter?source=campaign_forecasts#subscribe'
@@ -46,6 +46,8 @@ export const revalidate = 300
 export default async function ForecastScorecardPage() {
   const [forecasts, analystRun] = await Promise.all([loadForecasts(), loadLatestAnalystRun()])
   const score = scoreForecasts(forecasts)
+  const analystFreshness = analystRun ? analystRunFreshness(analystRun.runDate) : null
+  const analystStale = analystFreshness?.stale ?? false
   const nextResolve = forecasts.filter(f => f.status === 'open').map(f => f.resolveBy).sort()[0]
 
   const jsonLd = {
@@ -106,8 +108,13 @@ export default async function ForecastScorecardPage() {
           <section className="mt-10 rounded-2xl border border-border bg-card p-7" aria-labelledby="analyst-log-title">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 id="analyst-log-title" className="text-2xl font-bold">From the analyst&rsquo;s desk</h2>
-              <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Daily agent run · {fmtDate(analystRun.runDate)} · {analystRun.articlesConsidered} articles reviewed</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{analystStale ? 'Last completed run' : 'Daily agent run'} · {fmtDate(analystRun.runDate)}{analystStale && analystFreshness?.ageDays != null ? ` · ${analystFreshness.ageDays} days ago` : ''} · {analystRun.articlesConsidered} articles reviewed</p>
             </div>
+            {analystStale ? (
+              <p role="note" className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
+                <strong>Not current.</strong> No analyst run has completed since {fmtDate(analystRun.runDate)}. What follows is the most recent published record, kept for reference. It is not a read on today&rsquo;s coverage, and the indicator reads on the ledger above carry their own checked dates.
+              </p>
+            ) : null}
             <p className="mt-4 leading-8 text-muted-foreground">{analystRun.assessment}</p>
             {analystRun.watchlist.length > 0 ? (
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -119,7 +126,7 @@ export default async function ForecastScorecardPage() {
                 ))}
               </ul>
             ) : null}
-            <p className="mt-5 text-xs leading-6 text-muted-foreground">Written by our analyst agent, which runs daily over the newly classified coverage with its own persistent memory, checks every open forecast&rsquo;s indicators against the evidence, and corrects its earlier conclusions when the data turns. Its indicator reads appear on the ledger above.</p>
+            <p className="mt-5 text-xs leading-6 text-muted-foreground">Written by our analyst agent, which is scheduled to run daily over the newly classified coverage with its own persistent memory, checks every open forecast&rsquo;s indicators against the evidence, and corrects its earlier conclusions when the data turns. Its indicator reads appear on the ledger above.</p>
           </section>
         ) : null}
 

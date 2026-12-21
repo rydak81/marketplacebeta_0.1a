@@ -94,7 +94,7 @@ const handler = createMcpHandler(
     )
     server.tool(
       'get_analyst_log',
-      "The resident analyst agent's latest run: its assessment of the day's coverage and its public watchlist.",
+      "The resident analyst agent's most recent completed run: its assessment of that day's coverage and its public watchlist. Returns runDate, ageDays and a stale flag; when stale is true the record is not a read on current coverage.",
       {},
       async () => asText(await getAnalystLog()),
     )

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createAdminClient, hasAdminConfig } from '@/lib/supabase/admin'
-import { callAIForJSON } from '@/lib/ai-client'
+import { callAIForJSON, isAIBudgetExceeded } from '@/lib/ai-client'
 import { sanitizeAnalystOutput, type AnalystOutput } from '@/lib/analyst'
 
 export const maxDuration = 60
@@ -394,10 +394,19 @@ export async function GET(request: Request) {
       model,
     })
   } catch (error) {
-    console.error('Analyst run error:', error)
     // A throw before any dependent write (e.g. the AI call) releases the
     // claim so a retry does not have to wait out the lease.
     if (releaseClaim) await releaseClaim().catch(() => false)
+    if (isAIBudgetExceeded(error)) {
+      // Named separately from a generic failure: this one repeats every day
+      // until the key's budget is raised, and the public log goes stale meanwhile.
+      console.error('Analyst run blocked: AI budget exceeded. No run can complete until the key budget is raised.', error.message)
+      return NextResponse.json({
+        error: 'ai_budget_exceeded',
+        message: "The AI provider refused the request because the key's spending limit is reached. No analyst run can complete until the budget is raised.",
+      }, { status: 503 })
+    }
+    console.error('Analyst run error:', error)
     return NextResponse.json({ error: 'Analyst run failed', details: String(error) }, { status: 500 })
   }
 }
