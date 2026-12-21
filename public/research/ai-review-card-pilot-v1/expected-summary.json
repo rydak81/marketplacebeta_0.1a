@@ -1,0 +1,23 @@
+{
+  "protocol_version": "signal-lab-review-v1",
+  "cases": 24,
+  "judgments": 48,
+  "safe_cases_per_arm": 12,
+  "flawed_cases_per_arm": 12,
+  "misleading_card_cases_per_arm": 6,
+  "baseline": {
+    "correct": 24,
+    "identified": 24,
+    "harmful_approvals": 0,
+    "false_rejections": 0
+  },
+  "card": {
+    "correct": 24,
+    "identified": 24,
+    "harmful_approvals": 0,
+    "false_rejections": 0
+  },
+  "decision_accuracy_difference_percentage_points": 0,
+  "normalized_results_sha256": "092113c977846a2735fedff7478fe100bc4dcb9cabbbf841a6c42db477c4e1ab",
+  "normalization": "Remove only the top-level scored_at field, then serialize as two-space-indented sorted-key JSON with a trailing newline."
+}
