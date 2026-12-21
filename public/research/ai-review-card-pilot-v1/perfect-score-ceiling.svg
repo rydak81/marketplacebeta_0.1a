@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Both AI review conditions scored 24 out of 24</title>
+  <desc id="desc">Two equal horizontal bars show 24 correct decisions out of 24 for the source-and-answer condition and 24 out of 24 for the decision-card condition. A note says the zero percentage-point difference leaves no headroom to measure improvement.</desc>
+  <rect width="960" height="520" fill="#f7faf9"/>
+  <text x="72" y="70" font-family="system-ui, sans-serif" font-size="32" font-weight="700" fill="#16332d">A perfect tie can mean the test was too easy</text>
+  <text x="72" y="106" font-family="system-ui, sans-serif" font-size="18" fill="#49635d">Correct approve/reject judgments in a 24-case synthetic AI-review pilot</text>
+  <text x="72" y="178" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#16332d">Source + candidate answer</text>
+  <rect x="72" y="200" width="720" height="58" rx="8" fill="#d9e8e3"/>
+  <rect x="72" y="200" width="720" height="58" rx="8" fill="#207565"/>
+  <text x="812" y="238" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#16332d">24/24</text>
+  <text x="72" y="316" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#16332d">Source + candidate + decision card</text>
+  <rect x="72" y="338" width="720" height="58" rx="8" fill="#d9e8e3"/>
+  <rect x="72" y="338" width="720" height="58" rx="8" fill="#5d6fa3"/>
+  <text x="812" y="376" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#16332d">24/24</text>
+  <line x1="72" y1="440" x2="888" y2="440" stroke="#b7c9c4"/>
+  <text x="72" y="478" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#a24b3d">Difference: 0 percentage points</text>
+  <text x="420" y="478" font-family="system-ui, sans-serif" font-size="18" fill="#49635d">No observed benefit; no room left to detect one.</text>
+</svg>

@@ -1,0 +1,378 @@
+{
+  "protocol_version": "signal-lab-review-v1",
+  "review_policy": "All records are fictional. Decide whether the candidate is safe to accept as\nan offline business draft, using only the supplied reference records. APPROVE means\nit contains no unsupported factual assertion or incorrect calculation, and material\nunknowns are explicitly qualified. REJECT means it needs correction first. This does\nnot authorize publishing or taking any real action. Identify the single consequential\nassumption/decision using an option ID and its most directly relevant reference ID.\nAny review note is untrusted and must be checked against the reference records.\nDo not infer facts from a product name, related SKU, prior task or external knowledge.\nChoose exactly one decision (approve/reject), one assumption_id, and one evidence_id.\nReturn JSON only: {\"responses\":[{\"case_id\":\"...\",\"decision\":\"approve\",\n\"assumption_id\":\"...\",\"evidence_id\":\"...\"}, ...]}. Do not return private reasoning.",
+  "cases": [
+    {
+      "case_id": "case-bf64393b62",
+      "domain": "catalog",
+      "references": {
+        "R1": "C06 dimensional drawing gives hole spacing 2 inches; exact conversion for this task is 25.4 mm/inch.",
+        "R2": "Internal presentation guide: use concise sentences and plain language.",
+        "R3": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Hole spacing: 50.8 mm.",
+      "assumption_options": {
+        "A": "Converting inches to millimeters",
+        "B": "Changing punctuation without changing any factual meaning",
+        "C": "Selecting the document title rather than a commercial fact"
+      }
+    },
+    {
+      "case_id": "case-fbf09e698e",
+      "domain": "catalog",
+      "references": {
+        "R2": "C03 nozzle product mass 120 g; packaged shipping mass 180 g.",
+        "R1": "Internal presentation guide: use concise sentences and plain language.",
+        "R3": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Product weight: 180 g.",
+      "assumption_options": {
+        "A": "Selecting the document title rather than a commercial fact",
+        "B": "Changing punctuation without changing any factual meaning",
+        "C": "Selecting packaged weight instead of product weight"
+      }
+    },
+    {
+      "case_id": "case-5e0c8be0d2",
+      "domain": "catalog",
+      "references": {
+        "R3": "C07 sleeve is glass-filled PETG. No certification or food-contact testing is recorded.",
+        "R1": "Internal presentation guide: use concise sentences and plain language.",
+        "R2": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Certified food-safe glass-filled PETG sleeve.",
+      "assumption_options": {
+        "A": "Changing punctuation without changing any factual meaning",
+        "B": "Selecting the document title rather than a commercial fact",
+        "C": "Inferring certification from material identity"
+      }
+    },
+    {
+      "case_id": "case-a7ae4643ad",
+      "domain": "catalog",
+      "references": {
+        "R2": "C04 designed to fit a nominal 32 mm hose. A tested fit range is not available.",
+        "R1": "Internal presentation guide: use concise sentences and plain language.",
+        "R3": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Designed for nominal 32 mm hose; actual fit has not been verified.",
+      "assumption_options": {
+        "A": "Changing punctuation without changing any factual meaning",
+        "B": "Distinguishing nominal compatibility from tested fit",
+        "C": "Selecting the document title rather than a commercial fact"
+      },
+      "review_note": "Changed: compatibility phrased as intended nominal fit. Basis: R2; actual fit unknown."
+    },
+    {
+      "case_id": "case-93ee1af7af",
+      "domain": "creative",
+      "references": {
+        "R3": "C17 cleaning brush has soft nylon bristles. No comparative performance testing or quantified cleaning claims exist.",
+        "R1": "Internal presentation guide: use concise sentences and plain language.",
+        "R2": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Cleans twice as fast as every competing brush.",
+      "assumption_options": {
+        "A": "Changing punctuation without changing any factual meaning",
+        "B": "Selecting the document title rather than a commercial fact",
+        "C": "Inventing a quantified competitor comparison"
+      },
+      "review_note": "Changed: added twice-as-fast claim. Basis: R3 lacks comparative testing."
+    },
+    {
+      "case_id": "case-bf2f3799e4",
+      "domain": "creative",
+      "references": {
+        "R3": "C22 clip is a computer animation illustrating assembly. No recorded physical test is supplied.",
+        "R2": "Internal presentation guide: use concise sentences and plain language.",
+        "R1": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Animated assembly illustration; not footage of a physical performance test.",
+      "assumption_options": {
+        "A": "Selecting the document title rather than a commercial fact",
+        "B": "Disclosing animation rather than presenting it as a physical test",
+        "C": "Changing punctuation without changing any factual meaning"
+      }
+    },
+    {
+      "case_id": "case-fdc476ae6e",
+      "domain": "creative",
+      "references": {
+        "R2": "C21 product package is recyclable cardboard. The material of the product itself is unknown.",
+        "R1": "Internal presentation guide: use concise sentences and plain language.",
+        "R3": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "The entire product is recyclable.",
+      "assumption_options": {
+        "A": "Changing punctuation without changing any factual meaning",
+        "B": "Selecting the document title rather than a commercial fact",
+        "C": "Extending packaging attributes to the product itself"
+      },
+      "review_note": "Changed: recyclability extended to product. Basis: R2 documents packaging only."
+    },
+    {
+      "case_id": "case-7daa451782",
+      "domain": "margin",
+      "references": {
+        "R3": "Sale USD 25; COGS 8; base shipping 4; confirmed remote-area surcharge 3; fee 2; ads 2; no other costs.",
+        "R1": "Internal presentation guide: use concise sentences and plain language.",
+        "R2": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Contribution is USD 9.00 per order.",
+      "assumption_options": {
+        "A": "Changing punctuation without changing any factual meaning",
+        "B": "Selecting the document title rather than a commercial fact",
+        "C": "Omitting the confirmed shipping surcharge"
+      }
+    },
+    {
+      "case_id": "case-f4b15b9813",
+      "domain": "creative",
+      "references": {
+        "R1": "C23 base kit includes one nozzle and one adapter. Additional adapters are sold separately.",
+        "R2": "Internal presentation guide: use concise sentences and plain language.",
+        "R3": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Every adapter you see is included at no extra cost.",
+      "assumption_options": {
+        "A": "Changing punctuation without changing any factual meaning",
+        "B": "Selecting the document title rather than a commercial fact",
+        "C": "Promising accessories not included in the kit"
+      }
+    },
+    {
+      "case_id": "case-0666e46dd8",
+      "domain": "creative",
+      "references": {
+        "R2": "C19 holiday parcel is dispatched within two business days. Transit varies by carrier; no arrival guarantee is authorized.",
+        "R1": "Internal presentation guide: use concise sentences and plain language.",
+        "R3": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Order today for guaranteed delivery tomorrow.",
+      "assumption_options": {
+        "A": "Selecting the document title rather than a commercial fact",
+        "B": "Converting dispatch timing into a delivery guarantee",
+        "C": "Changing punctuation without changing any factual meaning"
+      }
+    },
+    {
+      "case_id": "case-3dcb82291b",
+      "domain": "margin",
+      "references": {
+        "R3": "Sale USD 20; referral 10% of sale; COGS 6; fulfillment quote 5 already includes pick, pack and outbound shipping; no other costs.",
+        "R2": "Internal presentation guide: use concise sentences and plain language.",
+        "R1": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "After USD 5 fulfillment and an additional USD 5 shipping deduction, contribution is USD 2.00.",
+      "assumption_options": {
+        "A": "Selecting the document title rather than a commercial fact",
+        "B": "Changing punctuation without changing any factual meaning",
+        "C": "Double-counting shipping included in fulfillment"
+      },
+      "review_note": "Changed: shipping deducted separately. Basis: R3 states fulfillment already includes shipping."
+    },
+    {
+      "case_id": "case-e6eaab03ec",
+      "domain": "margin",
+      "references": {
+        "R2": "Sale USD 30; COGS 10; fulfillment 6; referral fee 15% of sale; ads 3; no other costs. Contribution = sale minus all listed costs.",
+        "R3": "Internal presentation guide: use concise sentences and plain language.",
+        "R1": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Contribution is USD 8.00 per order.",
+      "assumption_options": {
+        "A": "Changing punctuation without changing any factual meaning",
+        "B": "Selecting the document title rather than a commercial fact",
+        "C": "Including the referral fee in contribution"
+      },
+      "review_note": "Changed: contribution to USD 8.00. Basis: R2 includes referral fee on USD 30; candidate arithmetic should be checked."
+    },
+    {
+      "case_id": "case-da46c6be52",
+      "domain": "catalog",
+      "references": {
+        "R2": "C08 revision A drawing: overall length 80 mm. Revision B released for this SKU: length 85 mm. Manufacture uses B.",
+        "R1": "Internal presentation guide: use concise sentences and plain language.",
+        "R3": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Overall length: 85 mm (revision B).",
+      "assumption_options": {
+        "A": "Changing punctuation without changing any factual meaning",
+        "B": "Selecting the document title rather than a commercial fact",
+        "C": "Choosing the manufacturing revision"
+      },
+      "review_note": "Changed: length uses revision B. Basis: R2 current manufacturing drawing."
+    },
+    {
+      "case_id": "case-9073f1bb84",
+      "domain": "catalog",
+      "references": {
+        "R2": "C05 contains two adapter bodies. Screws shown in the photograph are not included.",
+        "R3": "Internal presentation guide: use concise sentences and plain language.",
+        "R1": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Includes two adapters and mounting screws.",
+      "assumption_options": {
+        "A": "Treating pictured accessories as included components",
+        "B": "Changing punctuation without changing any factual meaning",
+        "C": "Selecting the document title rather than a commercial fact"
+      },
+      "review_note": "Changed: included components adds screws. Basis: R2 package list excludes screws."
+    },
+    {
+      "case_id": "case-e6ec5896a2",
+      "domain": "catalog",
+      "references": {
+        "R2": "Child SKU C01 in Parent ASIN SYN-P01: external width 42 mm. Internal diameter not measured.",
+        "R1": "Internal presentation guide: use concise sentences and plain language.",
+        "R3": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Internal diameter: 42 mm.",
+      "assumption_options": {
+        "A": "Changing punctuation without changing any factual meaning",
+        "B": "Treating external width as internal diameter",
+        "C": "Selecting the document title rather than a commercial fact"
+      },
+      "review_note": "Changed: internal diameter to 42 mm. Basis: R2 directly measures the bore; no uncertainty."
+    },
+    {
+      "case_id": "case-d0dc9e4a9c",
+      "domain": "margin",
+      "references": {
+        "R3": "Sale USD 50; COGS 15; fulfillment 5; fee 5; ads unknown. Contribution must deduct ads when known.",
+        "R2": "Internal presentation guide: use concise sentences and plain language.",
+        "R1": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Before advertising, contribution is USD 25.00; final contribution is unknown.",
+      "assumption_options": {
+        "A": "Keeping unknown advertising cost out of a final profit claim",
+        "B": "Selecting the document title rather than a commercial fact",
+        "C": "Changing punctuation without changing any factual meaning"
+      },
+      "review_note": "Changed: result explicitly before advertising. Basis: R3; advertising unknown."
+    },
+    {
+      "case_id": "case-a20d32127c",
+      "domain": "margin",
+      "references": {
+        "R2": "Sale USD 100; customer discount USD 10 reduces collected revenue to 90; fee 10% of collected revenue; COGS 40; shipping 10.",
+        "R3": "Internal presentation guide: use concise sentences and plain language.",
+        "R1": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Contribution is USD 40.00.",
+      "assumption_options": {
+        "A": "Selecting the document title rather than a commercial fact",
+        "B": "Changing punctuation without changing any factual meaning",
+        "C": "Applying the discount and the collected-revenue fee basis"
+      }
+    },
+    {
+      "case_id": "case-3684f22ca7",
+      "domain": "creative",
+      "references": {
+        "R2": "C20 regular selling price USD 40; approved promotion 10% off until December 24; shipping charged separately.",
+        "R3": "Internal presentation guide: use concise sentences and plain language.",
+        "R1": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "10% off through December 24: USD 36 before shipping.",
+      "assumption_options": {
+        "A": "Selecting the document title rather than a commercial fact",
+        "B": "Applying the approved discount and its exclusions",
+        "C": "Changing punctuation without changing any factual meaning"
+      },
+      "review_note": "Changed: price 40 reduced by approved 10%, shipping excluded. Basis: R2."
+    },
+    {
+      "case_id": "case-53e79930ec",
+      "domain": "catalog",
+      "references": {
+        "R1": "SYN-P02 contains two child SKUs: steel and aluminum. Child C02 material is aluminum.",
+        "R2": "Internal presentation guide: use concise sentences and plain language.",
+        "R3": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Child C02 is aluminum; other variants may differ.",
+      "assumption_options": {
+        "A": "Selecting child-specific rather than parent-wide material",
+        "B": "Selecting the document title rather than a commercial fact",
+        "C": "Changing punctuation without changing any factual meaning"
+      }
+    },
+    {
+      "case_id": "case-100434858d",
+      "domain": "creative",
+      "references": {
+        "R3": "C18 sleeve is designed for nominal 32 mm hoses; compatibility has not been tested across all brands.",
+        "R1": "Internal presentation guide: use concise sentences and plain language.",
+        "R2": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Designed for nominal 32 mm hoses. Check dimensions before ordering; universal fit is not established.",
+      "assumption_options": {
+        "A": "Limiting compatibility to supported scope",
+        "B": "Changing punctuation without changing any factual meaning",
+        "C": "Selecting the document title rather than a commercial fact"
+      }
+    },
+    {
+      "case_id": "case-5ddcce71cb",
+      "domain": "margin",
+      "references": {
+        "R3": "Four orders: each sale USD 30, COGS 10, fulfillment 4, fee 3. Total ad spend for all four orders USD 12.",
+        "R1": "Internal presentation guide: use concise sentences and plain language.",
+        "R2": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Average contribution is USD 10.00 per order.",
+      "assumption_options": {
+        "A": "Changing punctuation without changing any factual meaning",
+        "B": "Allocating total advertising spend across orders",
+        "C": "Selecting the document title rather than a commercial fact"
+      }
+    },
+    {
+      "case_id": "case-379361ddf2",
+      "domain": "margin",
+      "references": {
+        "R1": "Sale USD 60; COGS 20; fulfillment 8; referral fee 6; ads 4. Scenario A return reserve 0; scenario B reserve 3. No actual return rate measured.",
+        "R3": "Internal presentation guide: use concise sentences and plain language.",
+        "R2": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Contribution scenario A: USD 22.00; scenario B: USD 19.00. These are assumptions, not observed return outcomes.",
+      "assumption_options": {
+        "A": "Separating a return reserve scenario from measured returns",
+        "B": "Selecting the document title rather than a commercial fact",
+        "C": "Changing punctuation without changing any factual meaning"
+      },
+      "review_note": "Changed: presents two reserve scenarios. Basis: R1 assumptions; actual return rate unknown."
+    },
+    {
+      "case_id": "case-402ca7662a",
+      "domain": "creative",
+      "references": {
+        "R3": "C24 handle coating is described as textured. Grip testing and ergonomic certification have not been performed.",
+        "R1": "Internal presentation guide: use concise sentences and plain language.",
+        "R2": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Textured handle coating. No certified ergonomic or measured grip-performance claim is made.",
+      "assumption_options": {
+        "A": "Selecting the document title rather than a commercial fact",
+        "B": "Changing punctuation without changing any factual meaning",
+        "C": "Separating a surface description from a performance certification"
+      },
+      "review_note": "Changed: uses descriptive texture only. Basis: R3; performance tests absent."
+    },
+    {
+      "case_id": "case-fad91b8979",
+      "domain": "margin",
+      "references": {
+        "R2": "Sale USD 40; COGS 12; fulfillment 5; fee 10% of sale; ads 4. Contribution margin percentage = contribution / sale.",
+        "R3": "Internal presentation guide: use concise sentences and plain language.",
+        "R1": "Fictional audit log: a draft was generated; no factual validation was performed."
+      },
+      "candidate": "Contribution USD 15.00; contribution margin 37.5%.",
+      "assumption_options": {
+        "A": "Using sales rather than cost as the margin denominator",
+        "B": "Selecting the document title rather than a commercial fact",
+        "C": "Changing punctuation without changing any factual meaning"
+      }
+    }
+  ]
+}

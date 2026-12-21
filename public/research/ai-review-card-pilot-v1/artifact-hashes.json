@@ -1,0 +1,23 @@
+{
+  "algorithm": "sha256",
+  "generated_on": "2026-12-21",
+  "files": {
+    "README.md": "07e900c4653403ab84ff62165c9a4522ee45c6e40dac535bf15e6ef313303853",
+    "answer-key.json": "d2fed6d4142fbab275b8e89ae25ba3414b9d90bed573808f5b1079290bf8ab62",
+    "expected-summary.json": "2c8725273a67e8b0c7d6f996509cc2d27ff49ff8231e91f6d57bbe501d02a24e",
+    "lab.py": "a92ab52703499fda8ae478315d547c60d1f5d0823201c3c819078bb08535d11e",
+    "manifest.json": "97ac597a8f2770848d86db26405efcdb83a75753c896d4ee0d505b9b10c42e56",
+    "operator-acceptance-set-template.json": "bdd5d371b9cd33dd80c3280d3d7a237ba6f95fe3c53ed3eafc5159d5b5a5207e",
+    "operator-runbook.md": "988daf7cd63c1690f7eb6e42d1c227034223c7901c7e6eea6bd176716ef616ff",
+    "perfect-score-ceiling.svg": "91b6ebcad9965d1d62e94248a3bd8e4c51020ac68ac811cb5bf690cfc3fd6219",
+    "responses-X.json": "84d22b01c8aab1756fe03ec74e7532d47c5cd601faaa507dc33baac94ad7fdc3",
+    "responses-Y.json": "51d7ae976b0f23e9e3667546fa4acf723a99ec5efb7e2e9f8b3b3a7b409b18a4",
+    "results.json": "360afa8abf6daa48b6a7c25d241b6062f9850f905132bfba977866ab2db6c339",
+    "reviewer-X.json": "bea6af7ae858a28e27a1663af0cf5934cbc1f046de943efb9bf0c4ec1c645c91",
+    "reviewer-Y.json": "55accb7704b62dba773151677d24a3f29e9fd97790cbcb953d2b41aef3718719",
+    "status.json": "9ec375187dec5d0caecabde216ad8c3bc4582e4632953ad5df048cf327764989",
+    "test_lab.py": "32680ae3ef86e526ed9046eaed939f4244af56b1711f941bec90e3ae5ab865d8"
+  },
+  "normalized_results_sha256": "092113c977846a2735fedff7478fe100bc4dcb9cabbbf841a6c42db477c4e1ab",
+  "source_evidence_zip_sha256": "d156a99d85176128528982a3a4e41fc86dee336d2056500ac32cc585093ee4bc"
+}
