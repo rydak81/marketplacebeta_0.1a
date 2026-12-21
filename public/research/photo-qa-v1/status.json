@@ -1,0 +1,11 @@
+{
+  "id": "photo-qa-v1",
+  "date": "2026-12-21",
+  "canonical": "https://marketplacebeta.com/intelligence/analysis/product-photo-qa-accuracy-trap",
+  "experiment": "verified: synthetic SQL and deterministic catalog replay, see results.json and protocol.md",
+  "visual": "verified: drill.svg and lab.html, 0/2/4 visible differences",
+  "evidence": "verified locally: cases.csv, replay.py, SHA256SUMS",
+  "operator": "verified: kit.md and lab.html, synthetic scenarios only",
+  "realImageStudy": "pending: requires paired consented photos, exact exports and independent scoring",
+  "provenance": "MarketplaceBeta December 9 visibility SQL, Gemini-assisted hypothetical playbook, issue 276. No personal or client assets."
+}

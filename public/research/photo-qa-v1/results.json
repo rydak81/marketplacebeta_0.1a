@@ -1,0 +1,84 @@
+{
+  "study": "photo-qa-v1",
+  "synthetic": true,
+  "grid": [
+    [
+      48,
+      16,
+      0,
+      4
+    ],
+    [
+      48,
+      16,
+      2,
+      4
+    ],
+    [
+      48,
+      16,
+      4,
+      4
+    ]
+  ],
+  "partial": {
+    "correct_release": 808,
+    "hold": 120,
+    "reject": 54,
+    "wrong_release": 18
+  },
+  "perfect": {
+    "correct_release": 910,
+    "reject": 90
+  },
+  "unchecked_matches": 910,
+  "total": 1000,
+  "probability_sample_contains_no_error": {
+    "10": 0.3876752992448843,
+    "32": 0.04650919096259766
+  },
+  "scenarios": [
+    {
+      "extra_pp": 5,
+      "prevention": 0.5,
+      "expected_avoided": 112.5,
+      "cash_net_usd": -1837.5,
+      "contribution_net_usd": 18.75
+    },
+    {
+      "extra_pp": 5,
+      "prevention": 1,
+      "expected_avoided": 225.0,
+      "cash_net_usd": -375.0,
+      "contribution_net_usd": 3337.5
+    },
+    {
+      "extra_pp": 12,
+      "prevention": 0.5,
+      "expected_avoided": 270.0,
+      "cash_net_usd": 210.0,
+      "contribution_net_usd": 4665.0
+    },
+    {
+      "extra_pp": 12,
+      "prevention": 1,
+      "expected_avoided": 540.0,
+      "cash_net_usd": 3720.0,
+      "contribution_net_usd": 12630.0
+    },
+    {
+      "extra_pp": 20,
+      "prevention": 0.5,
+      "expected_avoided": 450.0,
+      "cash_net_usd": 2550.0,
+      "contribution_net_usd": 9975.0
+    },
+    {
+      "extra_pp": 20,
+      "prevention": 1,
+      "expected_avoided": 900.0,
+      "cash_net_usd": 8400.0,
+      "contribution_net_usd": 23250.0
+    }
+  ]
+}

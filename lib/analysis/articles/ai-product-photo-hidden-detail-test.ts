@@ -7,7 +7,7 @@ export const article = {
   "headline": "Remove the tag from a product photo. What should be underneath?",
   "dek": "An AI editor can fill the space behind a price tag. A seller still needs a way to tell whether the newly visible surface belongs to the item for sale.",
   "publishedOn": "2026-12-09",
-  "updatedOn": "2026-12-09",
+  "updatedOn": "2026-12-21",
   "author": "MarketplaceBeta Research",
   "reviewMode": "automated",
   "readTime": "4 min",
@@ -59,6 +59,19 @@ export const article = {
             "4"
           ]
         ]
+      }
+    },
+    {
+      "id": "try-it",
+      "title": "Move the mark and check the edit",
+      "paragraphs": [
+        "Open the [interactive visibility test](/research/photo-qa-v1/lab.html). Choose the guessed fill, then reveal the reference. Move the mark to the edge of the tag and repeat. How much of the mark could you verify before the reveal?",
+        "For the December 21 extension, follow [1,000 fictional SKUs through photo review](/intelligence/analysis/product-photo-qa-accuracy-trap) and download the [agency shot list](/research/photo-qa-v1/kit.md)."
+      ],
+      "figure": {
+        "src": "/research/photo-qa-v1/drill.svg",
+        "alt": "A tag hides a drill casing. A guessed smooth fill misses four dark squares visible in the reference.",
+        "caption": "Synthetic illustration of item B. The second shot shows the marking beneath the tag."
       }
     },
     {
