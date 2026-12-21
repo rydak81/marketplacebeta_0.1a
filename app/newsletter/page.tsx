@@ -215,10 +215,17 @@ export default function NewsletterPage() {
               <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
                 <Card className="rounded-xl border border-slate-800 bg-slate-950 text-white">
                   <CardContent className="p-6 md:p-7">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-blue-200">Read before you subscribe</p>
-                    <h2 className="mt-4 text-2xl font-bold">The operator briefing, on the web.</h2>
-                    <p className="mt-4 leading-7 text-slate-300">Explore the current briefing and its supporting coverage. Follow the source links to investigate the developments relevant to your business.</p>
-                    <Button asChild className="mt-6 bg-white text-slate-950 hover:bg-slate-100"><Link href="/news">Read the current briefing →</Link></Button>
+                    <section aria-labelledby="seller-brief-sample">
+                      <p className="text-xs font-semibold uppercase tracking-widest text-blue-200">Sample seller brief</p>
+                      <h2 id="seller-brief-sample" className="mt-4 text-2xl font-bold">Did ad coverage really rise?</h2>
+                      <p className="mt-4 leading-7 text-slate-300">From spring to fall 2026, advertising rose from 4.53% to 5.51% of headlines. Give each of the same 11 domains equal weight, though, and the share fell from 8.62% to 7.50%. This measures coverage, not ad spend or demand.</p>
+                      <p className="mt-3 leading-7 text-slate-300"><strong className="text-white">Seller move:</strong> Before shifting budget on a headline trend, check which sources drove it. Use your own campaign contribution after ads and returns to decide what to test.</p>
+                      <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+                        <Link href="/intelligence/analysis/2026-ecommerce-archive-year-in-review" className="font-semibold text-blue-200 underline underline-offset-4">See the chart and methodology</Link>
+                        <a href="/research/archive-2026-to-dec15.json" download className="font-semibold text-blue-200 underline underline-offset-4">Download the data (JSON)</a>
+                        <Link href="/news" className="font-semibold text-blue-200 underline underline-offset-4">Read the current briefing</Link>
+                      </div>
+                    </section>
                   </CardContent>
                 </Card>
 
@@ -392,7 +399,7 @@ export default function NewsletterPage() {
                     <Button
                       type="submit"
                       size="lg"
-                      className="w-full bg-white text-slate-950 hover:bg-white/92"
+                      className="h-auto min-h-10 w-full whitespace-normal bg-white py-2 text-slate-950 hover:bg-white/92"
                       disabled={isSubmitting || !email || selectedRoles.length === 0}
                     >
                       {isSubmitting ? (
@@ -402,7 +409,7 @@ export default function NewsletterPage() {
                         </>
                       ) : (
                         <>
-                          Subscribe to Daily Brief
+                          Get the free Daily Marketplace Brief
                           <Mail className="ml-2 h-4 w-4" />
                         </>
                       )}
