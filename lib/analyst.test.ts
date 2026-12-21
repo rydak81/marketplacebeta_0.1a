@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { sanitizeAnalystOutput } from '@/lib/analyst'
+import { ANALYST_STALE_AFTER_DAYS, analystRunFreshness, analystStaleNotice, sanitizeAnalystOutput } from '@/lib/analyst'
 
 const OPEN_IDS = [1, 2, 3]
 
@@ -120,5 +120,42 @@ describe('analyst output sanitizer', () => {
       source_titles: ['Rates fall again'],
       supersedes_title: 'Freight pressure building into Q4',
     })
+  })
+})
+
+describe('analyst run freshness', () => {
+  const at = (iso: string) => new Date(iso)
+
+  it('treats the run from the previous UTC day as current until the next scheduled run is missed', () => {
+    expect(analystRunFreshness('2026-10-23', at('2026-10-23T23:05:00Z'))).toEqual({ asOf: '2026-10-23', ageDays: 0, stale: false })
+    // 22:59 UTC the next day: the daily run for that day has not been due yet.
+    expect(analystRunFreshness('2026-10-23', at('2026-10-24T22:59:00Z'))).toEqual({ asOf: '2026-10-24', ageDays: 1, stale: false })
+    expect(ANALYST_STALE_AFTER_DAYS).toBe(2)
+  })
+
+  it('flags a run two or more UTC days old as stale and states its age', () => {
+    expect(analystRunFreshness('2026-10-23', at('2026-10-25T00:00:00Z'))).toEqual({ asOf: '2026-10-25', ageDays: 2, stale: true })
+    // The production case from the launch smoke test: read on Dec 21, last completed run Oct 23.
+    const smokeTest = analystRunFreshness('2026-10-23', at('2026-12-21T15:51:00Z'))
+    expect(smokeTest).toEqual({ asOf: '2026-12-21', ageDays: 59, stale: true })
+    expect(analystStaleNotice('2026-10-23', smokeTest)).toBe(
+      'No analyst run has completed since 2026-10-23 (59 days before 2026-12-21). This is the most recent published record, not an assessment of current coverage.',
+    )
+  })
+
+  it('has no notice while the log is current', () => {
+    expect(analystStaleNotice('2026-12-20', analystRunFreshness('2026-12-20', at('2026-12-21T08:00:00Z')))).toBeNull()
+  })
+
+  it('reports an unreadable run date as stale with an unknown age, never as zero days old', () => {
+    for (const bad of ['', 'yesterday', '2026-13-45', '23/10/2026']) {
+      const f = analystRunFreshness(bad, at('2026-12-21T08:00:00Z'))
+      expect(f).toEqual({ asOf: '2026-12-21', ageDays: null, stale: true })
+      expect(analystStaleNotice(bad, f)).toContain('No analyst run has completed since')
+    }
+  })
+
+  it('never reports a negative age for a run stamped ahead of the reader clock', () => {
+    expect(analystRunFreshness('2026-12-22', at('2026-12-21T23:59:00Z'))).toEqual({ asOf: '2026-12-21', ageDays: 0, stale: false })
   })
 })

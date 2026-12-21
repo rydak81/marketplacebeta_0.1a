@@ -137,7 +137,43 @@ export interface AnalystLogRun {
   memoryWritten: number
 }
 
-/** Latest analyst run for the public log. Null when the agent has not run yet or the DB is unavailable. */
+/**
+ * The agent is scheduled once a day and stamps a run with its UTC date, so a
+ * latest completed run two or more UTC days old means at least one run did
+ * not complete.
+ */
+export const ANALYST_STALE_AFTER_DAYS = 2
+
+export interface AnalystRunFreshness {
+  /** UTC date the age was measured on. */
+  asOf: string
+  /** Whole UTC days between the run date and asOf; null when the run date is not a date. */
+  ageDays: number | null
+  stale: boolean
+}
+
+/**
+ * How old the latest completed run is. The public log always shows the last
+ * run that completed, however old; this is what lets the MCP tool and the
+ * scorecard page say so instead of presenting an old record as today's.
+ * An unreadable run date counts as stale: its age is unknown, not zero.
+ */
+export function analystRunFreshness(runDate: string, now: Date = new Date()): AnalystRunFreshness {
+  const asOf = now.toISOString().slice(0, 10)
+  const run = /^\d{4}-\d{2}-\d{2}$/.test(runDate) ? Date.parse(`${runDate}T00:00:00Z`) : NaN
+  if (!Number.isFinite(run)) return { asOf, ageDays: null, stale: true }
+  const ageDays = Math.max(0, Math.round((Date.parse(`${asOf}T00:00:00Z`) - run) / 86_400_000))
+  return { asOf, ageDays, stale: ageDays >= ANALYST_STALE_AFTER_DAYS }
+}
+
+/** Plain-language notice for a stale run; null while the log is current. */
+export function analystStaleNotice(runDate: string, freshness: AnalystRunFreshness): string | null {
+  if (!freshness.stale) return null
+  const age = freshness.ageDays === null ? '' : ` (${freshness.ageDays} days before ${freshness.asOf})`
+  return `No analyst run has completed since ${runDate}${age}. This is the most recent published record, not an assessment of current coverage.`
+}
+
+/** Latest completed analyst run for the public log. Null when the agent has not run yet or the DB is unavailable. */
 export async function loadLatestAnalystRun(): Promise<AnalystLogRun | null> {
   try {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL

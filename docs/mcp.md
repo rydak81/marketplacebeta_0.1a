@@ -29,7 +29,7 @@ projections out, hard caps, no bulk export.
 | `get_pressure_index` | The Marketplace Pressure Index: platforms and topics running hot versus their trailing baseline |
 | `get_analysis_index` | The original-analysis catalog: slug, headline, date, and the operator decision each piece is about |
 | `get_analysis_article` | One analysis article by slug: body (capped), takeaway, dated primary sources |
-| `get_analyst_log` | The resident analyst agent's latest run: assessment and watchlist |
+| `get_analyst_log` | The resident analyst agent's most recent completed run: assessment and watchlist, with `runDate`, `ageDays` and a `stale` flag (plus a `notice`) when no run has completed for two or more days |
 | `search_news` | Title search over the classified news archive — at most 10 matches, fixed fields, no pagination |
 
 ## Design notes

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { buildClassifyCronUpdate, classifyArticle, evaluateOperatorValue, extractKeywords, stripHTML } from '@/lib/news-classification'
+import { isAIBudgetExceeded } from '@/lib/ai-client'
 import { generateAndStoreArticleImage } from '@/lib/article-image-generation'
 import { isGoodArticleImage } from '@/lib/article-images'
 import { budgetExhausted } from '@/lib/news-aggregation/pipeline-helpers'
@@ -188,6 +189,11 @@ export async function POST(request: NextRequest) {
     let fixedImageCount = 0
     let generatedImageCount = 0
     const errors: any[] = []
+    // Set by the first budget refusal. Every later call would be refused the
+    // same way, so articles that need the model are skipped for the rest of
+    // the run and the response reports the outage instead of success.
+    let aiBudgetExceeded = false
+    let skippedForAIBudget = 0
 
     // Process in batches of 5 (reduced from 10 to stay within Sonnet rate limits)
     const batchSize = 5
@@ -205,6 +211,10 @@ export async function POST(request: NextRequest) {
         batch.map(async (article: any) => {
           try {
             const needsClassification = !article.ai_summary || !article.our_take
+            if (needsClassification && aiBudgetExceeded) {
+              skippedForAIBudget++
+              return
+            }
             const classified = needsClassification
               ? evaluateOperatorValue(article, await classifyArticle(article))
               : {
@@ -292,6 +302,13 @@ export async function POST(request: NextRequest) {
               classifiedCount++
             }
           } catch (error) {
+            if (isAIBudgetExceeded(error)) {
+              // Logged once per run, not once per article.
+              if (!aiBudgetExceeded) console.error('[Classify] AI budget exceeded. No article can be classified until the key budget is raised.', error.message)
+              aiBudgetExceeded = true
+              skippedForAIBudget++
+              return
+            }
             console.error(`[Classify] Error for article ${article.id}:`, error instanceof Error ? error.message : String(error))
             errors.push({ articleId: article.id, error: error instanceof Error ? error.message : String(error) })
           }
@@ -299,7 +316,23 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    console.log(`[Classify] Complete: ${classifiedCount} classified, ${enrichedCount} enriched, ${errors.length} errors, ${skippedForTime} deferred`)
+    console.log(`[Classify] Complete: ${classifiedCount} classified, ${enrichedCount} enriched, ${errors.length} errors, ${skippedForTime} deferred, ${skippedForAIBudget} skipped for AI budget`)
+
+    if (aiBudgetExceeded) {
+      return NextResponse.json({
+        success: false,
+        error: 'ai_budget_exceeded',
+        message: "The AI provider refused requests because the key's spending limit is reached. No article can be classified until the budget is raised.",
+        classifiedCount,
+        enrichedCount,
+        fixedImageCount,
+        generatedImageCount,
+        totalProcessed: unclassified.length,
+        deferredForTime: skippedForTime,
+        skippedForAIBudget,
+        errors: errors.length > 0 ? errors : undefined
+      }, { status: 503 })
+    }
 
     return NextResponse.json({
       success: true,

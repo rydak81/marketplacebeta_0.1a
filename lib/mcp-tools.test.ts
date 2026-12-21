@@ -6,6 +6,7 @@ import {
   getAnalysisIndex,
   getAnalysisArticle,
   searchNews,
+  getAnalystLog,
   NEWS_SEARCH_MAX,
   ANALYSIS_BODY_MAX,
   type NewsDb,
@@ -130,5 +131,36 @@ describe('pressure index caching', () => {
     expect(second).toBe(first)
     await getPressureIndex({ now: t0 + PRESSURE_CACHE_TTL_MS + 1, load })
     expect(loads).toBe(2)
+  })
+})
+
+describe('analyst log tool', () => {
+  const run = {
+    runDate: '2026-10-23',
+    assessment: 'Walmart marketplace growth and parcel automation led the coverage.',
+    watchlist: [{ item: 'OTIF fines', why: 'Supplier chargebacks are rising.' }],
+    articlesConsidered: 13,
+    memoryWritten: 2,
+  }
+
+  it('marks a run that is weeks old as stale and says so in plain words', async () => {
+    const out = await getAnalystLog(async () => run, new Date('2026-12-21T15:51:00Z'))
+    expect(out).toEqual({
+      ...run,
+      asOf: '2026-12-21',
+      ageDays: 59,
+      stale: true,
+      notice: 'No analyst run has completed since 2026-10-23 (59 days before 2026-12-21). This is the most recent published record, not an assessment of current coverage.',
+    })
+  })
+
+  it('returns a current run with its age and no notice', async () => {
+    const out = await getAnalystLog(async () => ({ ...run, runDate: '2026-12-20' }), new Date('2026-12-21T08:00:00Z'))
+    expect(out).toMatchObject({ runDate: '2026-12-20', asOf: '2026-12-21', ageDays: 1, stale: false })
+    expect(out).not.toHaveProperty('notice')
+  })
+
+  it('reports the log as unavailable when no completed run can be read', async () => {
+    expect(await getAnalystLog(async () => null)).toEqual({ error: 'The analyst log is not available right now.' })
   })
 })

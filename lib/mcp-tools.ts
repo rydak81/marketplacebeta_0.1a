@@ -22,7 +22,7 @@ import {
 import { loadForecasts, scoreForecasts, FORECAST_EDITION } from '@/lib/forecasts'
 import { ANALYSIS_ARTICLES, getAnalysis } from '@/lib/analysis'
 import { computePressureIndex, loadPressureArticles } from '@/lib/pressure-index'
-import { loadLatestAnalystRun } from '@/lib/analyst'
+import { analystRunFreshness, analystStaleNotice, loadLatestAnalystRun, type AnalystLogRun } from '@/lib/analyst'
 
 /** News search: bounded result set with fixed fields. */
 export const NEWS_SEARCH_MAX = 10
@@ -196,10 +196,21 @@ export function getAnalysisArticle(slug: string) {
   }
 }
 
-export async function getAnalystLog() {
-  const run = await loadLatestAnalystRun()
+/**
+ * The latest completed analyst run with its age stated. The log shows the
+ * last run that completed however old it is, so the payload carries asOf,
+ * ageDays and stale, plus a notice when stale, so a caller cannot mistake an
+ * old record for a read on current coverage.
+ */
+export async function getAnalystLog(
+  load: () => Promise<AnalystLogRun | null> = loadLatestAnalystRun,
+  now: Date = new Date(),
+) {
+  const run = await load()
   if (!run) return { error: 'The analyst log is not available right now.' }
-  return run
+  const freshness = analystRunFreshness(run.runDate, now)
+  const notice = analystStaleNotice(run.runDate, freshness)
+  return { ...run, ...freshness, ...(notice ? { notice } : {}) }
 }
 
 /** Minimal query surface the archive search needs; injected so tests need no network. */
