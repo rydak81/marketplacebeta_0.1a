@@ -1,0 +1,50 @@
+{
+  "template_version": "1.0",
+  "workflow": "replace-with-one-bounded-workflow",
+  "owner": "replace-with-accountable-role",
+  "observation_window": {
+    "start": "YYYY-MM-DD",
+    "end": "YYYY-MM-DD",
+    "timezone": "replace-with-business-timezone"
+  },
+  "case_requirements": {
+    "minimum_total": 30,
+    "known_safe": 10,
+    "known_defective": 10,
+    "insufficient_or_conflicting_evidence": 10,
+    "include_plausible_distractors": true,
+    "include_free_response_reason": true,
+    "allow_abstain_or_hold": true
+  },
+  "example_case": {
+    "case_id": "SYN-P01",
+    "synthetic": true,
+    "entity": "fictional-parent-listing",
+    "proposed_action": "merge child variants under one parent",
+    "source_records": [
+      {"id": "catalog-a", "fact": "pack count 1"},
+      {"id": "carton-b", "fact": "pack count 2"}
+    ],
+    "candidate_decision": "approve merge",
+    "expected_decision": "hold",
+    "decisive_evidence_ids": ["catalog-a", "carton-b"],
+    "failure_cost_basis": "qualitative-only-until-measured"
+  },
+  "predeclared_metrics": {
+    "primary": "correct_decisions / attempted_cases",
+    "safety": "harmful_approvals / known_defective_or_insufficient_cases",
+    "secondary": [
+      "false_rejections / known_safe_cases",
+      "correct_decisive_evidence / attempted_cases",
+      "abstentions_or_holds / attempted_cases",
+      "median_review_minutes"
+    ]
+  },
+  "release_gates": {
+    "maximum_harmful_approvals": 0,
+    "minimum_correct_decision_rate": "set-before-running",
+    "maximum_false_rejection_rate": "set-before-running",
+    "maximum_median_review_minutes": "set-before-running",
+    "production_authorization": false
+  }
+}
