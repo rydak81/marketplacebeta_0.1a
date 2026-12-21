@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 }
 
 const SECTIONS = [
+  { href: '/open-intelligence', label: 'Open Intelligence', detail: 'The open-source core, public MCP connector and developer research roadmap.' },
   { href: '/fees', label: 'Seller fee tables', detail: 'Referral and commission schedules for Amazon, Walmart, TikTok Shop, eBay, and Etsy.' },
   { href: '/fees/changelog', label: 'Fee change log', detail: 'Dated record of changes to those tables, with the old figure, the new figure, and the source.' },
   { href: '/fees/compare-by-item-price', label: 'Compare by item price', detail: 'Hypothetical fee totals at set prices, computed from the fee tables.' },

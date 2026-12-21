@@ -454,6 +454,13 @@ export default function HomePageClient({
         }
       />
 
+      <aside className="border-b border-blue-600/20 bg-blue-500/5" aria-label="Open intelligence announcement">
+        <div className="mx-auto site-width flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <p className="text-sm font-medium text-foreground"><span className="font-bold text-primary">MarketplaceBeta is going open source.</span> Connect your AI to our public MCP server and explore the research roadmap.</p>
+          <Link href="/open-intelligence" className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline">Explore Open Intelligence <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+      </aside>
+
       {/* Editorial masthead */}
       <section className="editorial-hero border-b border-border bg-card">
         <div className="mx-auto grid site-width gap-10 px-4 py-8 sm:px-6 md:py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(360px,.9fr)] lg:items-center lg:gap-12">

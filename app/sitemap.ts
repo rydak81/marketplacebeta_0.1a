@@ -236,6 +236,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/intelligence/dossier`, lastModified: pageDate('app/intelligence/dossier/page.tsx', SITE_SECTIONS_UPDATED), changeFrequency: 'monthly', priority: 0.8 },
     ...['guides', ...OPERATOR_GUIDES.map(guide => `guides/${guide.slug}`)].map(path => ({ url: `${siteUrl}/${path}`, lastModified: pageDate(['lib/operator-guides.ts', path === 'guides' ? 'app/guides/page.tsx' : 'app/guides/[slug]/page.tsx'], GUIDE_UPDATED), changeFrequency: 'monthly' as const, priority: path.startsWith('guides') ? 0.8 : 0.5 })),
     { url: `${siteUrl}/about`, lastModified: pageDate('app/about/page.tsx', SITE_SECTIONS_UPDATED), changeFrequency: 'monthly' as const, priority: 0.5 },
+    { url: `${siteUrl}/open-intelligence`, lastModified: pageDate('app/open-intelligence/page.tsx', '2026-12-21'), changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${siteUrl}/editorial-policy`, lastModified: pageDate('app/editorial-policy/page.tsx', SITE_SECTIONS_UPDATED), changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: `${siteUrl}${ANSWERS_PATH}`, lastModified: new Date(answersIndexUpdatedOn()), changeFrequency: 'weekly', priority: 0.8 },
     ...ANSWER_PAGES.map(page => ({

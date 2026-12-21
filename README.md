@@ -4,6 +4,8 @@ The Intelligence Hub for Marketplace Commerce — breaking news, platform update
 
 **Live site:** www.marketplacebeta.com
 
+**[Open Intelligence](https://marketplacebeta.com/open-intelligence)** — core source, public MCP connector, research standards and developer roadmap. See [MCP setup](docs/mcp.md).
+
 ## Features
 
 ### AI-Powered News Aggregation
