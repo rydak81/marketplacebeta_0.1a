@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-21",
+  "experiment": {
+    "status": "verified",
+    "detail": "A frozen 24-case, 48-judgment synthetic AI-review pilot was executed and independently replayed with the current unmodified scorer."
+  },
+  "visualization": {
+    "status": "verified",
+    "href": "/research/ai-review-card-pilot-v1/perfect-score-ceiling.svg",
+    "detail": "Accessible SVG values match results.json and expected-summary.json."
+  },
+  "public_evidence": {
+    "status": "verified",
+    "href": "/research/ai-review-card-pilot-v1/README.md",
+    "detail": "Synthetic inputs, raw responses, results, code, tests, provenance, hashes, limits, and reuse note are included."
+  },
+  "operator_artifact": {
+    "status": "verified",
+    "href": "/research/ai-review-card-pilot-v1/operator-runbook.md",
+    "detail": "A reusable acceptance-set template and workflow are included; teams must supply sanitized business cases and thresholds."
+  },
+  "human_comprehension_trial": {
+    "status": "pending",
+    "detail": "No human participants, review-time measure, production actions, revenue, or ROI were included."
+  }
+}
