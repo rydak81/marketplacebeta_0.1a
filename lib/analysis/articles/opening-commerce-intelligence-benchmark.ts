@@ -155,6 +155,16 @@ export const article = {
         "Save [the Python script](/research/mb-xm-001/run.py) and [observations.json](/research/mb-xm-001/observations.json) together. Run python3 run.py with Python 3.10 or later. The script scores manually coded notes for this fixed sample and generates the synthetic scenarios. It does not repeat web searches or match new products.",
         "[Read the method and data dictionary](/research/mb-xm-001/method.md), [inspect the source ledger](/research/mb-xm-001/sources.csv) or [download the blank field worksheet](/research/mb-xm-001/fieldwork.csv)."
       ]
+    },
+    {
+      "id": "reuse",
+      "title": "Dataset 1.1 and reuse",
+      "paragraphs": [
+        "The [v1.1 research dataset](/research/mb-xm-001/v1.1/dataset.json) retains all 30 search queries and brief annotations. [Read the changes](/research/mb-xm-001/v1.1/CHANGELOG.md) or download the [v1.1 observations](/research/mb-xm-001/v1.1/observations.json) and [matching replay script](/research/mb-xm-001/v1.1/run.py). The original v1.0 downloads above remain available. Developers can use the [read-only JSON API](https://marketplacebeta.com/api/research/mb-xm-001/v1.1).",
+        "© 2026 BeaconPath Holdings, LLC. The original report and v1.1 research contributions are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The standalone v1.1 replay and calculator code use [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Copies already released under AGPL-3.0 retain that license.",
+        "Suggested credit using the study date — [MarketplaceBeta Research, MB-XM-001, 1.1, 2026-12-22](https://marketplacebeta.com/intelligence/analysis/opening-commerce-intelligence-benchmark) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep applicable notices and indicate changes.",
+        "The grant excludes third-party content and marks, linked listings, descriptions, images, WebMall materials, MarketplaceBeta branding, private evidence, raw model replies and the surrounding website."
+      ]
     }
   ],
   "sources": [

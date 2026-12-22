@@ -156,8 +156,27 @@ export async function getPressureIndex(opts: { now?: number; load?: typeof loadP
   return value
 }
 
+function studyRights(slug: string) {
+  if (slug !== 'opening-commerce-intelligence-benchmark') return {}
+  return {
+    "study": "MB-XM-001",
+    "version": "1.1",
+    "copyright_holder": "BeaconPath Holdings, LLC",
+    "copyright_notice": "Copyright 2026 BeaconPath Holdings, LLC",
+    "date": "2026-12-22",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "study_url": "https://marketplacebeta.com/intelligence/analysis/opening-commerce-intelligence-benchmark",
+    "attribution": "MarketplaceBeta Research, MB-XM-001, 1.1, 2026-12-22",
+    "license_scope": "Original research only. External sources, third-party marks and MarketplaceBeta branding excluded.",
+    "date_basis": "study date",
+    "dataset_url": "https://marketplacebeta.com/research/mb-xm-001/v1.1/dataset.json"
+  }
+}
+
 export function getAnalysisIndex() {
   return ANALYSIS_ARTICLES.slice(0, 50).map((a) => ({
+    ...studyRights(a.slug),
     slug: a.slug,
     headline: a.headline,
     publishedOn: a.publishedOn,
@@ -184,6 +203,7 @@ export function getAnalysisArticle(slug: string) {
     .join('\n\n')
     .slice(0, ANALYSIS_BODY_MAX)
   return {
+    ...studyRights(article.slug),
     slug: article.slug,
     headline: article.headline,
     dek: article.dek,

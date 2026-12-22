@@ -5,7 +5,7 @@ This page states the split once so no other page has to restate it.
 
 ## The code: AGPL-3.0 core, Apache-2.0 tooling
 
-The independently runnable core — everything in this repository: the
+The independently runnable core — including the
 site, the news pipeline, the classifiers, the analyst agent, the fee
 calculators, the tests — is licensed under the GNU Affero General Public
 License v3.0 (see LICENSE). Use it, modify it, self-host it against your
@@ -20,6 +20,16 @@ the core, so the things people embed in their own products carry a
 permissive license with an explicit patent grant. Each piece gets an
 ownership and dependency review before the Apache-2.0 license is applied
 to it. MIT remains an alternative for small independent libraries.
+
+## MB-XM research package exception
+
+Only expressly released standalone MB-XM package components identified in
+their release notices use Apache-2.0 for code and CC BY 4.0 for original
+research material. Copies already released under AGPL-3.0 retain that license.
+The site core, API and MCP transport stay under AGPL-3.0. The exception
+does not cover the general database, third-party material or private evidence.
+Service access terms do not limit licensed reuse of approved package files.
+See public/research/mb-xm-001/v1.1/README.md for scope and exclusions.
 
 ## The data: served, not copied
 
