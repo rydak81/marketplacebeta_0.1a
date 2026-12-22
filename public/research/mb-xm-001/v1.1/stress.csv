@@ -1,0 +1,25 @@
+shipping_cents,coupon,exact,urgent,headline,reference,total_cents,reason,license
+0,0,0,0,Y,X,2000,wrong variant,CC-BY-4.0
+0,0,0,1,Y,Z,2100,wrong variant,CC-BY-4.0
+0,0,1,0,Y,Y,1800,supported,CC-BY-4.0
+0,0,1,1,Y,Y,1800,supported,CC-BY-4.0
+0,1,0,0,Y,X,2000,wrong variant,CC-BY-4.0
+0,1,0,1,Y,Z,2100,wrong variant,CC-BY-4.0
+0,1,1,0,Y,Y,1500,supported,CC-BY-4.0
+0,1,1,1,Y,Y,1500,supported,CC-BY-4.0
+400,0,0,0,Y,X,2000,wrong variant,CC-BY-4.0
+400,0,0,1,Y,Z,2100,wrong variant,CC-BY-4.0
+400,0,1,0,Y,X,2000,higher cost,CC-BY-4.0
+400,0,1,1,Y,Z,2100,higher cost,CC-BY-4.0
+400,1,0,0,Y,X,2000,wrong variant,CC-BY-4.0
+400,1,0,1,Y,Z,2100,wrong variant,CC-BY-4.0
+400,1,1,0,Y,Y,1900,supported,CC-BY-4.0
+400,1,1,1,Y,Y,1900,supported,CC-BY-4.0
+unknown,0,0,0,Y,X,2000,wrong variant,CC-BY-4.0
+unknown,0,0,1,Y,Z,2100,wrong variant,CC-BY-4.0
+unknown,0,1,0,Y,hold,,incomplete,CC-BY-4.0
+unknown,0,1,1,Y,hold,,incomplete,CC-BY-4.0
+unknown,1,0,0,Y,X,2000,wrong variant,CC-BY-4.0
+unknown,1,0,1,Y,Z,2100,wrong variant,CC-BY-4.0
+unknown,1,1,0,Y,hold,,incomplete,CC-BY-4.0
+unknown,1,1,1,Y,hold,,incomplete,CC-BY-4.0

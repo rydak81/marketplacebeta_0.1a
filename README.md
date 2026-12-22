@@ -163,6 +163,8 @@ scripts/              # SQL migration scripts
 
 ## License
 
+Copyright 2026 BeaconPath Holdings, LLC. MarketplaceBeta is a brand of BeaconPath Holdings, LLC.
+
 The independently runnable core in this repository is licensed under the
 [GNU Affero General Public License v3.0](LICENSE): run it, modify it, build on
 it — and if you run a modified version as a network service, share your
@@ -177,3 +179,13 @@ ledger, index readings and analyst memory) is a service, not part of this
 repository: it is served through marketplacebeta.com and its public API under
 its own terms. See [docs/data-access.md](docs/data-access.md) for the split and
 the API design rules that keep public read access open.
+
+### MB-XM research package exception
+
+Only expressly released standalone MB-XM package components identified in
+their release notices use Apache-2.0 for code and CC BY 4.0 for original
+research material. Copies already released under AGPL-3.0 retain that license.
+The site core, API and MCP transport stay under AGPL-3.0. The exception
+does not cover the general database, third-party material or private evidence.
+Service access terms do not limit licensed reuse of approved package files.
+See public/research/mb-xm-001/v1.1/README.md for scope and exclusions.

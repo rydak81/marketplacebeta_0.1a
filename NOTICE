@@ -1,5 +1,5 @@
 MarketplaceBeta (margin-intel-hub)
-Copyright 2026 Ryan Dacus
+Copyright 2026 BeaconPath Holdings, LLC
 
 The independently runnable core in this repository — the site, the news
 pipeline, the analyst agent and everything else that runs as the
@@ -17,3 +17,13 @@ The MarketplaceBeta database — the classified news archive, fee tables,
 forecast ledger, index readings and analyst memory served at
 marketplacebeta.com — is not part of this repository and is provided
 under its own access terms (see docs/data-access.md).
+
+MB-XM research package exception
+
+Only expressly released standalone MB-XM package components identified in
+their release notices use Apache-2.0 for code and CC BY 4.0 for original
+research material. Copies already released under AGPL-3.0 retain that license.
+The site core, API and MCP transport stay under AGPL-3.0. The exception
+does not cover the general database, third-party material or private evidence.
+Service access terms do not limit licensed reuse of approved package files.
+See public/research/mb-xm-001/v1.1/README.md for scope and exclusions.
