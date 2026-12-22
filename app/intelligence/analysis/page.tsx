@@ -59,10 +59,10 @@ export default function AnalysisIndexPage() {
         <p className="mt-5 text-lg leading-8 text-muted-foreground">What changed, why it matters, what to do this week, and what we are watching next. Every figure is linked to its source, and every forecast we reference is graded in public on the <Link href="/intelligence/forecasts" className="font-semibold text-primary underline">scorecard</Link>.</p>
       </section>
       {featured && <Link href={`/intelligence/analysis/${featured.slug}`} className="mt-8 block rounded-2xl bg-slate-950 p-6 text-white hover:bg-slate-900 sm:p-9">
-        <p className="text-xs font-bold uppercase tracking-widest text-teal-300">Flagship research · Opening Commerce Intelligence Benchmark</p>
-        <h2 className="mt-3 max-w-2xl text-2xl font-bold sm:text-3xl">{featured.headline}</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-slate-200">Six product requests. Two plausible matches. See what changes when the shopper needs the exact variant by tomorrow.</p>
-        <span className="mt-5 inline-block font-semibold text-teal-300">Read the study and try the calculator →</span>
+        <p className="text-xs font-bold uppercase tracking-widest text-[#93c5fd]">Flagship research · Opening Commerce Intelligence Benchmark</p>
+        <h2 className="mt-3 max-w-2xl text-2xl font-bold text-[#bfdbfe] sm:text-3xl">{featured.headline}</h2>
+        <p className="mt-3 max-w-2xl leading-7 text-white">Six product requests. Two plausible matches. See what changes when the shopper needs the exact variant by tomorrow.</p>
+        <span className="mt-5 inline-block font-semibold text-[#93c5fd]">Read the study and try the calculator →</span>
       </Link>}
       <ul className="mt-10 grid gap-5 sm:grid-cols-2">{items.filter(a => a !== featured).map(a => <li key={a.slug}><Link href={`/intelligence/analysis/${a.slug}`} className="editorial-elevated editorial-lift block h-full rounded-xl border border-border bg-card p-6"><p className="text-xs font-bold uppercase tracking-widest text-muted-foreground"><time dateTime={a.publishedOn}>{fmtDate(a.publishedOn)}</time> · {a.readTime}</p><p className="mt-3 text-xl font-bold leading-snug">{a.headline}</p><p className="mt-3 text-sm text-muted-foreground">{a.dek}</p></Link></li>)}</ul>
       <BriefCta source={ANALYSIS_HUB_SOURCE} heading="Get the next analysis in your inbox" body="The free Daily Marketplace Brief: fee changes, forecast grades and operator analysis like this." />
