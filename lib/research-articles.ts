@@ -50,6 +50,8 @@ import { article as a29 } from '@/lib/analysis/articles/ai-review-card-pilot-cei
 import { article as a30 } from '@/lib/analysis/articles/product-photo-qa-accuracy-trap'
 import { article as a31 } from '@/lib/analysis/articles/split-order-delivery-test'
 
+import { article as a32 } from '@/lib/analysis/articles/opening-commerce-intelligence-benchmark'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -84,4 +86,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a29,
   a30,
   a31,
+  a32,
 ]
