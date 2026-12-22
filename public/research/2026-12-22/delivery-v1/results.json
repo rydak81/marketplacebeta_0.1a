@@ -1,0 +1,607 @@
+{
+  "archive": {
+    "baseline": [
+      24,
+      329,
+      7.2948328267477205,
+      7.337395012699891
+    ],
+    "current": [
+      45,
+      344,
+      13.081395348837209,
+      14.006782945736434
+    ],
+    "pooledPP": 5.786562522089488,
+    "balancedPP": 6.6693879330365435
+  },
+  "archiveOrder": [
+    "hits",
+    "N",
+    "pooledPercent",
+    "balancedPercent"
+  ],
+  "omittedByIndex": [
+    {
+      "baseline": [
+        23,
+        321,
+        7.165109034267913,
+        6.599880014514161
+      ],
+      "current": [
+        43,
+        329,
+        13.069908814589665,
+        14.102990033222591
+      ],
+      "pooledPP": 5.904799780321752,
+      "balancedPP": 7.50311001870843
+    },
+    {
+      "baseline": [
+        23,
+        318,
+        7.232704402515723,
+        7.086893001527149
+      ],
+      "current": [
+        45,
+        331,
+        13.595166163141993,
+        16.007751937984498
+      ],
+      "pooledPP": 6.36246176062627,
+      "balancedPP": 8.92085893645735
+    },
+    {
+      "baseline": [
+        24,
+        311,
+        7.717041800643087,
+        8.385594300228446
+      ],
+      "current": [
+        45,
+        324,
+        13.88888888888889,
+        16.007751937984498
+      ],
+      "pooledPP": 6.171847088245802,
+      "balancedPP": 7.622157637756052
+    },
+    {
+      "baseline": [
+        24,
+        300,
+        8.0,
+        8.385594300228446
+      ],
+      "current": [
+        40,
+        332,
+        12.048192771084338,
+        10.055370985603544
+      ],
+      "pooledPP": 4.048192771084338,
+      "balancedPP": 1.6697766853750977
+    },
+    {
+      "baseline": [
+        18,
+        292,
+        6.164383561643835,
+        6.0689919836261295
+      ],
+      "current": [
+        36,
+        301,
+        11.960132890365449,
+        13.017718715393134
+      ],
+      "pooledPP": 5.795749328721613,
+      "balancedPP": 6.948726731767004
+    },
+    {
+      "baseline": [
+        22,
+        288,
+        7.638888888888889,
+        7.688730188730189
+      ],
+      "current": [
+        45,
+        305,
+        14.754098360655737,
+        16.007751937984498
+      ],
+      "pooledPP": 7.115209471766848,
+      "balancedPP": 8.319021749254308
+    },
+    {
+      "baseline": [
+        19,
+        274,
+        6.934306569343065,
+        7.086893001527149
+      ],
+      "current": [
+        38,
+        314,
+        12.101910828025478,
+        12.674418604651164
+      ],
+      "pooledPP": 5.167604258682412,
+      "balancedPP": 5.587525603124015
+    },
+    {
+      "baseline": [
+        15,
+        199,
+        7.5376884422110555,
+        7.396583311217458
+      ],
+      "current": [
+        23,
+        172,
+        13.372093023255815,
+        14.180509413067552
+      ],
+      "pooledPP": 5.834404581044759,
+      "balancedPP": 6.783926101850095
+    }
+  ],
+  "rules": [
+    "first",
+    "latestDisplayed",
+    "completeCurrent"
+  ],
+  "pairs": {
+    "carts": {
+      "AA": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "AL": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "AM": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "AS": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "LA": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LL": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LM": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LS": [
+        "late",
+        "late",
+        "late"
+      ],
+      "MA": [
+        "hold",
+        "yes",
+        "hold"
+      ],
+      "ML": [
+        "hold",
+        "late",
+        "late"
+      ],
+      "MM": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "MS": [
+        "hold",
+        "yes",
+        "hold"
+      ],
+      "SA": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "SL": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "SM": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "SS": [
+        "yes",
+        "yes",
+        "hold"
+      ]
+    },
+    "counts": [
+      {
+        "yes": 8,
+        "unsupported": 7,
+        "holds": 4,
+        "late": 4
+      },
+      {
+        "yes": 8,
+        "unsupported": 7,
+        "holds": 1,
+        "late": 7
+      },
+      {
+        "yes": 1,
+        "unsupported": 0,
+        "holds": 8,
+        "late": 7
+      }
+    ]
+  },
+  "triples": {
+    "carts": {
+      "AAA": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "AAL": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "AAM": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "AAS": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "ALA": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "ALL": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "ALM": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "ALS": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "AMA": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "AML": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "AMM": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "AMS": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "ASA": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "ASL": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "ASM": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "ASS": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "LAA": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LAL": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LAM": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LAS": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LLA": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LLL": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LLM": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LLS": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LMA": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LML": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LMM": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LMS": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LSA": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LSL": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LSM": [
+        "late",
+        "late",
+        "late"
+      ],
+      "LSS": [
+        "late",
+        "late",
+        "late"
+      ],
+      "MAA": [
+        "hold",
+        "yes",
+        "hold"
+      ],
+      "MAL": [
+        "hold",
+        "late",
+        "late"
+      ],
+      "MAM": [
+        "hold",
+        "yes",
+        "hold"
+      ],
+      "MAS": [
+        "hold",
+        "yes",
+        "hold"
+      ],
+      "MLA": [
+        "hold",
+        "late",
+        "late"
+      ],
+      "MLL": [
+        "hold",
+        "late",
+        "late"
+      ],
+      "MLM": [
+        "hold",
+        "late",
+        "late"
+      ],
+      "MLS": [
+        "hold",
+        "late",
+        "late"
+      ],
+      "MMA": [
+        "hold",
+        "yes",
+        "hold"
+      ],
+      "MML": [
+        "hold",
+        "late",
+        "late"
+      ],
+      "MMM": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "MMS": [
+        "hold",
+        "yes",
+        "hold"
+      ],
+      "MSA": [
+        "hold",
+        "yes",
+        "hold"
+      ],
+      "MSL": [
+        "hold",
+        "late",
+        "late"
+      ],
+      "MSM": [
+        "hold",
+        "yes",
+        "hold"
+      ],
+      "MSS": [
+        "hold",
+        "yes",
+        "hold"
+      ],
+      "SAA": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "SAL": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "SAM": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "SAS": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "SLA": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "SLL": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "SLM": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "SLS": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "SMA": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "SML": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "SMM": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "SMS": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "SSA": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "SSL": [
+        "yes",
+        "late",
+        "late"
+      ],
+      "SSM": [
+        "yes",
+        "yes",
+        "hold"
+      ],
+      "SSS": [
+        "yes",
+        "yes",
+        "hold"
+      ]
+    },
+    "counts": [
+      {
+        "yes": 32,
+        "unsupported": 31,
+        "holds": 16,
+        "late": 16
+      },
+      {
+        "yes": 26,
+        "unsupported": 25,
+        "holds": 1,
+        "late": 37
+      },
+      {
+        "yes": 1,
+        "unsupported": 0,
+        "holds": 26,
+        "late": 37
+      }
+    ]
+  }
+}

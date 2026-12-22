@@ -1,0 +1,50 @@
+[
+  {
+    "currentN": 15,
+    "baselineN": 8,
+    "currentHits": 2,
+    "baselineHits": 1
+  },
+  {
+    "currentN": 13,
+    "baselineN": 11,
+    "currentHits": 0,
+    "baselineHits": 1
+  },
+  {
+    "currentN": 20,
+    "baselineN": 18,
+    "currentHits": 0,
+    "baselineHits": 0
+  },
+  {
+    "currentN": 12,
+    "baselineN": 29,
+    "currentHits": 5,
+    "baselineHits": 0
+  },
+  {
+    "currentN": 43,
+    "baselineN": 37,
+    "currentHits": 9,
+    "baselineHits": 6
+  },
+  {
+    "currentN": 39,
+    "baselineN": 41,
+    "currentHits": 0,
+    "baselineHits": 2
+  },
+  {
+    "currentN": 30,
+    "baselineN": 55,
+    "currentHits": 7,
+    "baselineHits": 5
+  },
+  {
+    "currentN": 172,
+    "baselineN": 130,
+    "currentHits": 22,
+    "baselineHits": 9
+  }
+]
