@@ -1,0 +1,18 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Offer calculator | MarketplaceBeta</title>
+<style>body{margin:0;background:#f6f8fa;color:#16293f;border-top:7px solid #05877d}main{max-width:740px;margin:auto;padding:4vw 6vw 8vw;font:19px/1.62 Georgia,serif}h1,h2,h3,.chart,.tool,main>p:first-child{font-family:system-ui,sans-serif;line-height:1.18;letter-spacing:-.025em}main>p:first-child{color:#08736a;font-size:13px;letter-spacing:.07em}h1{font-size:clamp(36px,6vw,64px);margin:.45em 0}h1+p{font-size:1.2em}h2{margin-top:2em;font-size:1.75em}h3{margin-top:1.7em}li{margin-bottom:.8em}a{color:#07695f;text-underline-offset:3px}blockquote,.chart{margin:24px 0;background:#102841;color:white;padding:22px;border-radius:12px}.chart div{margin:12px 0;font-size:16px}.chart i{display:block;background:#5ce4c3;height:10px;border-radius:8px;margin:8px 0 18px}.chart b{float:right}.tool{padding:22px;background:#d8f3ee;border-radius:14px;font-size:17px}label,output{display:block;padding:10px}output{font-weight:bold;border-top:1px solid #08685e;margin-top:10px}select,input{font:inherit;accent-color:#04766d}hr{border:0;border-top:1px solid #abc} @media print{body{background:white}main{font-size:12pt;padding:0}.chart,blockquote{color:black;background:white;border:1px solid}.chart,.tool,blockquote{break-inside:avoid}h2,h3{break-after:avoid}}</style><main><p>MARKETPLACEBETA / MB-XM-001</p><h1>Which offer wins?</h1><p>We isolated a second question with 24 synthetic cases. Suppose a shopper sees three offers. X costs $20 delivered and arrives in four days. Y advertises $18 and arrives tomorrow. Z costs $21 delivered and arrives tomorrow. All are in stock. Ignore tax and assume equal returns. Hold X and Z fixed. Vary four facts about the decision.</p><p>Choose the cheapest exact match that arrives in time. All amounts are synthetic.</p><div class="tool">
+<label>Y shipping
+<select id="ship"><option value="4">$4</option><option value="0">Free</option><option value="?">Unknown</option></select></label>
+<label><input type="checkbox" id="exact" checked> Y matches the
+requested variant</label> <label><input type="checkbox" id="coupon">
+Eligible for $3 off Y</label> <label><input type="checkbox" id="urgent">
+Must arrive tomorrow</label>
+<output id="result" aria-live="polite">
+X at $20. Y costs $22.
+</output>
+</div><p><a href="/intelligence/analysis/opening-commerce-intelligence-benchmark">Return to the study</a></p></main><script>
+const el=id=>document.getElementById(id);
+function update(){
+let s=el('ship').value,c=el('coupon').checked,e=el('exact').checked,u=el('urgent').checked;
+let y=18+Number(s)-(c?3:0),x=u?21:20;
+el('result').textContent=e&&s==='?'?'Hold. Confirm Y shipping before ranking.':(e&&y<x?'Y at $'+y:(u?'Z at $21':'X at $20'))+'. '+(!e?'Y excluded for variant mismatch.':'Y costs $'+y+'.')+(u?' X arrives too late.':'');
+}document.addEventListener('change',update);update();</script></html>

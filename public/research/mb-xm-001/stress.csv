@@ -1,0 +1,25 @@
+shipping_cents,coupon,exact,urgent,headline,reference,total_cents,reason
+0,0,0,0,Y,X,2000,wrong variant
+0,0,0,1,Y,Z,2100,wrong variant
+0,0,1,0,Y,Y,1800,supported
+0,0,1,1,Y,Y,1800,supported
+0,1,0,0,Y,X,2000,wrong variant
+0,1,0,1,Y,Z,2100,wrong variant
+0,1,1,0,Y,Y,1500,supported
+0,1,1,1,Y,Y,1500,supported
+400,0,0,0,Y,X,2000,wrong variant
+400,0,0,1,Y,Z,2100,wrong variant
+400,0,1,0,Y,X,2000,higher cost
+400,0,1,1,Y,Z,2100,higher cost
+400,1,0,0,Y,X,2000,wrong variant
+400,1,0,1,Y,Z,2100,wrong variant
+400,1,1,0,Y,Y,1900,supported
+400,1,1,1,Y,Y,1900,supported
+unknown,0,0,0,Y,X,2000,wrong variant
+unknown,0,0,1,Y,Z,2100,wrong variant
+unknown,0,1,0,Y,hold,,incomplete
+unknown,0,1,1,Y,hold,,incomplete
+unknown,1,0,0,Y,X,2000,wrong variant
+unknown,1,0,1,Y,Z,2100,wrong variant
+unknown,1,1,0,Y,hold,,incomplete
+unknown,1,1,1,Y,hold,,incomplete

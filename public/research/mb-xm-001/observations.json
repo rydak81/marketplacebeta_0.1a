@@ -1,0 +1,302 @@
+[
+  {
+    "pass": "broad",
+    "id": 1,
+    "market": "Amazon",
+    "query": "site:amazon.com CeraVe moisturizing cream 19 oz jar dp",
+    "url": "",
+    "age": "",
+    "note": "blocked",
+    "product_url": 0
+  },
+  {
+    "pass": "broad",
+    "id": 1,
+    "market": "Walmart",
+    "query": "site:walmart.com CeraVe moisturizing cream 19 oz jar",
+    "url": "https://business.walmart.com/ip/CeraVe-Moisturizing-Cream-with-Pump-19-Ounce/791385061",
+    "age": "today",
+    "note": "pump",
+    "product_url": 1
+  },
+  {
+    "pass": "path",
+    "id": 1,
+    "market": "Walmart",
+    "query": "site:www.walmart.com/ip/ CeraVe moisturizing cream 19 oz jar",
+    "url": "https://www.walmart.com/ip/791385061?classType=VARIANT",
+    "age": "today",
+    "note": "pump",
+    "product_url": 1
+  },
+  {
+    "pass": "broad",
+    "id": 1,
+    "market": "TikTok Shop",
+    "query": "site:tiktok.com/shop CeraVe moisturizing cream 19 oz jar",
+    "url": "https://shop.tiktok.com/us/pdp/cerave-moisturizing-cream-with-hyaluronic-acid-for-normal-to-dry-skin/1729599347170185253",
+    "age": "last week",
+    "note": "16 oz",
+    "product_url": 1
+  },
+  {
+    "pass": "path",
+    "id": 1,
+    "market": "TikTok Shop",
+    "query": "site:shop.tiktok.com/us/pdp/ CeraVe moisturizing cream 19 oz jar",
+    "url": "https://shop.tiktok.com/us/pdp/cerave-moisturizing-cream-with-hyaluronic-acid-for-normal-to-dry-skin/1729599347170185253",
+    "age": "last week",
+    "note": "16 oz",
+    "product_url": 1
+  },
+  {
+    "pass": "broad",
+    "id": 2,
+    "market": "Amazon",
+    "query": "site:amazon.com Stanley Quencher H2.0 40 oz rose quartz dp",
+    "url": "",
+    "age": "",
+    "note": "blocked",
+    "product_url": 0
+  },
+  {
+    "pass": "broad",
+    "id": 2,
+    "market": "Walmart",
+    "query": "site:walmart.com Stanley Quencher H2.0 40 oz rose quartz",
+    "url": "https://www.walmart.com/ip/1492920928",
+    "age": "today",
+    "note": "Rose Quartz",
+    "product_url": 1
+  },
+  {
+    "pass": "path",
+    "id": 2,
+    "market": "Walmart",
+    "query": "site:www.walmart.com/ip/ Stanley Quencher H2.0 40 oz rose quartz",
+    "url": "https://www.walmart.com/ip/1492920928",
+    "age": "today",
+    "note": "Rose Quartz",
+    "product_url": 1
+  },
+  {
+    "pass": "broad",
+    "id": 2,
+    "market": "TikTok Shop",
+    "query": "site:tiktok.com/shop Stanley Quencher H2.0 40 oz rose quartz",
+    "url": "https://shop.tiktok.com/us/pdp/stanley-quencher-h2o-40oz-travel-tumbler-reusable-straw-lid/1732262505764917504",
+    "age": "2 days ago",
+    "note": "Rose Quartz 2.0",
+    "product_url": 1
+  },
+  {
+    "pass": "path",
+    "id": 2,
+    "market": "TikTok Shop",
+    "query": "site:shop.tiktok.com/us/pdp/ Stanley Quencher H2.0 40 oz rose quartz",
+    "url": "https://shop.tiktok.com/us/pdp/stanley-quencher-h2o-40oz-travel-tumbler-reusable-straw-lid/1732262505764917504",
+    "age": "2 days ago",
+    "note": "Rose Quartz 2.0",
+    "product_url": 1
+  },
+  {
+    "pass": "broad",
+    "id": 3,
+    "market": "Amazon",
+    "query": "site:amazon.com Logitech M185 wireless mouse grey dp",
+    "url": "",
+    "age": "",
+    "note": "blocked",
+    "product_url": 0
+  },
+  {
+    "pass": "broad",
+    "id": 3,
+    "market": "Walmart",
+    "query": "site:walmart.com Logitech M185 wireless mouse grey",
+    "url": "https://www.walmart.com/ip/16207314?variantFieldId=actual_color",
+    "age": "2 months ago",
+    "note": "Swift Gray",
+    "product_url": 1
+  },
+  {
+    "pass": "path",
+    "id": 3,
+    "market": "Walmart",
+    "query": "site:www.walmart.com/ip/ Logitech M185 wireless mouse grey",
+    "url": "https://www.walmart.com/ip/16207314?variantFieldId=actual_color",
+    "age": "2 months ago",
+    "note": "Swift Gray",
+    "product_url": 1
+  },
+  {
+    "pass": "broad",
+    "id": 3,
+    "market": "TikTok Shop",
+    "query": "site:tiktok.com/shop Logitech M185 wireless mouse grey",
+    "url": "https://shop.tiktok.com/us/pdp/logitech-m185-wireless-mouse-3-button-design-grey-color/1729393098329461462",
+    "age": "last month",
+    "note": "Swift Gray",
+    "product_url": 1
+  },
+  {
+    "pass": "path",
+    "id": 3,
+    "market": "TikTok Shop",
+    "query": "site:shop.tiktok.com/us/pdp/ Logitech M185 wireless mouse grey",
+    "url": "https://shop.tiktok.com/us/pdp/logitech-m185-wireless-mouse-3-button-design-grey-color/1729393098329461462",
+    "age": "last month",
+    "note": "Swift Gray",
+    "product_url": 1
+  },
+  {
+    "pass": "broad",
+    "id": 4,
+    "market": "Amazon",
+    "query": "site:amazon.com Anker Nano 511 30W white charger dp",
+    "url": "",
+    "age": "",
+    "note": "blocked",
+    "product_url": 0
+  },
+  {
+    "pass": "broad",
+    "id": 4,
+    "market": "Walmart",
+    "query": "site:walmart.com Anker Nano 511 30W white charger",
+    "url": "https://www.walmart.com/ip/1389363236",
+    "age": "today",
+    "note": "Aurora White",
+    "product_url": 1
+  },
+  {
+    "pass": "path",
+    "id": 4,
+    "market": "Walmart",
+    "query": "site:www.walmart.com/ip/ Anker Nano 511 30W white charger",
+    "url": "https://www.walmart.com/ip/1389363236",
+    "age": "today",
+    "note": "Aurora White",
+    "product_url": 1
+  },
+  {
+    "pass": "broad",
+    "id": 4,
+    "market": "TikTok Shop",
+    "query": "site:tiktok.com/shop Anker Nano 511 30W white charger",
+    "url": "https://shop.tiktok.com/us/pdp/anker-nano-30w-usb-c-gan-charger-foldable-fast-charge/1732839098863554640",
+    "age": "last month",
+    "note": "refurbished",
+    "product_url": 1
+  },
+  {
+    "pass": "path",
+    "id": 4,
+    "market": "TikTok Shop",
+    "query": "site:shop.tiktok.com/us/pdp/ Anker Nano 511 30W white charger",
+    "url": "https://shop.tiktok.com/us/pdp/anker-nano-30w-usb-c-gan-charger-foldable-fast-charge/1732839098863554640",
+    "age": "last month",
+    "note": "refurbished",
+    "product_url": 1
+  },
+  {
+    "pass": "broad",
+    "id": 5,
+    "market": "Amazon",
+    "query": "site:amazon.com Owala FreeSip 24 oz shy marshmallow dp",
+    "url": "",
+    "age": "",
+    "note": "blocked",
+    "product_url": 0
+  },
+  {
+    "pass": "broad",
+    "id": 5,
+    "market": "Walmart",
+    "query": "site:walmart.com Owala FreeSip 24 oz shy marshmallow",
+    "url": "https://www.walmart.com/ip/376468785",
+    "age": "today",
+    "note": "Shy Marshmallow",
+    "product_url": 1
+  },
+  {
+    "pass": "path",
+    "id": 5,
+    "market": "Walmart",
+    "query": "site:www.walmart.com/ip/ Owala FreeSip 24 oz shy marshmallow",
+    "url": "https://www.walmart.com/ip/376468785",
+    "age": "today",
+    "note": "Shy Marshmallow",
+    "product_url": 1
+  },
+  {
+    "pass": "broad",
+    "id": 5,
+    "market": "TikTok Shop",
+    "query": "site:tiktok.com/shop Owala FreeSip 24 oz shy marshmallow",
+    "url": "https://shop.tiktok.com/us/pdp/1732951681947243049",
+    "age": "last week",
+    "note": "Shy Marshmallow",
+    "product_url": 1
+  },
+  {
+    "pass": "path",
+    "id": 5,
+    "market": "TikTok Shop",
+    "query": "site:shop.tiktok.com/us/pdp/ Owala FreeSip 24 oz shy marshmallow",
+    "url": "https://shop.tiktok.com/us/pdp/1732951681947243049",
+    "age": "last week",
+    "note": "Shy Marshmallow",
+    "product_url": 1
+  },
+  {
+    "pass": "broad",
+    "id": 6,
+    "market": "Amazon",
+    "query": "site:amazon.com LEGO 10328 bouquet of roses dp",
+    "url": "",
+    "age": "",
+    "note": "blocked",
+    "product_url": 0
+  },
+  {
+    "pass": "broad",
+    "id": 6,
+    "market": "Walmart",
+    "query": "site:walmart.com LEGO 10328 bouquet of roses",
+    "url": "https://www.walmart.com/browse/shop-by-theme/lego-botanicals/4171_4186_1105635_2014218_4501602",
+    "age": "yesterday",
+    "note": "category",
+    "product_url": 0
+  },
+  {
+    "pass": "path",
+    "id": 6,
+    "market": "Walmart",
+    "query": "site:www.walmart.com/ip/ LEGO 10328 bouquet of roses",
+    "url": "",
+    "age": "",
+    "note": "no product URL",
+    "product_url": 0
+  },
+  {
+    "pass": "broad",
+    "id": 6,
+    "market": "TikTok Shop",
+    "query": "site:tiktok.com/shop LEGO 10328 bouquet of roses",
+    "url": "https://shop.tiktok.com/us/k/lego-roses",
+    "age": "today",
+    "note": "category",
+    "product_url": 0
+  },
+  {
+    "pass": "path",
+    "id": 6,
+    "market": "TikTok Shop",
+    "query": "site:shop.tiktok.com/us/pdp/ LEGO 10328 bouquet of roses",
+    "url": "https://shop.tiktok.com/us/pdp/flowers-bouquet-building-set-by-okra-roses-purple-home-decor/1732284059843531361",
+    "age": "3 months ago",
+    "note": "compatible substitute",
+    "product_url": 1
+  }
+]

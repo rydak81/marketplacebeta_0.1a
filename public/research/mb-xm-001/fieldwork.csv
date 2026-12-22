@@ -1,0 +1,1 @@
+request_id,session_id,agent_version,arm,observed_utc,zip_region,deadline,marketplace,source_url,rights_basis,parent_asin,child_asin_or_sku,gtin,manufacturer_code,variant,condition,pack,seller,in_stock,price_cents,shipping_cents,mandatory_fees_cents,tax_cents,eligible_discount_cents,arrival,returns,sponsored,agent_choice,reviewer_a,reviewer_b,adjudication,reason,scope,expires_utc
