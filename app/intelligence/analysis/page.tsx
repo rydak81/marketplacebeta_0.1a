@@ -26,7 +26,7 @@ const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString
 
 export default function AnalysisIndexPage() {
   const items = latestAnalysis()
-  const featured = items.find(a => a.slug === 'opening-commerce-intelligence-benchmark')
+  const featured = items.find(a => a.slug === 'open-commerce-intelligence-benchmark')
   const pageUrl = `${SITE_URL}${INDEX_PATH}`
   const jsonLd = [
     {
@@ -59,7 +59,7 @@ export default function AnalysisIndexPage() {
         <p className="mt-5 text-lg leading-8 text-muted-foreground">What changed, why it matters, what to do this week, and what we are watching next. Every figure is linked to its source, and every forecast we reference is graded in public on the <Link href="/intelligence/forecasts" className="font-semibold text-primary underline">scorecard</Link>.</p>
       </section>
       {featured && <Link href={`/intelligence/analysis/${featured.slug}`} className="mt-8 block rounded-2xl bg-slate-950 p-6 text-white hover:bg-slate-900 sm:p-9">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#93c5fd]">Flagship research · Opening Commerce Intelligence Benchmark</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-[#93c5fd]">Flagship research · Open Commerce Intelligence Benchmark</p>
         <h2 className="mt-3 max-w-2xl text-2xl font-bold text-[#bfdbfe] sm:text-3xl">{featured.headline}</h2>
         <p className="mt-3 max-w-2xl leading-7 text-white">Six product requests. Two plausible matches. See what changes when the shopper needs the exact variant by tomorrow.</p>
         <span className="mt-5 inline-block font-semibold text-[#93c5fd]">Read the study and try the calculator →</span>

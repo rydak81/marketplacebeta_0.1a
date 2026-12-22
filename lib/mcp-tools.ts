@@ -157,7 +157,7 @@ export async function getPressureIndex(opts: { now?: number; load?: typeof loadP
 }
 
 function studyRights(slug: string) {
-  if (slug !== 'opening-commerce-intelligence-benchmark') return {}
+  if (slug !== 'open-commerce-intelligence-benchmark') return {}
   return {
     "study": "MB-XM-001",
     "version": "1.1",
@@ -166,7 +166,7 @@ function studyRights(slug: string) {
     "date": "2026-12-22",
     "license": "CC-BY-4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
-    "study_url": "https://marketplacebeta.com/intelligence/analysis/opening-commerce-intelligence-benchmark",
+    "study_url": "https://marketplacebeta.com/intelligence/analysis/open-commerce-intelligence-benchmark",
     "attribution": "MarketplaceBeta Research, MB-XM-001, 1.1, 2026-12-22",
     "license_scope": "Original research only. External sources, third-party marks and MarketplaceBeta branding excluded.",
     "date_basis": "study date",

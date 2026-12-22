@@ -44,6 +44,7 @@ const nextConfig = {
         destination: 'https://marketplacebeta.com/:path*',
         permanent: true,
       },
+      { source: '/intelligence/analysis/opening-commerce-intelligence-benchmark', destination: '/intelligence/analysis/open-commerce-intelligence-benchmark', permanent: true },
       { source: '/desktop-manufacturing', destination: '/ai', permanent: true },
       // #206 used an underscore slug. No query on the destination, so Next forwards ?source=.
       { source: '/answers/ebay_trading_cards', destination: '/answers/ebay-trading-card-fees', permanent: true },
