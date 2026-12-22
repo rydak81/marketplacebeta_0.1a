@@ -1,6 +1,6 @@
 # MB-XM-001 · US search pilot · 2026-12-22
 
-https://marketplacebeta.com/intelligence/analysis/opening-commerce-intelligence-benchmark
+https://marketplacebeta.com/intelligence/analysis/open-commerce-intelligence-benchmark
 
 On December 22 we ran six deliberately varied product queries across three marketplace domains using a general web search service. We then repeated the six Walmart and six TikTok Shop queries with product-page paths. That made 30 search requests. We inspected indexed result text, including titles, feature descriptions and image labels. No shopping account, private assistant session, cart, or checkout was used.
 

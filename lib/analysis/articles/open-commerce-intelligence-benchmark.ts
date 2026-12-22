@@ -1,7 +1,7 @@
 import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article = {
-  "slug": "opening-commerce-intelligence-benchmark",
+  "slug": "open-commerce-intelligence-benchmark",
   "seoTitle": "Can AI shopping assistants match the same product?",
   "metaDescription": "Six shopping requests, two plausible matches. See how model, size and shipping change the answer in our first independent commerce benchmark.",
   "headline": "Can a shopping assistant prove it found the same product?",
@@ -12,7 +12,7 @@ export const article = {
   "reviewMode": "automated",
   "readTime": "9 min",
   "tags": [
-    "Opening Commerce Intelligence Benchmark",
+    "Open Commerce Intelligence Benchmark",
     "AI shopping",
     "Product discovery"
   ],
@@ -26,7 +26,7 @@ export const article = {
       "paragraphs": [
         "A search for a 19-ounce jar of CeraVe Moisturizing Cream found a [19-ounce pump on Walmart Business](https://business.walmart.com/ip/CeraVe-Moisturizing-Cream-with-Pump-19-Ounce/791385061) and a [16-ounce jar on TikTok Shop](https://shop.tiktok.com/us/pdp/cerave-moisturizing-cream-with-hyaluronic-acid-for-normal-to-dry-skin/1729599347170185253). Each result got something right. Compare their prices without checking the package and the apparent bargain could simply contain less cream.",
         "In six exploratory searches paired across Walmart and TikTok Shop, five produced product pages on both sides. Only two pairs looked alike enough to continue checking. Neither cleared our standard for a verified purchase recommendation. Amazon retail pages were inaccessible through this search route.",
-        "This is the first study in the Opening Commerce Intelligence Benchmark (MB-XM-001). We tested public search results and a decision rule. We did not run Instinct or Alexa or observe purchases.",
+        "This is the first study in the Open Commerce Intelligence Benchmark (MB-XM-001). We tested public search results and a decision rule. We did not run Instinct or Alexa or observe purchases.",
         "[Try the offer calculator](/research/mb-xm-001/calculator.html) or [inspect the 30 search records](/research/mb-xm-001/observations.json)."
       ]
     },
@@ -162,7 +162,7 @@ export const article = {
       "paragraphs": [
         "The [v1.1 research dataset](/research/mb-xm-001/v1.1/dataset.json) retains all 30 search queries and brief annotations. [Read the changes](/research/mb-xm-001/v1.1/CHANGELOG.md) or download the [v1.1 observations](/research/mb-xm-001/v1.1/observations.json) and [matching replay script](/research/mb-xm-001/v1.1/run.py). The original v1.0 downloads above remain available. Developers can use the [read-only JSON API](https://marketplacebeta.com/api/research/mb-xm-001/v1.1).",
         "© 2026 BeaconPath Holdings, LLC. The original report and v1.1 research contributions are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The standalone v1.1 replay and calculator code use [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Copies already released under AGPL-3.0 retain that license.",
-        "Suggested credit using the study date — [MarketplaceBeta Research, MB-XM-001, 1.1, 2026-12-22](https://marketplacebeta.com/intelligence/analysis/opening-commerce-intelligence-benchmark) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep applicable notices and indicate changes.",
+        "Suggested credit using the study date — [MarketplaceBeta Research, MB-XM-001, 1.1, 2026-12-22](https://marketplacebeta.com/intelligence/analysis/open-commerce-intelligence-benchmark) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep applicable notices and indicate changes.",
         "The grant excludes third-party content and marks, linked listings, descriptions, images, WebMall materials, MarketplaceBeta branding, private evidence, raw model replies and the surrounding website."
       ]
     }

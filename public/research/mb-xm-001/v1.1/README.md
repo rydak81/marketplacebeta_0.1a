@@ -23,6 +23,6 @@ Marketplace listings, images, product descriptions and other third-party content
 
 Suggested credit for original data and documentation — “MarketplaceBeta Research, [study ID], [version], [date]”. Link the study and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve supplied attribution, copyright, license and disclaimer notices as applicable, and identify changes and prior modifications.
 
-[MarketplaceBeta Research, MB-XM-001, 1.1, 2026-12-22](https://marketplacebeta.com/intelligence/analysis/opening-commerce-intelligence-benchmark) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+[MarketplaceBeta Research, MB-XM-001, 1.1, 2026-12-22](https://marketplacebeta.com/intelligence/analysis/open-commerce-intelligence-benchmark) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 For code, see [Apache 2.0](LICENSE). Include the license when redistributing, mark modified files and preserve applicable notices. Research citation is appreciated. It adds no condition to Apache 2.0.

@@ -28,7 +28,9 @@ export function latestAnalysis(limit = ANALYSIS_ARTICLES.length, articles: reado
 }
 
 export function getAnalysis(slug: string): AnalysisArticle | undefined {
-  return ANALYSIS_ARTICLES.find(a => a.slug === slug)
+  // Retain lookup by the original slug for existing MCP clients.
+  const canonical = slug === 'opening-commerce-intelligence-benchmark' ? 'open-commerce-intelligence-benchmark' : slug
+  return ANALYSIS_ARTICLES.find(a => a.slug === canonical)
 }
 
 export type InlinePart = { text: string; href?: string }

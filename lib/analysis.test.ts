@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { ANALYSIS_ARTICLES, latestAnalysis, parseInlineLinks } from '@/lib/analysis'
+import { ANALYSIS_ARTICLES, getAnalysis, latestAnalysis, parseInlineLinks } from '@/lib/analysis'
 // Included from this file so the fee-hub tests run without editing vitest.config.ts.
 import './fee-hub-latest-analysis.test'
 import { HISTORICAL_SLUGS, assembleArticles } from '@/lib/analysis/sort-articles'
@@ -19,6 +19,13 @@ const allText = (a: (typeof ANALYSIS_ARTICLES)[number]) => [
 const INTERNAL_PREFIXES = ['/intelligence', '/intelligence/forecasts', '/intelligence/dossier', '/intelligence/pressure-index', '/fees', '/newsletter', '/guides', '/tools', '/research', '/answers']
 
 describe('analysis articles', () => {
+  it('keeps the original benchmark lookup while listing only the canonical study', () => {
+    const study = getAnalysis('open-commerce-intelligence-benchmark')
+    expect(study?.tags).toContain('Open Commerce Intelligence Benchmark')
+    expect(getAnalysis('opening-commerce-intelligence-benchmark')).toBe(study)
+    expect(ANALYSIS_ARTICLES.some(a => a.slug === 'opening-commerce-intelligence-benchmark')).toBe(false)
+  })
+
   it('have unique slugs and valid ISO dates', () => {
     expect(new Set(ANALYSIS_ARTICLES.map(a => a.slug)).size).toBe(ANALYSIS_ARTICLES.length)
     for (const a of ANALYSIS_ARTICLES) {

@@ -60,8 +60,22 @@ describe('analysis tools', () => {
     expect(index.length).toBeLessThanOrEqual(50)
     expect(index.length).toBeGreaterThan(0)
     for (const row of index) {
-      expect(Object.keys(row).every((k) => ['slug', 'headline', 'publishedOn', 'dek', 'takeaway', 'forecastIds'].includes(k))).toBe(true)
+      const allowed = ['slug', 'headline', 'publishedOn', 'dek', 'takeaway', 'forecastIds']
+      if (row.slug === 'open-commerce-intelligence-benchmark') {
+        allowed.push('study', 'version', 'copyright_holder', 'copyright_notice', 'date', 'license',
+          'license_url', 'study_url', 'attribution', 'license_scope', 'date_basis', 'dataset_url')
+        expect(row).toMatchObject({ study: 'MB-XM-001', license: 'CC-BY-4.0',
+          study_url: `https://marketplacebeta.com/intelligence/analysis/${row.slug}` })
+      }
+      expect(Object.keys(row).every(k => allowed.includes(k))).toBe(true)
     }
+  })
+
+  it('preserves the benchmark lookup and returns its canonical URL', () => {
+    const article = getAnalysisArticle('opening-commerce-intelligence-benchmark')
+    expect(article).toEqual(getAnalysisArticle('open-commerce-intelligence-benchmark'))
+    expect(article).toMatchObject({ study: 'MB-XM-001', license: 'CC-BY-4.0',
+      url: 'https://marketplacebeta.com/intelligence/analysis/open-commerce-intelligence-benchmark' })
   })
 
   it('serves one article with a capped body and its sources', () => {
