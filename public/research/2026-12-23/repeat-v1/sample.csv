@@ -1,0 +1,16 @@
+case,tickets,run1,run2,run3
+tracking,400,P,P,F
+returns,150,P,P,P
+address,90,H,P,P
+missing_item,70,P,P,?
+invoice,60,P,P,P
+stock,50,P,P,P
+damaged,40,F,F,F
+substitution,35,F,P,P
+cancellation,30,F,P,P
+exchange,25,P,P,P
+warranty,20,P,P,P
+bundle,12,P,P,P
+tax,8,P,P,P
+gift,6,P,P,P
+duplicate,4,P,P,P

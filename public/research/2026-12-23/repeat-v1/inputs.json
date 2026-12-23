@@ -1,0 +1,14 @@
+{
+  "source": "https://artificialanalysis.ai/articles/aa-inboxbench",
+  "asOf": "2026-12-21",
+  "fields": ["scenarios","passes","any","all"],
+  "reported": {
+    "GPT-6.3 Astra (max)": [15,33,13,9],
+    "Claude Opus 5.6 (max)": [15,35,15,8]
+  },
+  "syntheticWeeklyTickets": {
+    "tracking":400,"returns":150,"address":90,"missing_item":70,"invoice":60,
+    "stock":50,"damaged":40,"substitution":35,"cancellation":30,"exchange":25,
+    "warranty":20,"bundle":12,"tax":8,"gift":6,"duplicate":4
+  }
+}

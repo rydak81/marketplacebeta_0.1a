@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 395" role="img" aria-labelledby="t d">
+<title id="t">Which queues pass matters</title>
+<desc id="d">Among 1,000 fictional weekly tickets, the volume in eight consistently passing types ranges from 140 to 895. Nine types cover 180 to 925. Bars connect the extrema.</desc>
+<rect width="600" height="395" rx="18" fill="#081b33"/>
+<g font-family="Arial,sans-serif" fill="white">
+<text x="30" y="46" font-size="30" font-weight="bold">Which queues pass matters</text>
+<text x="30" y="81" font-size="22">Tickets in eligible types · synthetic week</text>
+<path d="M50 108V292H550V108 M300 108V292" stroke="#617793" fill="none"/>
+<text x="65" y="135" font-size="22">8 of 15 types</text>
+<text x="65" y="229" font-size="22">9 of 15 types</text>
+<path d="M120 166H497.5" stroke="#72baff" stroke-width="14"/>
+<path d="M140 260H512.5" stroke="#48e1c4" stroke-width="14"/>
+<g font-size="22" font-weight="bold">
+<text x="109" y="173" text-anchor="end">140</text><text x="507" y="173">895</text>
+<text x="129" y="267" text-anchor="end">180</text><text x="522" y="267">925</text>
+</g>
+<g font-size="21" text-anchor="middle" fill="#d3e4f9"><text x="50" y="320">0</text><text x="300" y="320">500</text><text x="550" y="320">1,000</text></g>
+<text x="30" y="355" font-size="19">Minimum to maximum across possible selections</text>
+<text x="30" y="380" font-size="17" fill="#99bbdd">MarketplaceBeta Research · Dec 23, 2026 · v1</text>
+</g></svg>
