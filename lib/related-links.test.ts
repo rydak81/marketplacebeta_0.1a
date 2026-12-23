@@ -199,6 +199,21 @@ describe('eBay analysis related reading', () => {
     expect(html).toContain('What is the eBay insertion fee?')
   })
 
+  it('links the international-fee answer from that analysis page', () => {
+    const international = ANALYSIS_ARTICLES.find(a => a.slug === 'ebay-international-fee-165-eis-2026')!
+    const links = ebayAnalysisRelated(international)!
+    const answer = links.find(link => link.href === '/answers/ebay-international-fee')
+    expect(answer).toEqual({ href: '/answers/ebay-international-fee', label: "How much is eBay's international fee?", note: 'Answer' })
+    expect(links.filter(link => link.href === '/answers/ebay-international-fee')).toHaveLength(1)
+    expect(links.map(link => link.href)).toContain('/fees/ebay')
+    const cited = [...international.sections.flatMap(section => section.paragraphs), ...international.sources.map(source => source.href)].join('\n')
+    expect(cited).toContain('/answers/ebay-international-fee')
+    const html = renderToStaticMarkup(createElement(AnalysisEbayReading, { article: international }))
+    expect(html).toContain('href="/answers/ebay-international-fee"')
+    expect(html.replace(/&#x27;/g, "'")).toContain("How much is eBay's international fee?")
+    expect(html).not.toMatch(FORBIDDEN)
+  })
+
   it('picks up a later eBay article without a hand-maintained list', () => {
     const fixture = article({
       slug: 'ebay-fixture-fees',
