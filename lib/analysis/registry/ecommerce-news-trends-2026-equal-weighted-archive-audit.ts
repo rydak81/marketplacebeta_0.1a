@@ -1,1 +1,1 @@
-export { article as entry } from '../articles/2026-ecommerce-year-in-review-marketplace-seller-report'
+export { article as entry } from '../articles/ecommerce-news-trends-2026-equal-weighted-archive-audit'

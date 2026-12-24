@@ -1,7 +1,7 @@
 import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article: AnalysisArticle = {
-  slug: '2026-ecommerce-year-in-review-marketplace-seller-report',
+  slug: 'ecommerce-news-trends-2026-equal-weighted-archive-audit',
   seoTitle: '2026 e-commerce news trends by marketplace',
   metaDescription:
     'Ecommerce news trends 2026 from 7,490 audited headlines across 30 domains: logistics led raw counts, but Amazon and AI led equal-weighted publisher share.',
