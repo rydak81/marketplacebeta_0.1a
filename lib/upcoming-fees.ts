@@ -19,14 +19,32 @@
  *   gives no day.
  * - /answers/amazon-fba-fees-2027 restates the January 15 and February 1 Amazon
  *   facts already listed from the analysis article.
+ * - Amazon returns processing fees moving to the 2027 size tiers on January 15
+ *   (apparel and shoes) and February 1 (other high-return items): already listed
+ *   from the 2027 FBA fee article. The December 16 returns piece restates those
+ *   dates. The $52.45 oversize base is that piece's reading of the two rate cards.
+ * - AWD storage-reservation request deadline of December 17, 2026: the AWD
+ *   capacity piece marks that day as its own arithmetic on Amazon's three-week rule.
+ * - AWD one-time allocation adjustments lasting until March 2027: the page gives
+ *   no day.
+ * - Amazon Multi-Channel Fulfillment boxed-returns surcharge: the returns piece
+ *   says the rates are not covered there.
+ * - FedEx Demand Additional Handling and Demand Oversize amounts: the December 23
+ *   freight review lists the charges and the overall January 17 end, and does not
+ *   give the day each step starts.
+ * - Holiday return windows through January 15 and January 31, 2027: return-policy
+ *   dates, not a fee, capacity, or shipping-rate change.
+ * - USPS holiday prices running until January 17, 2027: the filing line already
+ *   records the January 17 price change, and a "temporary ... end" USPS line is
+ *   kept off the calendar.
  */
 import { getAnalysis } from '@/lib/analysis'
 
 export const UPCOMING_FEES_PATH = '/fees/upcoming'
 export const UPCOMING_FEES_TITLE = 'Upcoming Marketplace Fee Changes for 2027'
-export const UPCOMING_FEES_DESCRIPTION = 'Marketplace fee and shipping changes from December 2026: Amazon January 2027 FBA fees, UPS and FedEx rates.'
+export const UPCOMING_FEES_DESCRIPTION = 'TikTok Shop, Etsy, Walmart, Amazon 2027, UPS, FedEx and USPS fee and shipping changes.'
 /** When these lines were taken from pages already on main. */
-export const UPCOMING_FEES_AS_OF = '2026-12-08'
+export const UPCOMING_FEES_AS_OF = '2026-12-24'
 /** Inclusive first effective date this calendar records. */
 export const UPCOMING_FEE_CUTOFF = '2026-12-01'
 
@@ -49,8 +67,29 @@ const UPS_FEDEX = '/intelligence/analysis/ups-fedex-2027-rate-increase-small-sel
 const USPS = '/intelligence/analysis/usps-january-2027-price-change-fuel-surcharge'
 const USPS_FILING = '/intelligence/analysis/usps-january-2027-price-filing-fuel-surcharge-repricing-fee'
 const Q4 = '/intelligence/analysis/q4-2026-parcel-surcharge-calendar'
+const AWD = '/intelligence/analysis/amazon-awd-capacity-limits-jan-7-2027'
+const TIKTOK_HIGH_VALUE = '/intelligence/analysis/tiktok-shop-high-value-referral-fee-2-9-percent-ends-dec-31-2026'
+const TIKTOK_AUCTION = '/intelligence/analysis/tiktok-shop-live-auction-referral-fee-ends-dec-31-2026'
+const ETSY_SHARE = '/intelligence/analysis/etsy-share-and-save-6-5-to-4-percent-jan-4-2027'
+const WALMART_FAVORITES = '/intelligence/analysis/walmart-customer-favorites-incentive-ends-jan-31-2027'
+const WALMART_NSS = '/intelligence/analysis/walmart-new-seller-savings-2026-worth-it'
+const FREIGHT = '/intelligence/analysis/ecommerce-freight-parcel-surcharges-2026-archive-review'
+const SECTION_301 = '/intelligence/analysis/section-301-china-exclusions-expire-jan-9-2027'
+const ENTRY_13 = '/intelligence/analysis/cbp-entry-type-13-mandatory-jan-20-2027'
+const FOREIGN_IOR = '/intelligence/analysis/foreign-importer-of-record-ctpat-jan-5-2027'
 
 export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
+  {
+    id: 'amazon-awd-allocation-window-2026-12-04',
+    effectiveDate: '2026-12-04',
+    party: 'Amazon',
+    change: 'The one-time email window to ask for a higher AWD base allocation closed on December 4, 2026.',
+    sourcePath: AWD,
+    excerpts: [
+      'Dec 4, 2026',
+      'One-time email window to ask for a higher base allocation closed',
+    ],
+  },
   {
     id: 'ups-daily-rates-2026-12-21',
     effectiveDate: '2026-12-21',
@@ -120,6 +159,29 @@ export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
     ],
   },
   {
+    id: 'tiktok-high-value-referral-ends-2026-12-31',
+    effectiveDate: '2026-12-31',
+    party: 'TikTok Shop',
+    change: 'TikTok Shop\'s 2.9% high-value referral tier ends December 31, 2026 at 11:59:59 PM GMT-8. The normal 5% or 6% applies up to each category threshold, and only the amount above that threshold is charged 2.9%.',
+    sourcePath: TIKTOK_HIGH_VALUE,
+    excerpts: [
+      'When does TikTok Shop\'s 2.9% high-value referral fee end? December 31, 2026 at 11:59:59 PM GMT-8 (2:59:59 AM ET on January 1, 2027), per the page updated 12/01/2026.',
+      'the normal 5% or 6% rate applies up to each category threshold, and only the amount above that threshold is charged 2.9%',
+    ],
+  },
+  {
+    id: 'tiktok-live-auction-referral-ends-2026-12-31',
+    effectiveDate: '2026-12-31',
+    party: 'TikTok Shop',
+    change: 'TikTok Shop\'s reduced LIVE Auction referral fee ends December 31, 2026 at 23:59 PT. Qualified new auction sellers are charged a 4% referral fee, and high-value auction orders for existing auction sellers are settled at a 3% referral fee.',
+    sourcePath: TIKTOK_AUCTION,
+    excerpts: [
+      'When does TikTok Shop\'s reduced LIVE Auction referral fee end? December 31, 2026 at 23:59 PT (2:59 AM ET on January 1), per the policy page updated December 4, 2026.',
+      'are charged a 4% referral fee',
+      'high-value auction orders in 7 targeted categories that meet the threshold are settled at a 3% referral fee',
+    ],
+  },
+  {
     id: 'fedex-list-rates-2027-01-04',
     effectiveDate: '2027-01-04',
     party: 'FedEx',
@@ -150,6 +212,58 @@ export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
     excerpts: [
       'Jan 4, 2027',
       'Paper Air Shipping Documents $5 per package; paper 3 Day Select and Ground Shipping Documents $10 per package',
+    ],
+  },
+  {
+    id: 'etsy-share-and-save-2027-01-04',
+    effectiveDate: '2027-01-04',
+    party: 'Etsy',
+    change: 'Etsy\'s Share & Save holiday refund of 6.5% ends January 4, 2027 at 9:00 AM Eastern Time. After that the standard refund is 4%.',
+    sourcePath: ETSY_SHARE,
+    excerpts: [
+      'When does the 6.5% Share & Save refund end? At 9:00 AM Eastern Time on January 4, 2027, per Etsy\'s Share & Save Holiday Promo Terms. After that the refund is 4%.',
+    ],
+  },
+  {
+    id: 'fedex-das-zip-lists-2027-01-04',
+    effectiveDate: '2027-01-04',
+    party: 'FedEx',
+    change: 'FedEx package shipping rates increase on January 4, 2027, and Delivery Area Surcharge and Pickup Area Surcharge ZIP code lists update the same day.',
+    sourcePath: FREIGHT,
+    excerpts: [
+      'FedEx Rate Changes, updated December 21, 2026, state that FedEx package shipping rates increase on January 4, 2027 and that Delivery Area Surcharge and Pickup Area Surcharge ZIP code lists update the same day.',
+    ],
+  },
+  {
+    id: 'cbp-foreign-ior-2027-01-05',
+    effectiveDate: '2027-01-05',
+    party: 'CBP',
+    change: 'From January 5, 2027, a foreign importer of record that is not itself CTPAT validated must use a licensed customs broker that is CTPAT validated.',
+    sourcePath: FOREIGN_IOR,
+    excerpts: [
+      'takes effect January 5, 2027. From that date every entry must say whether the importer of record (IOR) is a "U.S. IOR" or a "foreign IOR", and a foreign IOR that is not itself CTPAT validated must use a licensed customs broker that is CTPAT validated',
+    ],
+  },
+  {
+    id: 'amazon-awd-capacity-2027-01-07',
+    effectiveDate: '2027-01-07',
+    party: 'Amazon',
+    change: 'Amazon will enforce maximum AWD capacity starting January 7, 2027. If the shipment exceeds your total capacity, you won\'t be able to create the shipment.',
+    sourcePath: AWD,
+    excerpts: [
+      'We\'ll enforce maximum capacity starting January 7, 2027, so you must review your allocations and plan shipments accordingly.',
+      'If the shipment exceeds your total capacity, you won\'t be able to create the shipment.',
+    ],
+  },
+  {
+    id: 'section-301-exclusions-2027-01-09',
+    effectiveDate: '2027-01-09',
+    party: 'USTR',
+    change: 'USTR extended all 178 current China Section 301 product exclusions through 11:59 p.m. eastern time on January 9, 2027.',
+    sourcePath: SECTION_301,
+    excerpts: [
+      'extends "all 178 current exclusions" from the additional duties in the China Section 301 investigation',
+      'further extend the exclusions through 11:59 p.m. eastern time on January 9, 2027.',
     ],
   },
   {
@@ -265,6 +379,18 @@ export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
     ],
   },
   {
+    id: 'usps-international-prices-2027-01-17',
+    effectiveDate: '2027-01-17',
+    party: 'USPS',
+    change: 'USPS international shipping prices rise 7.9% on average for Priority Mail Express International, Priority Mail International, First-Class Package International Service and International Priority Airmail. Scheduled for January 17, 2027, still subject to PRC review.',
+    sourcePath: USPS_FILING,
+    excerpts: [
+      'effective at 12:01 a.m. on January 17, 2027.',
+      'Up 7.9% on average for Priority Mail Express International, Priority Mail International, First-Class Package International Service and International Priority Airmail; no fuel surcharge "at this time"',
+      'The changes are scheduled for 12:01 a.m. on January 17 and are still subject to PRC review.',
+    ],
+  },
+  {
     id: 'fedex-demand-surcharge-last-day-2027-01-17',
     effectiveDate: '2027-01-17',
     party: 'FedEx',
@@ -285,6 +411,59 @@ export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
     excerpts: [
       'Jan 18, 2027',
       'Its paper-document fees follow on January 18 ($25 per shipment for non-electronic trade documents, $5 for manual paper air waybills)',
+    ],
+  },
+  {
+    id: 'fedex-additional-handling-2027-01-18',
+    effectiveDate: '2027-01-18',
+    party: 'FedEx',
+    change: 'On January 18, 2027, FedEx Additional Handling Surcharge – Dimension minimum billable weight rises from 40 lbs. to 50 lbs.',
+    sourcePath: FREIGHT,
+    excerpts: [
+      'On Jan 18, 2027, FedEx Additional Handling Surcharge – Dimension minimum billable weight rises from 40 lbs. to 50 lbs.',
+    ],
+  },
+  {
+    id: 'fedex-international-residential-2027-01-18',
+    effectiveDate: '2027-01-18',
+    party: 'FedEx',
+    change: 'On January 18, 2027, FedEx applies the Residential Delivery Charge to qualifying international shipments to the U.S. and Canada.',
+    sourcePath: FREIGHT,
+    excerpts: [
+      'On Jan 18, 2027, FedEx Additional Handling Surcharge – Dimension minimum billable weight rises from 40 lbs. to 50 lbs.; Paper Document Fee $25/shipment; Paper Air Waybill Fee $5/shipment; Residential Delivery Charge applies to qualifying international shipments to the U.S. and Canada.',
+    ],
+  },
+  {
+    id: 'cbp-entry-type-13-2027-01-20',
+    effectiveDate: '2027-01-20',
+    party: 'CBP',
+    change: 'The compliance date for the mail-entry rules that send covered international mail parcels to Entry Type 13 or formal entry is January 20, 2027.',
+    sourcePath: ENTRY_13,
+    excerpts: [
+      'The compliance date for 19 CFR 145.12(a)(2)(v) and (vi) is January 20, 2027.',
+    ],
+  },
+  {
+    id: 'walmart-customer-favorites-2027-01-31',
+    effectiveDate: '2027-01-31',
+    party: 'Walmart',
+    change: 'Walmart Customer Favorites discounts apply for 90 days from the date the item becomes active and transactable, or until January 31, 2027, whichever comes first. The tiers are 25% or 100% off referral fees.',
+    sourcePath: WALMART_FAVORITES,
+    excerpts: [
+      'When does the Walmart Customer Favorites incentive end? January 31, 2027.',
+      'After the seller has opted in, discounts on eligible items will apply for 90 days from the date the item becomes active and transactable on Walmart.com, or until Jan. 31, 2027, whichever comes first.',
+      '25% off referral fees for 90 days if you list an eligible Customer Favorite item and "meet or beat competitor pricing", or 100% off referral fees for 90 days if you also "enable fast, free shipping."',
+    ],
+  },
+  {
+    id: 'walmart-new-seller-savings-2027-01-31',
+    effectiveDate: '2027-01-31',
+    party: 'Walmart',
+    change: 'Walmart\'s New-Seller Savings program runs from February 2, 2026 to January 31, 2027. Discounts run until January 31, 2027 or until the seller hits the maximum, whichever comes first.',
+    sourcePath: WALMART_NSS,
+    excerpts: [
+      'Walmart\'s New-Seller Savings 2026 page says the program runs from February 2, 2026 to January 31, 2027',
+      'Discounts run from the moment you complete onboarding until January 31, 2027 or until you hit the maximum, whichever comes first.',
     ],
   },
   {
@@ -310,6 +489,16 @@ export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
     change: 'On February 1, 2027, Amazon Warehousing and Distribution processing becomes $1.55 a box and transportation $1.58 per cubic foot, and the 3.5% surcharge extends to AWD transportation and Multi-Channel Distribution.',
     sourcePath: AMAZON,
     excerpts: ['February 1, 2027: Amazon Warehousing and Distribution processing becomes $1.55 a box and transportation $1.58 per cubic foot, and the 3.5% surcharge extends to AWD transportation and Multi-Channel Distribution'],
+  },
+  {
+    id: 'amazon-awd-reservation-fees-2027-02-01',
+    effectiveDate: '2027-02-01',
+    party: 'Amazon',
+    change: 'From February 1, 2027, an AWD storage reservation is charged at the base AWD storage rate plus 5%, monthly, on the reserved volume.',
+    sourcePath: AWD,
+    excerpts: [
+      'From February 1, 2027, the base AWD storage rate plus 5%, charged monthly on the reserved volume, not on what you use, per Amazon\'s',
+    ],
   },
   {
     id: 'amazon-returns-other-2027-02-01',
