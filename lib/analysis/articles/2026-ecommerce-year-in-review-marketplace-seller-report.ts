@@ -2,28 +2,29 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article: AnalysisArticle = {
   slug: '2026-ecommerce-year-in-review-marketplace-seller-report',
-  seoTitle: '2026 Ecommerce Year-in-Review: 2027 Stack',
+  seoTitle: '2026 e-commerce news trends by marketplace',
   metaDescription:
-    'Audited 7,490 2026 headlines across 30 domains: AI, Amazon, and freight coverage diverged from Q1 2027 fee, parcel, and customs cost deadlines.',
+    'Ecommerce news trends 2026 from 7,490 audited headlines across 30 domains: logistics led raw counts, but Amazon and AI led equal-weighted publisher share.',
   headline:
-    '2026 E-Commerce Year-in-Review: what 7,490 audited headlines missed before the Q1 2027 cost stack',
-  dek: 'Across 7,490 audited 2026 ecommerce headlines from 30 domains through December 24, raw volume overstates freight more than three-to-one while equal-weighted publisher share rose for AI and Amazon—and fell for logistics and customs right before January 2027 fee, postal, and border deadlines.',
+    'Ecommerce news trends 2026: what 7,490 audited headlines show once every publisher gets an equal vote',
+  dek: 'Across 7,490 audited 2026 ecommerce headlines from 30 domains through December 24, raw volume made logistics look like the biggest story, overstating freight more than three-to-one against its equal-weighted publisher share. Give each publisher one vote and Amazon leads, AI follows, and the Spring-to-Fall shift runs toward Amazon and AI and away from logistics and customs.',
   publishedOn: '2026-12-24',
   updatedOn: '2026-12-24',
   author: 'MarketplaceBeta Research',
   reviewMode: 'automated',
   readTime: '11 min',
-  tags: ['Original research', '2026 in review', 'Amazon', 'Logistics', 'Ecommerce AI'],
+  tags: ['Original research', 'Ecommerce news trends', 'Amazon', 'Logistics', 'Ecommerce AI'],
   takeaway:
-    'Stop budgeting Q1 2027 from raw news volume. Equal-weighted coverage across 30 domains shows AI and Amazon gained publisher share into Fall while logistics, customs, and Amazon fee-policy coverage shrank—even as Amazon FBA (+$0.19/unit average Jan 15, storage restructure Feb 1), USPS (+5.9% domestic average and 11% fuel surcharge Jan 17), and CBP Entry Type 13 (Jan 20) lock in higher landed costs.',
+    'Read 2026 marketplace coverage by publisher, not by headline count. Once each of the 30 domains gets one equal vote, Amazon leads the year at 27.53% and logistics drops from 21.31% raw to 6.15%, and in the matched 11-domain cohort Amazon and AI gained equal-weighted share from Spring to Fall while logistics, trade/customs, and Amazon fee-policy coverage lost it.',
   forecastIds: ['F1', 'F2', 'F3', 'F5', 'F7', 'F8', 'F10', 'F12'],
-  newsletterSource: 'campaign_kw_ecom_yir_2026',
+  newsletterSource: 'campaign_kw_ecom_trends_2026',
   sections: [
     {
       id: 'decision-first',
       title: 'Decision First: bottom-line operator call',
       paragraphs: [
-        '[Observed] Across 7,490 audited 2026 ecommerce headlines from 30 domains through 2026-12-24T10:00:00Z, raw volume made logistics look like the largest story (21.31% raw vs. 6.15% equal-weighted), while equal-weighted share in our matched 11-domain cohort rose for Amazon (22.11% to 26.86%) and AI (15.82% to 18.01%) and fell for logistics (12.98% to 9.67%) and trade/customs (2.92% to 1.06%). [Hypothesis] Operators should re-price every Q1 2027 SKU against dated fee, postal, and customs schedules—especially January 15 (Amazon FBA), January 17 (USPS), January 20 (CBP Entry Type 13), and February 1 (Amazon storage and low-inventory rules)—rather than treating quieter Fall cost coverage as margin relief.',
+        '[Observed] Across 7,490 audited 2026 ecommerce headlines from 30 domains through 2026-12-24T10:00:00Z, raw volume made logistics look like the largest story (21.31% raw vs. 6.15% equal-weighted), while Amazon led equal-weighted share at 27.53%, AI followed at 11.63%, and Etsy appeared in just 0.48% of raw titles; in our matched 11-domain cohort, equal-weighted share rose from Spring to Fall for Amazon (22.11% to 26.86%) and AI (15.82% to 18.01%) and fell for logistics (12.98% to 9.67%) and trade/customs (2.92% to 1.06%).',
+        '[Hypothesis] Operators should read coverage pillar by pillar and publisher by publisher, and treat quieter Fall cost coverage as a gap in attention rather than margin relief.',
       ],
     },
     {
@@ -33,7 +34,7 @@ export const article: AnalysisArticle = {
         '[Observed] Every archive metric below reflects deterministic title-regex screening and deduplication through 2026-12-24T10:00:00Z. Every fee, postal, and customs rate comes from re-reading the canonical official source on 2026-12-24 or our verified [fee changelog](/fees/changelog).',
       ],
       table: {
-        caption: 'Core 2026 Year-in-Review evidence, labels, sources, and UTC cutoffs',
+        caption: 'Core 2026 cross-pillar evidence, labels, sources, and UTC cutoffs',
         headings: ['Claim', 'Label', 'Evidence / Sources', 'Cutoff'],
         rows: [
           [
@@ -141,58 +142,17 @@ export const article: AnalysisArticle = {
     },
     {
       id: 'q1-2027-cost-stack',
-      title: 'From 2026 coverage to the Q1 2027 operator cost stack',
+      title: 'Where quieter cost coverage meets the Q1 2027 calendar',
       paragraphs: [
-        '[Observed] While Fall coverage shifted toward AI and general Amazon news, marketplaces, carriers, and border agencies locked in a tight sequence of dated Q1 2027 cost and compliance changes. On November 5, 2026, Amazon announced that FBA fulfillment fees increase by $0.19 per unit sold on average (approximately 0.8% of the average selling price) on January 15, 2027 while keeping the April 2026 FBA fuel and logistics surcharge unchanged; on February 1, 2027, Amazon eliminates the storage utilization surcharge, folds the aged inventory surcharge into one age-based monthly storage rate (flat or lower under six months, higher for aged stock), and updates the low-inventory-level fee from trailing 30- and 90-day sales.',
-        '[Observed] Two days after Amazon’s January 15 fulfillment reset, USPS domestic shipping services prices rise 5.9% on average on January 17, 2027 (Priority Mail, Priority Mail Express, USPS Ground Advantage, and Parcel Select), and USPS converts its April 2026 8% transportation adjustment into a permanent 8% fuel surcharge plus an additional 3% for an 11% domestic fuel surcharge (not applied to international products; reevaluated July 2027). Three days later, on January 20, 2027, CBP’s mandatory electronic Entry Type 13 rule takes effect in ACE for informal entry of international postal shipments subject to Section 201, 232, or 301 duties or Partner Government Agency jurisdiction.',
-        '[Observed] Operators selling across multiple channels also face dated promotional cutoffs documented in our live explainers and [fee pages](/fees/changelog): [TikTok Shop’s 2.9% high-value referral tier](/intelligence/analysis/tiktok-shop-high-value-referral-fee-2-9-percent-ends-dec-31-2026) ends December 31, 2026 (check [TikTok Shop fees](/fees/tiktok-shop), where the published table lists 6% and the reported, unconfirmed 8% from August 4, 2026 remains unconfirmed), [Etsy Share & Save](/intelligence/analysis/etsy-share-and-save-6-5-to-4-percent-jan-4-2027) resets from 6.5% to 4% on January 4, 2027 ([Etsy fees](/fees/etsy)), and [Walmart Customer Favorites](/intelligence/analysis/walmart-customer-favorites-incentive-ends-jan-31-2027) discounts cap out by January 31, 2027 ([Walmart fees](/fees/walmart)). Compare channel take-rates directly on our [Amazon](/fees/amazon) and [eBay](/fees/ebay) fee pages. Our dated explainers cover the [Amazon 2027 FBA fee changes](/intelligence/analysis/amazon-2027-fba-fee-changes-storage-low-inventory), the [USPS January 2027 price filing](/intelligence/analysis/usps-january-2027-price-filing-fuel-surcharge-repricing-fee) and [CBP Entry Type 13](/intelligence/analysis/cbp-entry-type-13-mandatory-jan-20-2027).',
+        '[Observed] Logistics, trade/customs, and Amazon fee-policy coverage all lost equal-weighted share from Spring to Fall, but the dated Q1 2027 cost changes did not go away; our pillar deep-dives on [Amazon seller fee and policy trends](/intelligence/analysis/amazon-seller-fee-policy-trends-2026-archive-review) and [freight, parcel surcharges, and customs](/intelligence/analysis/ecommerce-freight-parcel-surcharges-2026-archive-review) lay out those schedules, including the [Amazon 2027 FBA fee changes](/intelligence/analysis/amazon-2027-fba-fee-changes-storage-low-inventory), the [USPS January 2027 price filing](/intelligence/analysis/usps-january-2027-price-filing-fuel-surcharge-repricing-fee), and [CBP Entry Type 13](/intelligence/analysis/cbp-entry-type-13-mandatory-jan-20-2027). [Observed] Other channels have their own dated cutoffs: [TikTok Shop’s 2.9% high-value referral tier](/intelligence/analysis/tiktok-shop-high-value-referral-fee-2-9-percent-ends-dec-31-2026) ends December 31, 2026 (check [TikTok Shop fees](/fees/tiktok-shop), where the published table lists 6% and the reported, unconfirmed 8% from August 4, 2026 remains unconfirmed), [Etsy Share & Save](/intelligence/analysis/etsy-share-and-save-6-5-to-4-percent-jan-4-2027) resets from 6.5% to 4% on January 4, 2027 ([Etsy fees](/fees/etsy)), and [Walmart Customer Favorites](/intelligence/analysis/walmart-customer-favorites-incentive-ends-jan-31-2027) discounts cap out by January 31, 2027 ([Walmart fees](/fees/walmart)). Compare channel take-rates on our [fee changelog](/fees/changelog) and the [Amazon](/fees/amazon) and [eBay](/fees/ebay) fee pages.',
       ],
       table: {
-        caption: 'Key Q1 2027 dated cost and compliance milestones verified on 2026-12-24',
-        headings: ['Effective Date', 'Platform / Agency', 'Verified Change', 'Primary Explainer'],
+        caption: 'Other-channel dated cutoffs heading into Q1 2027 (verified on 2026-12-24)',
+        headings: ['Effective Date', 'Platform', 'Verified Change'],
         rows: [
-          [
-            '2026-12-31',
-            'TikTok Shop',
-            'Temporary 2.9% high-value referral tier ends; published base table lists 6% (the reported, unconfirmed 8%)',
-            'TikTok Shop 2.9% tier',
-          ],
-          [
-            '2027-01-04',
-            'Etsy',
-            'Holiday Share & Save 6.5% credit steps down to the standard 4% rate',
-            'Etsy Share & Save',
-          ],
-          [
-            '2027-01-15',
-            'Amazon FBA',
-            'Fulfillment fees rise $0.19/unit on average (~0.8% of ASP); April 2026 fuel/logistics surcharge remains unchanged',
-            'Amazon 2027 FBA fees',
-          ],
-          [
-            '2027-01-17',
-            'USPS',
-            'Domestic shipping prices rise 5.9% on average; permanent 8% + 3% = 11% domestic fuel surcharge starts',
-            'USPS January 2027 filing',
-          ],
-          [
-            '2027-01-20',
-            'CBP',
-            'Electronic Entry Type 13 mandatory in ACE for covered international postal shipments (otherwise formal entry)',
-            'CBP Entry Type 13',
-          ],
-          [
-            '2027-01-31',
-            'Walmart',
-            'Customer Favorites referral-fee discount window caps out no later than January 31, 2027',
-            'Walmart Customer Favorites',
-          ],
-          [
-            '2027-02-01',
-            'Amazon FBA',
-            'Storage utilization surcharge ends; aged inventory merges into age-based monthly storage; low-inventory-level fee updates',
-            'Amazon 2027 FBA fees',
-          ],
+          ['2026-12-31', 'TikTok Shop', 'Temporary 2.9% high-value referral tier ends; published base table lists 6% (the reported, unconfirmed 8%)'],
+          ['2027-01-04', 'Etsy', 'Holiday Share & Save 6.5% credit steps down to the standard 4% rate'],
+          ['2027-01-31', 'Walmart', 'Customer Favorites referral-fee discount window caps out no later than January 31, 2027'],
         ],
       },
     },
@@ -203,7 +163,7 @@ export const article: AnalysisArticle = {
         '[Forecast] All 12 forecasts logged in Edition 1 (October 14, 2026) of the [Intelligence Dossier](/intelligence/dossier) remain open on our [forecast scorecard](/intelligence/forecasts) as of 2026-12-24. Four near-term calls (F1-F4) resolve on 2027-01-31, and four structural calls across Amazon fees (F5), agentic commerce (F7, F12), and tariffs/customs (F8, F10) carry into 2027. No forecast is scored hit or miss here until its resolve-by dataset closes.',
       ],
       table: {
-        caption: 'Status of the eight forecasts directly tied to this Year-in-Review (as of 2026-12-24)',
+        caption: 'Status of the eight forecasts directly tied to this cross-pillar analysis (as of 2026-12-24)',
         headings: ['ID', 'Status', 'Resolve By', 'Confirm / Kill Triggers to Watch'],
         rows: [
           [
@@ -284,9 +244,9 @@ export const article: AnalysisArticle = {
       title: 'Frequently asked questions',
       paragraphs: [],
       bullets: [
-        'How many 2026 headlines were audited for this Year-in-Review? [Observed] Through 2026-12-24T10:00:00Z, we screened 8,517 records dated in 2026, excluded 764 ineligible rows, 40 editorial exclusions, and 223 duplicates on normalized (domain, title), leaving 7,490 unique eligible headlines across 30 unique domains.',
+        'How many 2026 headlines were audited for this ecommerce news trends study? [Observed] Through 2026-12-24T10:00:00Z, we screened 8,517 records dated in 2026, excluded 764 ineligible rows, 40 editorial exclusions, and 223 duplicates on normalized (domain, title), leaving 7,490 unique eligible headlines across 30 unique domains.',
         'Why do raw headline counts and equal-weighted domain shares disagree so sharply on logistics? [Observed] One freight publisher (freightwaves.com) supplied 2,596 of the 7,490 titles (34.66%), and the top five sources supplied 73.95%. Logistics accounted for 21.31% of raw headlines (1,596 titles across 15 domains) but 6.15% on an equal-weighted 30-domain basis, whereas Amazon led equal-weighted share at 27.53% (1,182 titles across 22 domains).',
-        'Which Q1 2027 dates carry the highest immediate margin risk for marketplace sellers? [Observed] Amazon FBA fulfillment fees rise $0.19/unit on average on January 15, 2027 (with the April 2026 fuel/logistics surcharge unchanged); USPS domestic shipping prices rise 5.9% on average with an 11% domestic fuel surcharge on January 17; CBP Entry Type 13 becomes mandatory for covered international mail on January 20; and Amazon’s unified age-based storage and updated low-inventory-level fee take effect February 1.',
+        'Which marketplace topics gained or lost publisher share between Spring and Fall 2026? [Observed] In the matched 11-domain cohort, equal-weighted share rose for Amazon from 22.11% to 26.86% (+4.75 pp) and for AI from 15.82% to 18.01% (+2.19 pp), and fell for logistics from 12.98% to 9.67% (-3.31 pp), trade and customs from 2.92% to 1.06% (-1.86 pp), and Amazon fee/policy from 1.19% to 1.03% (-0.16 pp). The 97 eligible titles dated October 12-18 are excluded from the Fall window.',
         'Does rising Fall AI headline share prove that agentic commerce already drives meaningful merchant sales? [Observed] No. In the matched 11-domain cohort, equal-weighted AI share rose from 15.82% in Spring to 18.01% in Fall, which measures publisher attention—not verified merchant demand, ad spend, or conversion. Track Forecasts F3 (resolve-by 2027-01-31) and F12 (resolve-by 2027-10-31) for session and conversion telemetry.',
       ],
     },
