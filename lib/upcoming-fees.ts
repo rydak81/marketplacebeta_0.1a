@@ -173,12 +173,11 @@ export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
     id: 'tiktok-live-auction-referral-ends-2026-12-31',
     effectiveDate: '2026-12-31',
     party: 'TikTok Shop',
-    change: 'TikTok Shop\'s reduced LIVE Auction referral fee ends December 31, 2026 at 23:59 PT. Qualified new auction sellers are charged a 4% referral fee, and high-value auction orders for existing auction sellers are settled at a 3% referral fee.',
+    change: 'TikTok Shop\'s reduced LIVE Auction referral fee ends December 31, 2026 at 23:59 PT. Qualified Seller LIVE Auction orders with a $1 starting bid from new auction sellers are charged a 4% referral fee, and high-value auction orders in 7 targeted categories that meet the threshold are settled at a 3% referral fee for existing auction sellers.',
     sourcePath: TIKTOK_AUCTION,
     excerpts: [
       'When does TikTok Shop\'s reduced LIVE Auction referral fee end? December 31, 2026 at 23:59 PT (2:59 AM ET on January 1), per the policy page updated December 4, 2026.',
-      'are charged a 4% referral fee',
-      'high-value auction orders in 7 targeted categories that meet the threshold are settled at a 3% referral fee',
+      'qualified Seller LIVE Auction orders with a $1 starting bid from New Auction Sellers "are charged a 4% referral fee," and "high-value auction orders in 7 targeted categories that meet the threshold are settled at a 3% referral fee" for Existing Auction Sellers.',
     ],
   },
   {
