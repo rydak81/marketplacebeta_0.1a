@@ -135,6 +135,7 @@ export default function UpcomingFeesPage() {
             <li><Link href="/fees/changelog" className="font-medium text-primary underline underline-offset-4">Fee change log</Link></li>
             <li><Link href="/fees" className="font-medium text-primary underline underline-offset-4">Marketplace fees by category</Link></li>
             <li><Link href="/answers/amazon-fba-fees-2027" className="font-medium text-primary underline underline-offset-4">What changes in Amazon FBA fees in 2027?</Link></li>
+            <li><Link href="/answers/usps-january-2027-price-change" className="font-medium text-primary underline underline-offset-4">What is the USPS January 2027 price change?</Link></li>
           </ul>
         </section>
 

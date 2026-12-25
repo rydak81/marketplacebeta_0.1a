@@ -238,6 +238,26 @@ describe('eBay analysis related reading', () => {
   })
 })
 
+describe('USPS analysis related reading', () => {
+  it('links the January 2027 price-change answer from that analysis page', () => {
+    const usps = ANALYSIS_ARTICLES.find(a => a.slug === 'usps-january-2027-price-change-fuel-surcharge')!
+    const links = visiblePeerReading(usps)!
+    const answer = links.find(link => link.href === '/answers/usps-january-2027-price-change')
+    expect(answer).toEqual({
+      href: '/answers/usps-january-2027-price-change',
+      label: 'What is the USPS January 2027 price change?',
+      note: 'Answer',
+    })
+    expect(links.filter(link => link.href === '/answers/usps-january-2027-price-change')).toHaveLength(1)
+    const cited = [...usps.sections.flatMap(section => section.paragraphs), ...usps.sources.map(source => source.href)].join('\n')
+    expect(cited).toContain('/answers/usps-january-2027-price-change')
+    const html = renderToStaticMarkup(createElement(AnalysisPeerReading, { article: usps }))
+    expect(html).toContain('href="/answers/usps-january-2027-price-change"')
+    expect(html).toContain('What is the USPS January 2027 price change?')
+    expect(html).not.toMatch(FORBIDDEN)
+  })
+})
+
 describe('Amazon analysis related reading', () => {
   it('links the returns-processing answer from that analysis page', () => {
     const returns = ANALYSIS_ARTICLES.find(a => a.slug === 'amazon-returns-processing-fee-2027-size-tiers')!

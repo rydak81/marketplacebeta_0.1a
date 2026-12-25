@@ -73,6 +73,8 @@ export function AnswerView({ page }: { page: AnswerPage }) {
             ))}
           </p>
 
+          <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">AI-assisted research and review.</p>
+
           {page.faqs && page.faqs.length > 0 ? (
             <section id="faq" className="mt-10">
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white">FAQ</h2>
