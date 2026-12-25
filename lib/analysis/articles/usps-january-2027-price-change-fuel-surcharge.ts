@@ -7,7 +7,7 @@ export const article = {
     "headline": "January 17 may not be a USPS price cut. A weekly fuel surcharge starts the same month.",
     "dek": "Two temporary USPS increases end on January 17, 2027, and USPS says a weekly fuel surcharge starts in January. It has not published a start date, a first percentage or a formula. UPS and FedEx general rate increases land before then, on December 21 and January 4. Here is the calendar, the one number to watch, and what to fix before peak ends.",
     "publishedOn": "2026-10-27",
-    "updatedOn": "2026-10-27",
+    "updatedOn": "2026-12-25",
     "author": "MarketplaceBeta Intelligence",
     "readTime": "6 min",
     "tags": [
@@ -29,6 +29,7 @@ export const article = {
         "title": "What changed",
         "paragraphs": [
           "Update, December 8, 2026: This piece was published October 27, before USPS's November 12 filing. USPS has since filed a flat 11% fuel surcharge from January 17, 2027, which makes the April 8% permanent, plus a 20% repricing fee. See our [January 2027 filing analysis](/intelligence/analysis/usps-january-2027-price-filing-fuel-surcharge-repricing-fee).",
+          "The short version of this piece is [What is the USPS January 2027 price change?](/answers/usps-january-2027-price-change).",
           "On October 26 the Postal Service published a [fuel surcharge FAQ](https://postalpro.usps.com/fuel-surcharge-faqs) on its PostalPro site. It says the surcharge \"will be charged on all competitively priced packages and calculated as a percentage of the base postage,\" updated weekly from the diesel and jet fuel prices on the US Energy Information Administration's website. The FAQ gives the start as \"January 2027\" and lists Priority Mail Express, Priority Mail, USPS Ground Advantage and Parcel Select, including their return services. It applies to retail and commercial shippers, domestic only, and says negotiated service agreements \"may have customized language\". Supply Chain Dive reported the same points the same day.",
           "The FAQ says Ground Advantage and Parcel Select follow diesel, Priority Mail and Priority Mail Express follow jet fuel, and each week's percentage is published \"3-4 days prior to implementation for jet fuel, 3-5 days for diesel\". It gives no starting percentage, formula, cap or floor, and no start date beyond \"January\". We searched the Federal Register on October 27 and found no USPS or Postal Regulatory Commission (PRC) notice that mentions a fuel surcharge. We could not check the Postal Bulletin or the PRC docket list directly, so treat \"not published\" as \"not found\".",
           "This lands on top of two temporary increases that are separate and stack. USPS's August 25 notice to the PRC (Docket CP2026-10) says the holiday prices are \"in addition\" to the transportation-related increase from March. Both end at 12:00 a.m. Central on January 17, 2027. The first is the increase on base postage for the same four products that took effect April 26, which USPS's Governors set at 8.0% on average and which USPS called in its March 25 release \"a necessary bridge to a permanent mechanism\". The second is the holiday pricing that started October 4, which the Governors set at 6.0% on average and which adds $0.40 to $0.75 to a 0–3 lb Ground Advantage label depending on zone and retail or commercial pricing, per the USPS announcement of August 25. Both Governors' decisions say prices \"will be rolled back to approved levels\" on January 17, and the restored prices apply \"unless the Governors take further action to adjust prices.\"",
@@ -218,6 +219,11 @@ export const article = {
         "label": "Etsy Help: Fees and taxes for selling on Etsy",
         "href": "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
         "context": "Transaction fee is 6.5% of the total order amount and applies to shipping and gift wrapping; payment processing fees are taken from the total sale price including shipping (US: 3% + $0.25, per Etsy's payment processing help page)."
+      },
+      {
+        "label": "MarketplaceBeta: What is the USPS January 2027 price change?",
+        "href": "/answers/usps-january-2027-price-change",
+        "context": "Short answer: temporary 8% and holiday prices were set to end January 17, 2027. The December 8 update records a flat 11% fuel surcharge that day, plus a 20% repricing fee."
       },
       {
         "label": "MarketplaceBeta: Q4 2026 parcel surcharge calendar (Oct 20, 2026)",

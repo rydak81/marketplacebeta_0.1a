@@ -152,6 +152,7 @@ describe('/fees/upcoming page', () => {
     }
     expect(html).toContain('href="/fees/changelog"')
     expect(html).toContain('href="/answers/amazon-fba-fees-2027"')
+    expect(html).toContain('href="/answers/usps-january-2027-price-change"')
     expect(html).toContain(`href="/newsletter?source=${BRIEF_CTA_KEYS.feeUpcoming}#subscribe"`)
     expect(BRIEF_CTA_KEYS.feeUpcoming).toBe('campaign_cta_fee_upcoming')
     expect(newsletterSource(`?source=${BRIEF_CTA_KEYS.feeUpcoming}`)).toBe(`newsletter_${BRIEF_CTA_KEYS.feeUpcoming}`)
@@ -205,6 +206,7 @@ describe('/fees/upcoming page', () => {
     expect(getAnalysis('walmart-customer-favorites-incentive-ends-jan-31-2027')).toBeDefined()
     expect(existsSync('app/fees/tiktok-shop/fee-change-2026/page.tsx')).toBe(true)
     expect(ANSWER_PAGES.some(page => page.slug === 'amazon-fba-fees-2027')).toBe(true)
+    expect(ANSWER_PAGES.some(page => page.slug === 'usps-january-2027-price-change')).toBe(true)
     expect(UPCOMING_FEE_CHANGES.every(entry => entry.sourcePath !== '/fees/tiktok-shop/fee-change-2026')).toBe(true)
     expect(UPCOMING_FEE_CHANGES.some(entry => entry.id === 'tiktok-high-value-referral-ends-2026-12-31')).toBe(true)
     expect(UPCOMING_FEE_CHANGES.some(entry => entry.id === 'amazon-awd-capacity-2027-01-07')).toBe(true)

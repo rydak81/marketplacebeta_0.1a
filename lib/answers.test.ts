@@ -49,6 +49,15 @@ import {
   EBAY_GUITARS_PCT,
   EBAY_INTERNATIONAL_EXAMPLES,
   EBAY_INTERNATIONAL_FEE_PCT,
+  USPS_APRIL_PCT,
+  USPS_FILED_FUEL_PCT,
+  USPS_GA_HOLIDAY_ADD_MAX,
+  USPS_GA_HOLIDAY_ADD_MIN,
+  USPS_HOLIDAY_AVG_PCT,
+  USPS_JAN_2027_EXAMPLES,
+  USPS_PEAK_MULTIPLIER,
+  USPS_REPRICING_PCT,
+  USPS_SUMMER_MULTIPLIER,
   TRADING_CARD_EXAMPLES,
   TIKTOK_EXAMPLES,
   TIKTOK_JEWELRY_FIVE_PCT,
@@ -81,7 +90,7 @@ const html = (el: unknown) => renderToStaticMarkup(el as ReactElement)
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) }) as never
 
 describe('answer pages', () => {
-  it('publishes the hub and fifteen question URLs', () => {
+  it('publishes the hub and sixteen question URLs', () => {
     expect(ANSWER_PAGES.map(p => p.slug)).toEqual([
       'etsy-offsite-ads-fee',
       'can-i-turn-off-etsy-offsite-ads',
@@ -98,6 +107,7 @@ describe('answer pages', () => {
       'ebay-insertion-fee',
       'amazon-returns-processing-fee-2027',
       'ebay-international-fee',
+      'usps-january-2027-price-change',
     ])
     expect(ANSWER_PATHS).toEqual(['/answers', ...ANSWER_PAGES.map(p => answerPath(p.slug))])
   })
@@ -219,8 +229,10 @@ describe('answer pages', () => {
     expect(answersIn({ marketplace: 'ebay' }).map(p => p.slug)).toEqual(['ebay-fees-include-shipping-and-tax', 'ebay-per-order-fee', 'ebay-trading-card-fees', 'how-much-does-ebay-take-from-a-sale', 'ebay-insertion-fee', 'ebay-international-fee'])
     expect(answersIn({ marketplace: 'walmart' }).map(p => p.slug)).toEqual(['how-much-does-walmart-take-from-a-sale', 'walmart-wfs-fees'])
     expect(answersIn({ marketplace: 'tiktok-shop' }).map(p => p.slug)).toEqual(['tiktok-shop-seller-fees'])
+    expect(answersIn({ marketplace: 'usps' }).map(p => p.slug)).toEqual(['usps-january-2027-price-change'])
     expect(answersIn({ job: 'ads' }).length).toBe(2)
     expect(answersIn({ job: 'storage' }).map(p => p.slug)).toEqual(['amazon-fba-fees-2027', 'walmart-wfs-fees'])
+    expect(answersIn({ job: 'shipping' }).map(p => p.slug)).toEqual(['usps-january-2027-price-change'])
     expect(answersIn({ job: 'fees' }).map(p => p.slug)).toEqual([
       'amazon-fba-fees-2027',
       'how-much-does-amazon-take-from-a-sale',
@@ -347,8 +359,10 @@ describe('answer pages', () => {
     expect(lastmod('/answers/amazon-returns-processing-fee-2027')).toBe('2026-12-16')
     expect(answerUpdatedOn(ANSWER_PAGES.find(page => page.slug === 'ebay-international-fee')!)).toBe('2026-12-23')
     expect(lastmod('/answers/ebay-international-fee')).toBe('2026-12-23')
-    expect(answersIndexUpdatedOn()).toBe('2026-12-23')
-    expect(lastmod('/answers')).toBe('2026-12-23')
+    expect(answerUpdatedOn(ANSWER_PAGES.find(page => page.slug === 'usps-january-2027-price-change')!)).toBe('2026-12-25')
+    expect(lastmod('/answers/usps-january-2027-price-change')).toBe('2026-12-25')
+    expect(answersIndexUpdatedOn()).toBe('2026-12-25')
+    expect(lastmod('/answers')).toBe('2026-12-25')
   })
 
   it('links the eBay sale answer to the fee table, the other eBay answers, and the worked dollars', async () => {
@@ -732,6 +746,113 @@ describe('answer pages', () => {
     expect(out).not.toMatch(/threecolts|marginpro|marketplace pulse|cedcommerce|keepa|everbee|supabase/i)
     expect(out).not.toMatch(/\bprobability\b|\bodds\b/i)
     expect(out).not.toMatch(/not individually human-reviewed/i)
+  })
+
+  it('answers the USPS January 2027 price change from the published analysis', async () => {
+    const page = ANSWER_PAGES.find(item => item.slug === 'usps-january-2027-price-change')!
+    expect(page.question).toBe('What is the USPS January 2027 price change?')
+    expect(page.question.length).toBeLessThanOrEqual(60)
+    expect(page.description.length).toBeLessThanOrEqual(160)
+    expect(wordCount(page.directAnswer)).toBeGreaterThanOrEqual(40)
+    expect(wordCount(page.directAnswer)).toBeLessThanOrEqual(60)
+    expect(page.directAnswer).toContain('January 17, 2027')
+    expect(page.directAnswer).toContain('11%')
+    expect(page.directAnswer).toContain('20%')
+    expect(page.directAnswer).toContain('8%')
+    expect(page.faqs?.length).toBeGreaterThanOrEqual(3)
+    expect(page.faqs?.length).toBeLessThanOrEqual(5)
+    expect(USPS_APRIL_PCT).toBe(8)
+    expect(USPS_HOLIDAY_AVG_PCT).toBe(6)
+    expect(USPS_FILED_FUEL_PCT).toBe(11)
+    expect(USPS_REPRICING_PCT).toBe(20)
+    expect(USPS_GA_HOLIDAY_ADD_MIN).toBe(0.4)
+    expect(USPS_GA_HOLIDAY_ADD_MAX).toBe(0.75)
+    expect(USPS_SUMMER_MULTIPLIER).toBe(1.08)
+    expect(USPS_PEAK_MULTIPLIER).toBe(1.145)
+    expect(USPS_JAN_2027_EXAMPLES).toEqual({
+      passEbayExact: 0.068,
+      passEbayAbout: 0.07,
+      passEtsyTxnExact: 0.0325,
+      passEtsyTxnAbout: 0.03,
+      passEtsyProcExact: 0.015,
+      filedVsSummerPct: 2.8,
+    })
+    expect(page.analysisSlugs).toEqual(['usps-january-2027-price-change-fuel-surcharge'])
+    expect(LIVE_ANALYSIS_SLUGS).toContain('usps-january-2027-price-change-fuel-surcharge')
+    expect(page.feeLinks.map(link => link.href)).toEqual([
+      '/fees/upcoming',
+      '/fees/ebay',
+      '/fees/etsy',
+      '/answers/ebay-fees-include-shipping-and-tax',
+      '/intelligence/analysis/usps-january-2027-price-filing-fuel-surcharge-repricing-fee',
+      '/intelligence',
+      '/intelligence/forecasts',
+      '/intelligence/dossier',
+    ])
+    for (const example of page.examples) {
+      for (const row of example.lines) {
+        expect(row.label.length, row.label).toBeLessThan(100)
+        expect(row.value.length, row.value).toBeLessThan(100)
+        expect(row.detail.length, row.detail).toBeLessThan(100)
+      }
+    }
+
+    const { default: Page } = await import('@/app/answers/[slug]/page')
+    const { generateMetadata } = await import('@/app/answers/[slug]/page')
+    const out = html(await Page(params(page.slug)))
+    for (const href of [
+      '/fees/upcoming',
+      '/fees/ebay',
+      '/fees/etsy',
+      '/answers/ebay-fees-include-shipping-and-tax',
+      '/intelligence/analysis/usps-january-2027-price-change-fuel-surcharge',
+      '/intelligence/analysis/usps-january-2027-price-filing-fuel-surcharge-repricing-fee',
+      '/newsletter?source=answers_usps-january-2027-price-change#subscribe',
+    ]) {
+      expect(out).toContain(`href="${href}"`)
+    }
+    expect(out).toContain('11%')
+    expect(out).toContain('20%')
+    expect(out).toContain('$0.40 to $0.75')
+    expect(out).toContain('$0.068, about $0.07')
+    expect(out).toContain('$0.015')
+    expect(out).toContain('AI-assisted research and review.')
+    const visible = out.replace(/&#x27;/g, "'").replace(/&amp;/g, '&')
+    expect(visible).toContain('>FAQ<')
+    for (const item of page.faqs!) {
+      expect(visible).toContain(item.question)
+      expect(visible).toContain(item.answer)
+    }
+    const meta = await generateMetadata(params(page.slug))
+    expect(meta.title).toBe(page.question)
+    expect(meta.description).toBe(page.description)
+    expect(meta.alternates?.canonical).toBe('https://marketplacebeta.com/answers/usps-january-2027-price-change')
+    expect(String(meta.alternates?.canonical)).not.toContain('://www.')
+
+    const blocks = [...out.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match => {
+      const parsed = JSON.parse(match[1].replace(/\\u003c/g, '<'))
+      return Array.isArray(parsed) ? parsed : [parsed]
+    })
+    const faq = blocks.find((block: { '@type': string }) => block['@type'] === 'FAQPage')
+    expect(faq.mainEntity).toHaveLength(1 + page.faqs!.length)
+    expect(faq.mainEntity[0].name).toBe(page.question)
+    expect(faq.mainEntity[0].acceptedAnswer.text).toBe(page.directAnswer)
+    expect(faq.mainEntity.slice(1)).toEqual(page.faqs!.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })))
+    const crumb = blocks.find((block: { '@type': string }) => block['@type'] === 'BreadcrumbList')
+    expect(crumb.itemListElement[2]).toEqual({
+      '@type': 'ListItem',
+      position: 3,
+      name: page.question,
+      item: 'https://marketplacebeta.com/answers/usps-january-2027-price-change',
+    })
+    expect(out).not.toMatch(/threecolts|marginpro|marketplace pulse|cedcommerce|keepa|everbee|supabase/i)
+    expect(out).not.toMatch(/\bprobability\b|\bodds\b/i)
+    expect(out).not.toMatch(/not individually human-reviewed/i)
+    expect(answerTrackingSource(page.slug)).toBe('answers_usps-january-2027-price-change')
   })
 })
 
