@@ -8,6 +8,9 @@
  * (read 2026-10-21). Returns processing dollars are transcribed from the
  * December 16, 2026 analysis of Amazon's current and 2027 returns cards.
  * This file does not invent a 2027 per-SKU fulfillment rate.
+ * USPS January 2027 figures are transcribed from the published
+ * usps-january-2027-price-change-fuel-surcharge analysis, including its
+ * December 8, 2026 update. This file does not add a later filing's extra rates.
  */
 import { getAnalysis } from '@/lib/analysis'
 import { PEAK_END, PEAK_START, STANDARD_ROWS, SURCHARGE_PCT, priceBand, withSurcharge, BAND_INDEX } from '@/lib/amazon-holiday-peak-2026'
@@ -29,6 +32,8 @@ export const CHECKED_ON_2026_12_16 = '2026-12-16'
 export const CHECKED_ON_2026_12_17 = '2026-12-17'
 /** Sitemap date for the international-fee answer. eBay's selling-fees and eIS pages were re-read on this day. */
 export const CHECKED_ON_2026_12_23 = '2026-12-23'
+/** Sitemap date for the USPS January 2027 answer. Figures were taken from the published analysis on this day. */
+export const CHECKED_ON_2026_12_25 = '2026-12-25'
 /** Seller Central rate card transcription date. The logged-out help page did not return the table on CHECKED_ON. */
 export const FBA_TIER_READ_ON = '2026-10-21'
 
@@ -53,6 +58,10 @@ export const AMAZON_PEAK_ANNOUNCEMENT = 'https://sellercentral.amazon.com/seller
 export const WALMART_PRICING_URL = 'https://marketplace.walmart.com/pricing/'
 export const TIKTOK_REFERRAL_URL = 'https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en'
 export const TIKTOK_SELLER_HOME_URL = 'https://seller.tiktok.com/'
+export const USPS_FUEL_FAQ = 'https://postalpro.usps.com/fuel-surcharge-faqs'
+export const USPS_MARCH_2026_RELEASE = 'https://about.usps.com/newsroom/national-releases/2026/0325-usps-announces-transportation-related-time-limited-price-change.htm'
+export const USPS_HOLIDAY_2026_RELEASE = 'https://about.usps.com/newsroom/national-releases/2026/0825-usps-announces-temporary-price-change-for-2026-holiday-shipping-season.htm'
+export const USPS_JAN_2027_ANALYSIS = '/intelligence/analysis/usps-january-2027-price-change-fuel-surcharge'
 
 /**
  * Slugs that returned HTTP 200 on marketplacebeta.com.
@@ -64,6 +73,7 @@ export const TIKTOK_SELLER_HOME_URL = 'https://seller.tiktok.com/'
  * The insertion-fee analysis is published in this build (2026-12-17).
  * The returns-processing-fee analysis is published in this build (2026-12-16).
  * The international-fee analysis is published in this build (2026-11-13) and was live on marketplacebeta.com.
+ * The USPS January 2027 price-change analysis is published in this build (2026-10-27).
  */
 export const LIVE_ANALYSIS_SLUGS = [
   'etsy-offsite-ads-fees-2026',
@@ -79,10 +89,11 @@ export const LIVE_ANALYSIS_SLUGS = [
   'ebay-insertion-fee-250-listings-2026',
   'amazon-returns-processing-fee-2027-size-tiers',
   'ebay-international-fee-165-eis-2026',
+  'usps-january-2027-price-change-fuel-surcharge',
 ] as const
 
-export type AnswerMarketplace = 'etsy' | 'amazon' | 'ebay' | 'walmart' | 'tiktok-shop'
-export type AnswerJob = 'fees' | 'storage' | 'ads'
+export type AnswerMarketplace = 'etsy' | 'amazon' | 'ebay' | 'walmart' | 'tiktok-shop' | 'usps'
+export type AnswerJob = 'fees' | 'storage' | 'ads' | 'shipping'
 
 export interface AnswerSource {
   name: string
@@ -173,6 +184,23 @@ export const EBAY_INTERNATIONAL_FEE_PCT = 1.65
 export const EBAY_EIS_CAP = 2500
 export const EBAY_CURRENCY_CONVERSION_PCT = 3.25
 export const EBAY_GUITARS_PCT = 6.7
+/**
+ * USPS January 2027 figures from the October 27, 2026 analysis, including the
+ * December 8, 2026 update in that same piece. The 8% and 6% figures are
+ * averages. Holiday Ground Advantage add-ons are $0.40 to $0.75 on a 0–3 lb
+ * label. The filed fuel surcharge is a flat 11% of base postage from
+ * January 17, 2027, and the update records a 20% repricing fee.
+ */
+export const USPS_APRIL_PCT = 8
+export const USPS_HOLIDAY_AVG_PCT = 6
+export const USPS_FILED_FUEL_PCT = 11
+export const USPS_REPRICING_PCT = 20
+export const USPS_GA_HOLIDAY_ADD_MIN = 0.4
+export const USPS_GA_HOLIDAY_ADD_MAX = 0.75
+export const USPS_SUMMER_MULTIPLIER = 1.08
+export const USPS_PEAK_MULTIPLIER = 1.145
+export const USPS_SHIPPING_PASS_THROUGH = 0.5
+export const EBAY_BOOKS_PCT = 15.3
 
 function insertionCharge(events: number, allowance: number, rate: number) {
   const over = Math.max(0, events - allowance)
@@ -209,6 +237,10 @@ const intlAt100 = ebayIntlSale(100)
 const intlAt250 = ebayIntlSale(250)
 const intlAt3000 = ebayIntlSale(3000)
 const intlGuitarAt3000 = ebayIntlSale(3000, ebayGuitars)
+
+const uspsPassEbay = cents(USPS_SHIPPING_PASS_THROUGH * (EBAY_FVF_PCT / 100))
+const uspsPassEtsyTxn = cents(USPS_SHIPPING_PASS_THROUGH * (ETSY_TRANSACTION_PCT / 100))
+const uspsPassEtsyProc = cents(USPS_SHIPPING_PASS_THROUGH * (ETSY_PROCESSING_PCT / 100))
 
 /**
  * FBA returns processing fee rates from Amazon's current and 2027 cards, as
@@ -1282,6 +1314,93 @@ export const ANSWER_PAGES: AnswerPage[] = [
       },
     ],
   },
+  {
+    slug: 'usps-january-2027-price-change',
+    question: 'What is the USPS January 2027 price change?',
+    description: 'USPS 8% and holiday prices were set to end January 17, 2027. USPS later filed a flat 11% fuel surcharge that day, plus a 20% repricing fee.',
+    directAnswer: 'USPS set a temporary 8% increase and holiday prices to end at 12:00 a.m. Central on January 17, 2027. USPS later filed a flat 11% fuel surcharge from that same day, which makes the April 8% permanent, plus a 20% repricing fee. January labels are not a planned price cut.',
+    marketplace: 'usps',
+    jobs: ['shipping'],
+    sources: [
+      { name: 'MarketplaceBeta USPS January 2027 price-change analysis', url: USPS_JAN_2027_ANALYSIS, checkedOn: CHECKED_ON_2026_12_25 },
+      { name: 'USPS PostalPro fuel surcharge FAQ', url: USPS_FUEL_FAQ, checkedOn: CHECKED_ON_2026_12_25 },
+      { name: 'USPS March 25, 2026 transportation price-change release', url: USPS_MARCH_2026_RELEASE, checkedOn: CHECKED_ON_2026_12_25 },
+      { name: 'USPS August 25, 2026 holiday price-change release', url: USPS_HOLIDAY_2026_RELEASE, checkedOn: CHECKED_ON_2026_12_25 },
+    ],
+    examples: [
+      {
+        heading: 'The 8% line on a hypothetical base price',
+        caption: `Hypothetical label whose base price after a January 17 rollback is B. The October 27 analysis used this line while the fuel start date and first percentage were unpublished. The 8% and the 6% holiday figure are averages, so one label can differ. The December 8 update records a flat ${USPS_FILED_FUEL_PCT}% from January 17, which is above the ${USPS_APRIL_PCT}% line. That comparison is fuel-only on the published averages. This is not a USPS invoice.`,
+        lines: [
+          line('Summer label after April 26', `${USPS_SUMMER_MULTIPLIER} × B`, `About ${USPS_APRIL_PCT}% above base. USPS set the April increase at ${USPS_APRIL_PCT}.0% on average.`),
+          line('Peak label after October 4', `about ${USPS_PEAK_MULTIPLIER} × B`, `${USPS_SUMMER_MULTIPLIER} × 1.06 × B. Holiday prices were ${USPS_HOLIDAY_AVG_PCT}.0% on average, on top of the 8%.`),
+          line('0–3 lb Ground Advantage holiday add-on', `${usd(USPS_GA_HOLIDAY_ADD_MIN)} to ${usd(USPS_GA_HOLIDAY_ADD_MAX)}`, 'USPS August 25 announcement. Amount depends on zone and retail or commercial pricing.'),
+          line('Filed fuel surcharge from January 17', `${USPS_FILED_FUEL_PCT}% of base`, `December 8 update: flat ${USPS_FILED_FUEL_PCT}%, which makes the April ${USPS_APRIL_PCT}% permanent.`),
+          line('Fuel-only vs the 8% line', `${USPS_FILED_FUEL_PCT}% vs ${USPS_APRIL_PCT}%`, `The filed ${USPS_FILED_FUEL_PCT}% sits above the October ${USPS_APRIL_PCT}% line. Averages only.`),
+        ],
+      },
+      {
+        heading: 'What the December 8 update records',
+        caption: 'The October 27 piece was written before the November 12 filing. Its December 8 update records three filed changes and points to the later filing analysis for the rest of that notice. Holiday prices were still described as ending January 17 in the October piece. The update does not restate that holiday line.',
+        lines: [
+          line('Filed fuel surcharge', `${USPS_FILED_FUEL_PCT}% of base`, 'Flat rate from January 17, 2027, per the December 8 update in the published analysis.'),
+          line('April 8% increase', 'Made permanent', `The update says the ${USPS_FILED_FUEL_PCT}% filing makes the April ${USPS_APRIL_PCT}% permanent.`),
+          line('Repricing fee', `${USPS_REPRICING_PCT}%`, 'Named in the December 8 update. The October piece does not restate the shortpaid or overpaid rule.'),
+          line('Holiday prices', 'Set to end January 17', 'October piece: holiday prices end at 12:00 a.m. Central on January 17, 2027.'),
+        ],
+      },
+      {
+        heading: 'A $0.50 buyer-paid shipping increase',
+        caption: 'Hypothetical pass-through from the October 27 analysis. eBay’s final value fee is a percentage of the total sale, including shipping collected, with some exceptions. Etsy’s 6.5% transaction fee and US 3% + $0.25 processing fee also apply to shipping. Rates change, so check the marketplace pages. This is not an invoice.',
+        lines: [
+          line('Buyer shipping increase', usd(USPS_SHIPPING_PASS_THROUGH), 'The worked example in the October 27 analysis.'),
+          line('Extra eBay fee, most categories', '$0.068, about $0.07', `${EBAY_FVF_PCT}% × $0.50. Books, movies, and music are ${EBAY_BOOKS_PCT}%.`),
+          line('Extra Etsy transaction fee', '$0.0325, about $0.03', `${ETSY_TRANSACTION_PCT}% × $0.50.`),
+          line('Extra Etsy payment processing', '$0.015', `${ETSY_PROCESSING_PCT}% × $0.50. The $0.25 flat fee does not change.`),
+        ],
+      },
+    ],
+    checks: [
+      'Do not cut January shipping prices on the assumption that USPS gets cheaper on the 17th. The December 8 update records a flat 11% fuel surcharge that day, which makes the April 8% permanent.',
+      'Price January labels from the new base plus 11%, not from today’s holiday price. The October piece said the 8% was an average, so check each of your three highest-volume USPS label types.',
+      'Ask your label provider, marketplace label program, or 3PL in writing whether negotiated rates carry the USPS fuel surcharge, and what happens to a label bought before a weekly change and mailed after it.',
+      'The October FAQ said items should have the correct postage paid at mailing, and that items with the old surcharge amount will be postage due. Until you have a written answer, stop buying January labels days ahead of the ship date.',
+      'If a fuel or holiday change pushes you to raise buyer-paid shipping, add the marketplace fee on that shipping. A $0.50 increase is about $0.07 more to eBay in most categories, or about $0.03 plus $0.015 to Etsy.',
+    ],
+    feeLinks: [
+      { href: '/fees/upcoming', label: 'Upcoming fee and shipping changes', note: 'Dated 2027 calendar, including the January 17 USPS line taken from the later filing analysis.' },
+      { href: '/fees/ebay', label: 'eBay fees by category', note: 'Final value fees apply to shipping collected from the buyer, with some exceptions.' },
+      { href: '/fees/etsy', label: 'Etsy fees', note: 'The 6.5% transaction fee and US payment processing apply to shipping as well as the item price.' },
+      { href: '/answers/ebay-fees-include-shipping-and-tax', label: 'Do eBay fees include shipping and tax?', note: 'How the total amount of the sale is built when the order has shipping.' },
+      { href: '/intelligence/analysis/usps-january-2027-price-filing-fuel-surcharge-repricing-fee', label: 'USPS January 2027 filing: 11% fuel and 20% repricing fee', note: 'Later analysis of the November 12 filing. The October piece points here after its December 8 update.' },
+      { href: '/intelligence', label: 'MarketplaceBeta Intelligence', note: 'Operator analysis index, including the full USPS January 2027 piece.' },
+      { href: '/intelligence/forecasts', label: 'Forecast scorecard', note: 'Dated marketplace and parcel calls, graded. The October piece tracks parcel-cost forecast F2.' },
+      { href: '/intelligence/dossier', label: 'Intelligence Dossier', note: 'Broader parcel-cost and channel context.' },
+    ],
+    analysisSlugs: ['usps-january-2027-price-change-fuel-surcharge'],
+    faqs: [
+      {
+        question: 'When do the temporary USPS price increases end?',
+        answer: 'The October 27 analysis says the temporary 8% increase and the holiday prices both end at 12:00 a.m. Central on January 17, 2027, unless the Governors act again. The December 8 update in that same piece says USPS later filed to make the April 8% permanent as part of a flat 11% fuel surcharge from that day.',
+      },
+      {
+        question: 'What fuel surcharge did USPS file for January 17, 2027?',
+        answer: 'The December 8 update in the published analysis says USPS filed a flat 11% fuel surcharge from January 17, 2027, which makes the April 8% permanent, plus a 20% repricing fee. The October FAQ had described a weekly surcharge as a percentage of base postage, updated from diesel and jet fuel prices.',
+      },
+      {
+        question: 'Which USPS products does the fuel surcharge cover?',
+        answer: 'The October 26 FAQ, as quoted in the analysis, lists Priority Mail Express, Priority Mail, USPS Ground Advantage, and Parcel Select, including their return services. It applies to retail and commercial shippers, domestic only. Negotiated service agreements may have customized language.',
+      },
+      {
+        question: 'Will January USPS labels be cheaper than summer labels?',
+        answer: 'The filed 11% sits above the 8% line. The October analysis treated 8% of base postage as the line: a first fuel surcharge under 8% would leave January labels cheaper than summer labels, and one above 8% would leave them dearer. The December 8 update records 11%. Holiday add-ons were set to end January 17.',
+      },
+      {
+        question: 'Does a USPS increase also raise eBay or Etsy fees?',
+        answer: 'Yes, if you raise buyer-paid shipping. The October analysis says eBay’s final value fee is a percentage of the total sale, including shipping collected, with some exceptions, and that Etsy’s 6.5% transaction fee and US 3% + $0.25 processing fee apply to shipping. On a $0.50 increase, that is about $0.07 more to eBay in most categories, or about $0.03 plus $0.015 to Etsy.',
+      },
+    ],
+  },
 ]
 
 export function wordCount(text: string): number {
@@ -1324,12 +1443,14 @@ export const MARKETPLACE_GROUPS: { key: AnswerMarketplace; label: string }[] = [
   { key: 'ebay', label: 'eBay' },
   { key: 'walmart', label: 'Walmart' },
   { key: 'tiktok-shop', label: 'TikTok Shop' },
+  { key: 'usps', label: 'USPS' },
 ]
 
 export const JOB_GROUPS: { key: AnswerJob; label: string; blurb: string }[] = [
   { key: 'fees', label: 'Fees', blurb: 'What a marketplace deducts from the sale price, shipping, and tax.' },
   { key: 'storage', label: 'Storage & inventory', blurb: 'Fulfillment fees, storage, and the low-inventory test.' },
   { key: 'ads', label: 'Ads', blurb: 'Offsite Ads rates, the fee base, and when you can opt out.' },
+  { key: 'shipping', label: 'Shipping', blurb: 'Parcel prices, fuel surcharges, and dated carrier changes.' },
 ]
 
 export function answersIn(group: { marketplace?: AnswerMarketplace; job?: AnswerJob }): AnswerPage[] {
@@ -1416,6 +1537,13 @@ export const EBAY_INTERNATIONAL_EXAMPLES = {
   at250: intlAt250,
   at3000: intlAt3000,
   guitarAt3000: intlGuitarAt3000,
+}
+export const USPS_JAN_2027_EXAMPLES = {
+  passEbayExact: 0.068,
+  passEbayAbout: uspsPassEbay,
+  passEtsyTxnExact: 0.0325,
+  passEtsyTxnAbout: uspsPassEtsyTxn,
+  passEtsyProcExact: 0.015,
 }
 export const AMAZON_RETURNS_EXAMPLES = {
   at1: returnsAt1,
