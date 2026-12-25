@@ -44,6 +44,11 @@ import {
   EBAY_INSERTION_FEE_NO_STORE,
   EBAY_INSERTION_FEE_STARTER,
   EBAY_INSERTION_FREE_ALLOWANCE,
+  EBAY_CURRENCY_CONVERSION_PCT,
+  EBAY_EIS_CAP,
+  EBAY_GUITARS_PCT,
+  EBAY_INTERNATIONAL_EXAMPLES,
+  EBAY_INTERNATIONAL_FEE_PCT,
   TRADING_CARD_EXAMPLES,
   TIKTOK_EXAMPLES,
   TIKTOK_JEWELRY_FIVE_PCT,
@@ -76,7 +81,7 @@ const html = (el: unknown) => renderToStaticMarkup(el as ReactElement)
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) }) as never
 
 describe('answer pages', () => {
-  it('publishes the hub and fourteen question URLs', () => {
+  it('publishes the hub and fifteen question URLs', () => {
     expect(ANSWER_PAGES.map(p => p.slug)).toEqual([
       'etsy-offsite-ads-fee',
       'can-i-turn-off-etsy-offsite-ads',
@@ -92,6 +97,7 @@ describe('answer pages', () => {
       'how-much-does-ebay-take-from-a-sale',
       'ebay-insertion-fee',
       'amazon-returns-processing-fee-2027',
+      'ebay-international-fee',
     ])
     expect(ANSWER_PATHS).toEqual(['/answers', ...ANSWER_PAGES.map(p => answerPath(p.slug))])
   })
@@ -210,7 +216,7 @@ describe('answer pages', () => {
   it('groups by marketplace and by job, and links 3 to 5 other answers', () => {
     expect(answersIn({ marketplace: 'etsy' }).map(p => p.slug)).toEqual(['etsy-offsite-ads-fee', 'can-i-turn-off-etsy-offsite-ads', 'how-much-does-etsy-take-from-a-sale'])
     expect(answersIn({ marketplace: 'amazon' }).map(p => p.slug)).toEqual(['amazon-fba-fees-2027', 'how-much-does-amazon-take-from-a-sale', 'amazon-returns-processing-fee-2027'])
-    expect(answersIn({ marketplace: 'ebay' }).map(p => p.slug)).toEqual(['ebay-fees-include-shipping-and-tax', 'ebay-per-order-fee', 'ebay-trading-card-fees', 'how-much-does-ebay-take-from-a-sale', 'ebay-insertion-fee'])
+    expect(answersIn({ marketplace: 'ebay' }).map(p => p.slug)).toEqual(['ebay-fees-include-shipping-and-tax', 'ebay-per-order-fee', 'ebay-trading-card-fees', 'how-much-does-ebay-take-from-a-sale', 'ebay-insertion-fee', 'ebay-international-fee'])
     expect(answersIn({ marketplace: 'walmart' }).map(p => p.slug)).toEqual(['how-much-does-walmart-take-from-a-sale', 'walmart-wfs-fees'])
     expect(answersIn({ marketplace: 'tiktok-shop' }).map(p => p.slug)).toEqual(['tiktok-shop-seller-fees'])
     expect(answersIn({ job: 'ads' }).length).toBe(2)
@@ -228,6 +234,7 @@ describe('answer pages', () => {
       'how-much-does-ebay-take-from-a-sale',
       'ebay-insertion-fee',
       'amazon-returns-processing-fee-2027',
+      'ebay-international-fee',
     ])
     for (const page of ANSWER_PAGES) {
       const related = relatedAnswers(page.slug)
@@ -338,8 +345,10 @@ describe('answer pages', () => {
     expect(lastmod('/answers/ebay-insertion-fee')).toBe('2026-12-17')
     expect(answerUpdatedOn(ANSWER_PAGES.find(page => page.slug === 'amazon-returns-processing-fee-2027')!)).toBe('2026-12-16')
     expect(lastmod('/answers/amazon-returns-processing-fee-2027')).toBe('2026-12-16')
-    expect(answersIndexUpdatedOn()).toBe('2026-12-17')
-    expect(lastmod('/answers')).toBe('2026-12-17')
+    expect(answerUpdatedOn(ANSWER_PAGES.find(page => page.slug === 'ebay-international-fee')!)).toBe('2026-12-23')
+    expect(lastmod('/answers/ebay-international-fee')).toBe('2026-12-23')
+    expect(answersIndexUpdatedOn()).toBe('2026-12-23')
+    expect(lastmod('/answers')).toBe('2026-12-23')
   })
 
   it('links the eBay sale answer to the fee table, the other eBay answers, and the worked dollars', async () => {
@@ -362,6 +371,7 @@ describe('answer pages', () => {
       '/answers/ebay-fees-include-shipping-and-tax',
       '/answers/ebay-per-order-fee',
       '/answers/ebay-trading-card-fees',
+      '/answers/ebay-international-fee',
       '/newsletter?source=answers_how-much-does-ebay-take-from-a-sale#subscribe',
     ]) {
       expect(out).toContain(`href="${href}"`)
@@ -610,6 +620,114 @@ describe('answer pages', () => {
       position: 3,
       name: page.question,
       item: 'https://marketplacebeta.com/answers/amazon-returns-processing-fee-2027',
+    })
+    expect(out).not.toMatch(/threecolts|marginpro|marketplace pulse|cedcommerce|keepa|everbee|supabase/i)
+    expect(out).not.toMatch(/\bprobability\b|\bodds\b/i)
+    expect(out).not.toMatch(/not individually human-reviewed/i)
+  })
+
+  it('answers the eBay international fee from the published analysis', async () => {
+    const page = ANSWER_PAGES.find(item => item.slug === 'ebay-international-fee')!
+    expect(page.question).toBe("How much is eBay's international fee?")
+    expect(page.question.length).toBeLessThanOrEqual(60)
+    expect(page.description.length).toBeLessThanOrEqual(160)
+    expect(wordCount(page.directAnswer)).toBeGreaterThanOrEqual(40)
+    expect(wordCount(page.directAnswer)).toBeLessThanOrEqual(60)
+    expect(page.directAnswer).toContain('1.65%')
+    expect(page.directAnswer).toContain('eBay International Shipping')
+    expect(page.directAnswer).toContain('$2,500')
+    expect(page.faqs?.length).toBeGreaterThanOrEqual(3)
+    expect(page.faqs?.length).toBeLessThanOrEqual(5)
+    expect(EBAY_INTERNATIONAL_FEE_PCT).toBe(1.65)
+    expect(EBAY_EIS_CAP).toBe(2500)
+    expect(EBAY_CURRENCY_CONVERSION_PCT).toBe(3.25)
+    expect(EBAY_GUITARS_PCT).toBe(6.7)
+    expect(getCategory('ebay', 'guitars-basses')).toMatchObject({
+      referralPct: EBAY_GUITARS_PCT,
+      tierMode: 'marginal',
+      tiers: [{ upTo: 7500, pct: EBAY_GUITARS_PCT }, { upTo: null, pct: 2.35 }],
+    })
+    expect(EBAY_INTERNATIONAL_EXAMPLES.at50).toMatchObject({ percentage: 6.8, perOrder: 0.4, domestic: 7.2, international: 0.83, total: 8.03, increasePct: 11.5 })
+    expect(EBAY_INTERNATIONAL_EXAMPLES.at100).toMatchObject({ percentage: 13.6, perOrder: 0.4, domestic: 14, international: 1.65, total: 15.65, increasePct: 11.8 })
+    expect(EBAY_INTERNATIONAL_EXAMPLES.at250).toMatchObject({ percentage: 34, perOrder: 0.4, domestic: 34.4, international: 4.13, total: 38.53, increasePct: 12 })
+    expect(EBAY_INTERNATIONAL_EXAMPLES.at3000).toMatchObject({ percentage: 408, perOrder: 0.4, domestic: 408.4, international: 49.5, total: 457.9, increasePct: 12.1 })
+    expect(EBAY_INTERNATIONAL_EXAMPLES.guitarAt3000).toMatchObject({ percentage: 201, perOrder: 0.4, domestic: 201.4, international: 49.5, total: 250.9, increasePct: 24.6 })
+    expect(page.analysisSlugs).toEqual(['ebay-international-fee-165-eis-2026'])
+    expect(LIVE_ANALYSIS_SLUGS).toContain('ebay-international-fee-165-eis-2026')
+    expect(page.feeLinks.map(link => link.href)).toEqual([
+      '/fees/ebay',
+      '/fees/ebay/most-categories',
+      '/fees/ebay/guitars-basses',
+      '/answers/how-much-does-ebay-take-from-a-sale',
+      '/answers/ebay-fees-include-shipping-and-tax',
+      '/intelligence',
+      '/intelligence/forecasts',
+      '/intelligence/dossier',
+    ])
+    const sale = ANSWER_PAGES.find(item => item.slug === 'how-much-does-ebay-take-from-a-sale')!
+    expect(sale.feeLinks.map(link => link.href)).toContain('/answers/ebay-international-fee')
+    expect(relatedAnswers(page.slug).map(item => item.slug)).toContain('how-much-does-ebay-take-from-a-sale')
+
+    const { default: Page } = await import('@/app/answers/[slug]/page')
+    const { generateMetadata } = await import('@/app/answers/[slug]/page')
+    const out = html(await Page(params(page.slug)))
+    for (const href of [
+      '/fees/ebay',
+      '/fees/ebay/most-categories',
+      '/fees/ebay/guitars-basses',
+      '/answers/how-much-does-ebay-take-from-a-sale',
+      '/answers/ebay-fees-include-shipping-and-tax',
+      '/intelligence',
+      '/intelligence/forecasts',
+      '/intelligence/dossier',
+      '/intelligence/analysis/ebay-international-fee-165-eis-2026',
+      '/newsletter?source=answers_ebay-international-fee#subscribe',
+    ]) {
+      expect(out).toContain(`href="${href}"`)
+    }
+    expect(out).toContain('>$0.83<')
+    expect(out).toContain('>$8.03<')
+    expect(out).toContain('>$1.65<')
+    expect(out).toContain('>$15.65<')
+    expect(out).toContain('>$4.13<')
+    expect(out).toContain('>$38.53<')
+    expect(out).toContain('>$49.50<')
+    expect(out).toContain('>$457.90<')
+    expect(out).toContain('>$250.90<')
+    expect(out).toContain('>$0.00<')
+    expect(out).toContain('1.65%')
+    expect(out).toContain('3.25%')
+    const visible = out.replace(/&#x27;/g, "'").replace(/&amp;/g, '&')
+    expect(visible).toContain('>FAQ<')
+    for (const item of page.faqs!) {
+      expect(visible).toContain(item.question)
+      expect(visible).toContain(item.answer)
+    }
+    const meta = await generateMetadata(params(page.slug))
+    expect(meta.title).toBe(page.question)
+    expect(meta.description).toBe(page.description)
+    expect(meta.alternates?.canonical).toBe('https://marketplacebeta.com/answers/ebay-international-fee')
+    expect(String(meta.alternates?.canonical)).not.toContain('://www.')
+
+    const blocks = [...out.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match => {
+      const parsed = JSON.parse(match[1].replace(/\\u003c/g, '<'))
+      return Array.isArray(parsed) ? parsed : [parsed]
+    })
+    const faq = blocks.find((block: { '@type': string }) => block['@type'] === 'FAQPage')
+    expect(faq.mainEntity).toHaveLength(1 + page.faqs!.length)
+    expect(faq.mainEntity[0].name).toBe(page.question)
+    expect(faq.mainEntity[0].acceptedAnswer.text).toBe(page.directAnswer)
+    expect(faq.mainEntity.slice(1)).toEqual(page.faqs!.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })))
+    const crumb = blocks.find((block: { '@type': string }) => block['@type'] === 'BreadcrumbList')
+    expect(crumb.itemListElement[2]).toEqual({
+      '@type': 'ListItem',
+      position: 3,
+      name: page.question,
+      item: 'https://marketplacebeta.com/answers/ebay-international-fee',
     })
     expect(out).not.toMatch(/threecolts|marginpro|marketplace pulse|cedcommerce|keepa|everbee|supabase/i)
     expect(out).not.toMatch(/\bprobability\b|\bodds\b/i)

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 356" role="img" aria-labelledby="title desc">
+<title id="title">The same videos at a different mix of views</title>
+<desc id="desc">Synthetic attributed dollars per thousand views. Before 84, after 46, after using the previous view shares 94. The scale starts at zero.</desc>
+<rect width="520" height="356" rx="16" fill="#10243d"/>
+<g font-family="Arial,sans-serif" fill="#f3f8ff">
+<text x="24" y="35" font-size="19" fill="#91d5ff" font-weight="700">USD PER 1,000 VIEWS  /  SIMULATION</text>
+<g transform="translate(24 76)"><text font-size="23">Week A</text><rect y="13" width="392" height="28" rx="4" fill="#2d4562"/><rect y="13" width="329.28" height="28" rx="4" fill="#acd6fa"/><text x="410" y="35" font-weight="bold" font-size="25">$84</text></g>
+<g transform="translate(24 164)"><text font-size="23">Week B</text><rect y="13" width="392" height="28" rx="4" fill="#2d4562"/><rect y="13" width="180.32" height="28" rx="4" fill="#ffbc76"/><text x="410" y="35" font-weight="bold" font-size="25">$46</text></g>
+<g transform="translate(24 252)"><text font-size="23">Week B with Week A shares</text><rect y="13" width="392" height="28" rx="4" fill="#2d4562"/><rect y="13" width="368.48" height="28" rx="4" fill="#63e8cf"/><text x="410" y="35" font-weight="bold" font-size="25">$94</text></g>
+<g fill="#bfcede" font-size="17"><text x="24" y="325">$0</text><text x="220" y="325" text-anchor="middle">$50</text><text x="416" y="325" text-anchor="end">$100</text></g>
+</g></svg>

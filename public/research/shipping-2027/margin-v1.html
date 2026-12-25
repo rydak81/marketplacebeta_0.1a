@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shipping margin calculator | MarketplaceBeta</title>
+<style>body{font:1.1rem/1.55 system-ui;color:#102a43;background:#f5faff;max-width:41rem;margin:3vh auto;padding:1rem}h1{line-height:1.15}a{color:#00558b}label{display:flex;align-items:center;justify-content:space-between;margin:12px 0;gap:12px}input,button{padding:9px;font:inherit}input{width:6em;min-width:5em}output{display:block;padding:1.1em;background:#0b2647;color:white;margin:1em 0}small{display:block;margin-top:2em} @media print{button{display:none}output{background:white;color:black}}</style>
+<main><a href="/intelligence/analysis/ecommerce-freight-parcel-surcharges-2026-archive-review">MarketplaceBeta · 2027 shipping guide</a>
+<h1>Will this order still make money?</h1>
+<p>Use two quotes for the same package and delivery speed. Compare either full costs or the same individual charge on both sides. Use USD. Your entries stay in this browser tab.</p>
+<form><label>What you kept per order before the change ($)<input id="profit" type="number" step=".01" required value="8"></label>
+<label>Old shipping cost or fee ($)<input id="before" type="number" min="0" required step=".01" value="8.80"></label>
+<label>New shipping cost or fee ($)<input id="after" type="number" min="0" required step=".01" value="17.75"></label>
+<label>Affected orders<input id="qty" type="number" min="1" step="1" required value="100"></label>
+<output aria-live="polite">Enter complete values to calculate.</output><button type="reset">Restore example</button></form>
+<h2>How to check the result</h2><p>Subtract the old cost from the new cost. Multiply the difference by order count to estimate the total cost change. Subtract the per-order difference from your old margin. All other costs and sales prices stay fixed.</p>
+<p>The example isolates one residential area fee. An extra $8.95 per order costs $895 across 100 orders and turns an $8 margin into a $0.95 loss. Before changing a price, verify the carrier quote and your contract. Test a new service only if it meets the delivery promise and leaves the margin you need.</p>
+<small>MarketplaceBeta Research · Shipping margin worksheet v1 · December 23, 2026. Fee inputs from <a href="https://www.supplychaindive.com/news/fedex-ups-upcoming-rate-hikes-what-shippers-should-know/875495/">Supply Chain Dive</a>. Volume and margin are hypothetical. No carrier endorsement. Third-party material remains with its owners.</small></main>
+<script>
+const f=document.querySelector('form'),out=document.querySelector('output')
+const usd=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+function calc(){
+const [p,o,n,q]=Array.from(f.querySelectorAll('input'),i=>i.valueAsNumber)
+const delta=Math.round(n*100)-Math.round(o*100), margin=Math.round(p*100)-delta
+out.textContent=f.checkValidity()&&[margin,delta,delta*q].every(Number.isSafeInteger)?'Cost change per order '+usd(delta)+' · Total cost change '+usd(delta*q)+' · New margin per order '+usd(margin):'Enter valid costs and a whole order count.'
+}
+f.oninput=calc;f.onreset=()=>setTimeout(calc,0);f.onsubmit=e=>e.preventDefault();calc()
+</script></html>
