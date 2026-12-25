@@ -1,0 +1,66 @@
+[
+  {
+    "offer": "trial-1",
+    "revision": "r1",
+    "pieces": 12,
+    "intact_identical": true,
+    "factory": {
+      "offer": "trial-1",
+      "revision": "r1",
+      "pieces_per_unit": 12
+    },
+    "assembly": {
+      "offer": "trial-1",
+      "revision": "r1",
+      "units": 1
+    }
+  },
+  {
+    "offer": "trial-2",
+    "revision": "r1",
+    "pieces": 12,
+    "intact_identical": true,
+    "factory": {
+      "offer": "trial-2",
+      "revision": "r1",
+      "pieces_per_unit": 6
+    },
+    "assembly": {
+      "offer": "trial-2",
+      "revision": "r1",
+      "units": 2
+    }
+  },
+  {
+    "offer": "trial-3",
+    "revision": "r1",
+    "pieces": 12,
+    "intact_identical": true,
+    "factory": {
+      "offer": "trial-3",
+      "revision": "r1",
+      "pieces_per_unit": null
+    },
+    "assembly": {
+      "offer": "trial-3",
+      "revision": "r1",
+      "units": 3
+    }
+  },
+  {
+    "offer": "trial-4",
+    "revision": "r1",
+    "pieces": 12,
+    "intact_identical": true,
+    "factory": {
+      "offer": "trial-4",
+      "revision": "r1",
+      "pieces_per_unit": 1
+    },
+    "assembly": {
+      "offer": "trial-4",
+      "revision": "r1",
+      "units": 6
+    }
+  }
+]
