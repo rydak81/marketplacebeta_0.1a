@@ -53,6 +53,8 @@ import { article as a31 } from '@/lib/analysis/articles/split-order-delivery-tes
 import { article as a32 } from '@/lib/analysis/articles/open-commerce-intelligence-benchmark'
 import { article as a33 } from '@/lib/analysis/articles/ai-inbox-repeatability'
 
+import { article as a34 } from '@/lib/analysis/articles/tiktok-shop-weekly-report-mix-test'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -89,4 +91,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a31,
   a32,
   a33,
+  a34,
 ]
