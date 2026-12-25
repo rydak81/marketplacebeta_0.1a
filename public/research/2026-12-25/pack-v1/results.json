@@ -1,0 +1,1341 @@
+{
+  "cases": 83,
+  "totals": 23,
+  "correct": {
+    "copy": 23,
+    "omit": 23,
+    "matched": 83,
+    "swapped": 0
+  },
+  "holds": 332,
+  "rows": [
+    {
+      "pieces": 2,
+      "pieces_per_unit": 2,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 2,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 2
+    },
+    {
+      "pieces": 2,
+      "pieces_per_unit": 1,
+      "units": 2,
+      "expected": 2,
+      "copy": 2,
+      "omit": "OMIT",
+      "matched": 2,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 3,
+      "pieces_per_unit": 3,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 3,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 3
+    },
+    {
+      "pieces": 3,
+      "pieces_per_unit": 1,
+      "units": 3,
+      "expected": 3,
+      "copy": 3,
+      "omit": "OMIT",
+      "matched": 3,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 4,
+      "pieces_per_unit": 4,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 4,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 4
+    },
+    {
+      "pieces": 4,
+      "pieces_per_unit": 2,
+      "units": 2,
+      "expected": 2,
+      "copy": 4,
+      "omit": "OMIT",
+      "matched": 2,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 4
+    },
+    {
+      "pieces": 4,
+      "pieces_per_unit": 1,
+      "units": 4,
+      "expected": 4,
+      "copy": 4,
+      "omit": "OMIT",
+      "matched": 4,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 5,
+      "pieces_per_unit": 5,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 5,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 5
+    },
+    {
+      "pieces": 5,
+      "pieces_per_unit": 1,
+      "units": 5,
+      "expected": 5,
+      "copy": 5,
+      "omit": "OMIT",
+      "matched": 5,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 6,
+      "pieces_per_unit": 6,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 6,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 6
+    },
+    {
+      "pieces": 6,
+      "pieces_per_unit": 3,
+      "units": 2,
+      "expected": 2,
+      "copy": 6,
+      "omit": "OMIT",
+      "matched": 2,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 6
+    },
+    {
+      "pieces": 6,
+      "pieces_per_unit": 2,
+      "units": 3,
+      "expected": 3,
+      "copy": 6,
+      "omit": "OMIT",
+      "matched": 3,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 6
+    },
+    {
+      "pieces": 6,
+      "pieces_per_unit": 1,
+      "units": 6,
+      "expected": 6,
+      "copy": 6,
+      "omit": "OMIT",
+      "matched": 6,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 7,
+      "pieces_per_unit": 7,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 7,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 7
+    },
+    {
+      "pieces": 7,
+      "pieces_per_unit": 1,
+      "units": 7,
+      "expected": 7,
+      "copy": 7,
+      "omit": "OMIT",
+      "matched": 7,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 8,
+      "pieces_per_unit": 8,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 8,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 8
+    },
+    {
+      "pieces": 8,
+      "pieces_per_unit": 4,
+      "units": 2,
+      "expected": 2,
+      "copy": 8,
+      "omit": "OMIT",
+      "matched": 2,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 8
+    },
+    {
+      "pieces": 8,
+      "pieces_per_unit": 2,
+      "units": 4,
+      "expected": 4,
+      "copy": 8,
+      "omit": "OMIT",
+      "matched": 4,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 8
+    },
+    {
+      "pieces": 8,
+      "pieces_per_unit": 1,
+      "units": 8,
+      "expected": 8,
+      "copy": 8,
+      "omit": "OMIT",
+      "matched": 8,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 9,
+      "pieces_per_unit": 9,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 9,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 9
+    },
+    {
+      "pieces": 9,
+      "pieces_per_unit": 3,
+      "units": 3,
+      "expected": 3,
+      "copy": 9,
+      "omit": "OMIT",
+      "matched": 3,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 9
+    },
+    {
+      "pieces": 9,
+      "pieces_per_unit": 1,
+      "units": 9,
+      "expected": 9,
+      "copy": 9,
+      "omit": "OMIT",
+      "matched": 9,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 10,
+      "pieces_per_unit": 10,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 10,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 10
+    },
+    {
+      "pieces": 10,
+      "pieces_per_unit": 5,
+      "units": 2,
+      "expected": 2,
+      "copy": 10,
+      "omit": "OMIT",
+      "matched": 2,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 10
+    },
+    {
+      "pieces": 10,
+      "pieces_per_unit": 2,
+      "units": 5,
+      "expected": 5,
+      "copy": 10,
+      "omit": "OMIT",
+      "matched": 5,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 10
+    },
+    {
+      "pieces": 10,
+      "pieces_per_unit": 1,
+      "units": 10,
+      "expected": 10,
+      "copy": 10,
+      "omit": "OMIT",
+      "matched": 10,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 11,
+      "pieces_per_unit": 11,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 11,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 11
+    },
+    {
+      "pieces": 11,
+      "pieces_per_unit": 1,
+      "units": 11,
+      "expected": 11,
+      "copy": 11,
+      "omit": "OMIT",
+      "matched": 11,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 12,
+      "pieces_per_unit": 12,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 12,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 12
+    },
+    {
+      "pieces": 12,
+      "pieces_per_unit": 6,
+      "units": 2,
+      "expected": 2,
+      "copy": 12,
+      "omit": "OMIT",
+      "matched": 2,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 12
+    },
+    {
+      "pieces": 12,
+      "pieces_per_unit": 4,
+      "units": 3,
+      "expected": 3,
+      "copy": 12,
+      "omit": "OMIT",
+      "matched": 3,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 12
+    },
+    {
+      "pieces": 12,
+      "pieces_per_unit": 3,
+      "units": 4,
+      "expected": 4,
+      "copy": 12,
+      "omit": "OMIT",
+      "matched": 4,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 12
+    },
+    {
+      "pieces": 12,
+      "pieces_per_unit": 2,
+      "units": 6,
+      "expected": 6,
+      "copy": 12,
+      "omit": "OMIT",
+      "matched": 6,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 12
+    },
+    {
+      "pieces": 12,
+      "pieces_per_unit": 1,
+      "units": 12,
+      "expected": 12,
+      "copy": 12,
+      "omit": "OMIT",
+      "matched": 12,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 13,
+      "pieces_per_unit": 13,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 13,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 13
+    },
+    {
+      "pieces": 13,
+      "pieces_per_unit": 1,
+      "units": 13,
+      "expected": 13,
+      "copy": 13,
+      "omit": "OMIT",
+      "matched": 13,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 14,
+      "pieces_per_unit": 14,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 14,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 14
+    },
+    {
+      "pieces": 14,
+      "pieces_per_unit": 7,
+      "units": 2,
+      "expected": 2,
+      "copy": 14,
+      "omit": "OMIT",
+      "matched": 2,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 14
+    },
+    {
+      "pieces": 14,
+      "pieces_per_unit": 2,
+      "units": 7,
+      "expected": 7,
+      "copy": 14,
+      "omit": "OMIT",
+      "matched": 7,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 14
+    },
+    {
+      "pieces": 14,
+      "pieces_per_unit": 1,
+      "units": 14,
+      "expected": 14,
+      "copy": 14,
+      "omit": "OMIT",
+      "matched": 14,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 15,
+      "pieces_per_unit": 15,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 15,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 15
+    },
+    {
+      "pieces": 15,
+      "pieces_per_unit": 5,
+      "units": 3,
+      "expected": 3,
+      "copy": 15,
+      "omit": "OMIT",
+      "matched": 3,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 15
+    },
+    {
+      "pieces": 15,
+      "pieces_per_unit": 3,
+      "units": 5,
+      "expected": 5,
+      "copy": 15,
+      "omit": "OMIT",
+      "matched": 5,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 15
+    },
+    {
+      "pieces": 15,
+      "pieces_per_unit": 1,
+      "units": 15,
+      "expected": 15,
+      "copy": 15,
+      "omit": "OMIT",
+      "matched": 15,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 16,
+      "pieces_per_unit": 16,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 16,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 16
+    },
+    {
+      "pieces": 16,
+      "pieces_per_unit": 8,
+      "units": 2,
+      "expected": 2,
+      "copy": 16,
+      "omit": "OMIT",
+      "matched": 2,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 16
+    },
+    {
+      "pieces": 16,
+      "pieces_per_unit": 4,
+      "units": 4,
+      "expected": 4,
+      "copy": 16,
+      "omit": "OMIT",
+      "matched": 4,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 16
+    },
+    {
+      "pieces": 16,
+      "pieces_per_unit": 2,
+      "units": 8,
+      "expected": 8,
+      "copy": 16,
+      "omit": "OMIT",
+      "matched": 8,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 16
+    },
+    {
+      "pieces": 16,
+      "pieces_per_unit": 1,
+      "units": 16,
+      "expected": 16,
+      "copy": 16,
+      "omit": "OMIT",
+      "matched": 16,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 17,
+      "pieces_per_unit": 17,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 17,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 17
+    },
+    {
+      "pieces": 17,
+      "pieces_per_unit": 1,
+      "units": 17,
+      "expected": 17,
+      "copy": 17,
+      "omit": "OMIT",
+      "matched": 17,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 18,
+      "pieces_per_unit": 18,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 18,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 18
+    },
+    {
+      "pieces": 18,
+      "pieces_per_unit": 9,
+      "units": 2,
+      "expected": 2,
+      "copy": 18,
+      "omit": "OMIT",
+      "matched": 2,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 18
+    },
+    {
+      "pieces": 18,
+      "pieces_per_unit": 6,
+      "units": 3,
+      "expected": 3,
+      "copy": 18,
+      "omit": "OMIT",
+      "matched": 3,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 18
+    },
+    {
+      "pieces": 18,
+      "pieces_per_unit": 3,
+      "units": 6,
+      "expected": 6,
+      "copy": 18,
+      "omit": "OMIT",
+      "matched": 6,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 18
+    },
+    {
+      "pieces": 18,
+      "pieces_per_unit": 2,
+      "units": 9,
+      "expected": 9,
+      "copy": 18,
+      "omit": "OMIT",
+      "matched": 9,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 18
+    },
+    {
+      "pieces": 18,
+      "pieces_per_unit": 1,
+      "units": 18,
+      "expected": 18,
+      "copy": 18,
+      "omit": "OMIT",
+      "matched": 18,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 19,
+      "pieces_per_unit": 19,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 19,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 19
+    },
+    {
+      "pieces": 19,
+      "pieces_per_unit": 1,
+      "units": 19,
+      "expected": 19,
+      "copy": 19,
+      "omit": "OMIT",
+      "matched": 19,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 20,
+      "pieces_per_unit": 20,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 20,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 20
+    },
+    {
+      "pieces": 20,
+      "pieces_per_unit": 10,
+      "units": 2,
+      "expected": 2,
+      "copy": 20,
+      "omit": "OMIT",
+      "matched": 2,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 20
+    },
+    {
+      "pieces": 20,
+      "pieces_per_unit": 5,
+      "units": 4,
+      "expected": 4,
+      "copy": 20,
+      "omit": "OMIT",
+      "matched": 4,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 20
+    },
+    {
+      "pieces": 20,
+      "pieces_per_unit": 4,
+      "units": 5,
+      "expected": 5,
+      "copy": 20,
+      "omit": "OMIT",
+      "matched": 5,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 20
+    },
+    {
+      "pieces": 20,
+      "pieces_per_unit": 2,
+      "units": 10,
+      "expected": 10,
+      "copy": 20,
+      "omit": "OMIT",
+      "matched": 10,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 20
+    },
+    {
+      "pieces": 20,
+      "pieces_per_unit": 1,
+      "units": 20,
+      "expected": 20,
+      "copy": 20,
+      "omit": "OMIT",
+      "matched": 20,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 21,
+      "pieces_per_unit": 21,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 21,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 21
+    },
+    {
+      "pieces": 21,
+      "pieces_per_unit": 7,
+      "units": 3,
+      "expected": 3,
+      "copy": 21,
+      "omit": "OMIT",
+      "matched": 3,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 21
+    },
+    {
+      "pieces": 21,
+      "pieces_per_unit": 3,
+      "units": 7,
+      "expected": 7,
+      "copy": 21,
+      "omit": "OMIT",
+      "matched": 7,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 21
+    },
+    {
+      "pieces": 21,
+      "pieces_per_unit": 1,
+      "units": 21,
+      "expected": 21,
+      "copy": 21,
+      "omit": "OMIT",
+      "matched": 21,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 22,
+      "pieces_per_unit": 22,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 22,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 22
+    },
+    {
+      "pieces": 22,
+      "pieces_per_unit": 11,
+      "units": 2,
+      "expected": 2,
+      "copy": 22,
+      "omit": "OMIT",
+      "matched": 2,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 22
+    },
+    {
+      "pieces": 22,
+      "pieces_per_unit": 2,
+      "units": 11,
+      "expected": 11,
+      "copy": 22,
+      "omit": "OMIT",
+      "matched": 11,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 22
+    },
+    {
+      "pieces": 22,
+      "pieces_per_unit": 1,
+      "units": 22,
+      "expected": 22,
+      "copy": 22,
+      "omit": "OMIT",
+      "matched": 22,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 23,
+      "pieces_per_unit": 23,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 23,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 23
+    },
+    {
+      "pieces": 23,
+      "pieces_per_unit": 1,
+      "units": 23,
+      "expected": 23,
+      "copy": 23,
+      "omit": "OMIT",
+      "matched": 23,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    },
+    {
+      "pieces": 24,
+      "pieces_per_unit": 24,
+      "units": 1,
+      "expected": "OMIT",
+      "copy": 24,
+      "omit": "OMIT",
+      "matched": "OMIT",
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 24
+    },
+    {
+      "pieces": 24,
+      "pieces_per_unit": 12,
+      "units": 2,
+      "expected": 2,
+      "copy": 24,
+      "omit": "OMIT",
+      "matched": 2,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 24
+    },
+    {
+      "pieces": 24,
+      "pieces_per_unit": 8,
+      "units": 3,
+      "expected": 3,
+      "copy": 24,
+      "omit": "OMIT",
+      "matched": 3,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 24
+    },
+    {
+      "pieces": 24,
+      "pieces_per_unit": 6,
+      "units": 4,
+      "expected": 4,
+      "copy": 24,
+      "omit": "OMIT",
+      "matched": 4,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 24
+    },
+    {
+      "pieces": 24,
+      "pieces_per_unit": 4,
+      "units": 6,
+      "expected": 6,
+      "copy": 24,
+      "omit": "OMIT",
+      "matched": 6,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 24
+    },
+    {
+      "pieces": 24,
+      "pieces_per_unit": 3,
+      "units": 8,
+      "expected": 8,
+      "copy": 24,
+      "omit": "OMIT",
+      "matched": 8,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 24
+    },
+    {
+      "pieces": 24,
+      "pieces_per_unit": 2,
+      "units": 12,
+      "expected": 12,
+      "copy": 24,
+      "omit": "OMIT",
+      "matched": 12,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": 24
+    },
+    {
+      "pieces": 24,
+      "pieces_per_unit": 1,
+      "units": 24,
+      "expected": 24,
+      "copy": 24,
+      "omit": "OMIT",
+      "matched": 24,
+      "damaged": {
+        "missing": "HOLD",
+        "conflict": "HOLD",
+        "other": "HOLD",
+        "stale": "HOLD"
+      },
+      "swapped": "OMIT"
+    }
+  ]
+}
