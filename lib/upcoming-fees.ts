@@ -29,9 +29,12 @@
  *   no day.
  * - Amazon Multi-Channel Fulfillment boxed-returns surcharge: the returns piece
  *   says the rates are not covered there.
- * - FedEx Demand Additional Handling and Demand Oversize amounts: the December 23
- *   freight review lists the charges and the overall January 17 end, and does not
- *   give the day each step starts.
+ * - FedEx Delivery Area Surcharge and Pickup Area Surcharge ZIP-list updates,
+ *   and the January 18 residential charge on qualifying international shipments:
+ *   the rewritten freight review no longer states those rules.
+ * - FedEx Demand Additional Handling and Demand Oversize amounts: the earlier
+ *   freight review listed the charges and the overall January 17 end, and did
+ *   not give the day each step starts. The rewritten page no longer lists them.
  * - Holiday return windows through January 15 and January 31, 2027: return-policy
  *   dates, not a fee, capacity, or shipping-rate change.
  * - USPS holiday prices running until January 17, 2027: the filing line already
@@ -224,13 +227,14 @@ export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
     ],
   },
   {
-    id: 'fedex-das-zip-lists-2027-01-04',
+    id: 'fedex-remote-zip-fees-2027-01-04',
     effectiveDate: '2027-01-04',
     party: 'FedEx',
-    change: 'FedEx package shipping rates increase on January 4, 2027, and Delivery Area Surcharge and Pickup Area Surcharge ZIP code lists update the same day.',
+    change: 'Starting January 4, 2027, FedEx will move more than 2,500 ZIP codes from its extended area category to its remote area category for residential deliveries. The published fee for those deliveries rises from $8.80 to $17.75.',
     sourcePath: FREIGHT,
     excerpts: [
-      'FedEx Rate Changes, updated December 21, 2026, state that FedEx package shipping rates increase on January 4, 2027 and that Delivery Area Surcharge and Pickup Area Surcharge ZIP code lists update the same day.',
+      '2027 shipping costs: Which orders could lose money?',
+      'Starting January 4, FedEx will move more than 2,500 ZIP codes from its extended area category to its remote area category for residential deliveries, according to Supply Chain Dive. The published fee for those deliveries rises from $8.80 to $17.75.',
     ],
   },
   {
@@ -416,20 +420,11 @@ export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
     id: 'fedex-additional-handling-2027-01-18',
     effectiveDate: '2027-01-18',
     party: 'FedEx',
-    change: 'On January 18, 2027, FedEx Additional Handling Surcharge – Dimension minimum billable weight rises from 40 lbs. to 50 lbs.',
+    change: 'On January 18, 2027, the minimum billable weight for FedEx packages subject to the dimensional handling surcharge rises from 40 to 50 pounds.',
     sourcePath: FREIGHT,
     excerpts: [
-      'On Jan 18, 2027, FedEx Additional Handling Surcharge – Dimension minimum billable weight rises from 40 lbs. to 50 lbs.',
-    ],
-  },
-  {
-    id: 'fedex-international-residential-2027-01-18',
-    effectiveDate: '2027-01-18',
-    party: 'FedEx',
-    change: 'On January 18, 2027, FedEx applies the Residential Delivery Charge to qualifying international shipments to the U.S. and Canada.',
-    sourcePath: FREIGHT,
-    excerpts: [
-      'On Jan 18, 2027, FedEx Additional Handling Surcharge – Dimension minimum billable weight rises from 40 lbs. to 50 lbs.; Paper Document Fee $25/shipment; Paper Air Waybill Fee $5/shipment; Residential Delivery Charge applies to qualifying international shipments to the U.S. and Canada.',
+      '2027 shipping costs: Which orders could lose money?',
+      'FedEx changes how it bills certain large boxes on January 18. Carrier Contract reports that the minimum billable weight for packages subject to the dimensional handling surcharge rises from 40 to 50 pounds.',
     ],
   },
   {
