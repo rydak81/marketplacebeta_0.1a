@@ -241,7 +241,6 @@ const intlGuitarAt3000 = ebayIntlSale(3000, ebayGuitars)
 const uspsPassEbay = cents(USPS_SHIPPING_PASS_THROUGH * (EBAY_FVF_PCT / 100))
 const uspsPassEtsyTxn = cents(USPS_SHIPPING_PASS_THROUGH * (ETSY_TRANSACTION_PCT / 100))
 const uspsPassEtsyProc = cents(USPS_SHIPPING_PASS_THROUGH * (ETSY_PROCESSING_PCT / 100))
-const uspsFiledVsSummerPct = Math.round(((1 + USPS_FILED_FUEL_PCT / 100) / USPS_SUMMER_MULTIPLIER - 1) * 1000) / 10
 
 /**
  * FBA returns processing fee rates from Amazon's current and 2027 cards, as
@@ -1331,13 +1330,13 @@ export const ANSWER_PAGES: AnswerPage[] = [
     examples: [
       {
         heading: 'The 8% line on a hypothetical base price',
-        caption: `Hypothetical label whose base price after a January 17 rollback is B. The October 27 analysis used this line while the fuel start date and first percentage were unpublished. The 8% and the 6% holiday figure are averages, so one label can differ. The December 8 update records a flat ${USPS_FILED_FUEL_PCT}% from January 17, which is above the ${USPS_APRIL_PCT}% line. This is not a USPS invoice.`,
+        caption: `Hypothetical label whose base price after a January 17 rollback is B. The October 27 analysis used this line while the fuel start date and first percentage were unpublished. The 8% and the 6% holiday figure are averages, so one label can differ. The December 8 update records a flat ${USPS_FILED_FUEL_PCT}% from January 17, which is above the ${USPS_APRIL_PCT}% line. That comparison is fuel-only on the published averages. This is not a USPS invoice.`,
         lines: [
           line('Summer label after April 26', `${USPS_SUMMER_MULTIPLIER} × B`, `About ${USPS_APRIL_PCT}% above base. USPS set the April increase at ${USPS_APRIL_PCT}.0% on average.`),
           line('Peak label after October 4', `about ${USPS_PEAK_MULTIPLIER} × B`, `${USPS_SUMMER_MULTIPLIER} × 1.06 × B. Holiday prices were ${USPS_HOLIDAY_AVG_PCT}.0% on average, on top of the 8%.`),
           line('0–3 lb Ground Advantage holiday add-on', `${usd(USPS_GA_HOLIDAY_ADD_MIN)} to ${usd(USPS_GA_HOLIDAY_ADD_MAX)}`, 'USPS August 25 announcement. Amount depends on zone and retail or commercial pricing.'),
           line('Filed fuel surcharge from January 17', `${USPS_FILED_FUEL_PCT}% of base`, `December 8 update: flat ${USPS_FILED_FUEL_PCT}%, which makes the April ${USPS_APRIL_PCT}% permanent.`),
-          line('January vs summer, on those averages', `${uspsFiledVsSummerPct}% higher`, `${USPS_FILED_FUEL_PCT}% vs ${USPS_APRIL_PCT}%. Our arithmetic on the two published averages.`),
+          line('Fuel-only vs the 8% line', `${USPS_FILED_FUEL_PCT}% vs ${USPS_APRIL_PCT}%`, `The filed ${USPS_FILED_FUEL_PCT}% sits above the October ${USPS_APRIL_PCT}% line. Averages only.`),
         ],
       },
       {
@@ -1545,7 +1544,6 @@ export const USPS_JAN_2027_EXAMPLES = {
   passEtsyTxnExact: 0.0325,
   passEtsyTxnAbout: uspsPassEtsyTxn,
   passEtsyProcExact: 0.015,
-  filedVsSummerPct: uspsFiledVsSummerPct,
 }
 export const AMAZON_RETURNS_EXAMPLES = {
   at1: returnsAt1,

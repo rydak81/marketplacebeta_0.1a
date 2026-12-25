@@ -775,7 +775,6 @@ describe('answer pages', () => {
       passEtsyTxnExact: 0.0325,
       passEtsyTxnAbout: 0.03,
       passEtsyProcExact: 0.015,
-      filedVsSummerPct: 2.8,
     })
     expect(page.analysisSlugs).toEqual(['usps-january-2027-price-change-fuel-surcharge'])
     expect(LIVE_ANALYSIS_SLUGS).toContain('usps-january-2027-price-change-fuel-surcharge')
