@@ -27,6 +27,8 @@ export const CHECKED_ON_2026_12_11 = '2026-12-11'
 export const CHECKED_ON_2026_12_16 = '2026-12-16'
 /** Sitemap date for the insertion-fee answer. The analysis re-read eBay's listing-fee pages on this day. */
 export const CHECKED_ON_2026_12_17 = '2026-12-17'
+/** Sitemap date for the international-fee answer. eBay's selling-fees and eIS pages were re-read on this day. */
+export const CHECKED_ON_2026_12_23 = '2026-12-23'
 /** Seller Central rate card transcription date. The logged-out help page did not return the table on CHECKED_ON. */
 export const FBA_TIER_READ_ON = '2026-10-21'
 
@@ -37,6 +39,8 @@ export const ETSY_PROCESSING_HELP = 'https://help.etsy.com/hc/en-us/articles/115
 export const EBAY_FEES_HELP = 'https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822'
 export const EBAY_STORE_FEES_HELP = 'https://www.ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809'
 export const EBAY_SELLER_CENTER_FEES = 'https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees'
+export const EBAY_EIS_SELLER_CENTER = 'https://www.ebay.com/sellercenter/shipping/ebay-international-shipping'
+export const EBAY_EIS_HELP = 'https://www.ebay.com/help/selling/shipping-items/setting-shipping-options/ebay-international-shipping-program?id=5348'
 export const EBAY_FREE_LISTINGS_HELP = 'https://www.ebay.com/help/selling/listings/listing-tips/free-listings?id=4163'
 export const AMAZON_PRICING = 'https://sell.amazon.com/pricing'
 export const AMAZON_2027_UPDATE = 'https://sellingpartners.aboutamazon.com/update-to-us-referral-and-fulfillment-by-amazon-fees-for-2027'
@@ -59,6 +63,7 @@ export const TIKTOK_SELLER_HOME_URL = 'https://seller.tiktok.com/'
  * The trading-card slug returned 200 on marketplacebeta.com on 2026-11-25.
  * The insertion-fee analysis is published in this build (2026-12-17).
  * The returns-processing-fee analysis is published in this build (2026-12-16).
+ * The international-fee analysis is published in this build (2026-11-13) and was live on marketplacebeta.com.
  */
 export const LIVE_ANALYSIS_SLUGS = [
   'etsy-offsite-ads-fees-2026',
@@ -73,6 +78,7 @@ export const LIVE_ANALYSIS_SLUGS = [
   'ebay-trading-card-fees-2026-store-break-even',
   'ebay-insertion-fee-250-listings-2026',
   'amazon-returns-processing-fee-2027-size-tiers',
+  'ebay-international-fee-165-eis-2026',
 ] as const
 
 export type AnswerMarketplace = 'etsy' | 'amazon' | 'ebay' | 'walmart' | 'tiktok-shop'
@@ -158,6 +164,15 @@ export const EBAY_INSERTION_FEE_NO_STORE = 0.35
 export const EBAY_INSERTION_FEE_STARTER = 0.3
 export const EBAY_INSERTION_FEE_BASIC = 0.25
 export const EBAY_BASIC_FIXED_PRICE_ALLOWANCE = 1000
+/**
+ * US international fee and eIS cap, as quoted on eBay's selling-fees page and
+ * the two eIS pages, re-read December 23, 2026, and in the November 13, 2026 analysis.
+ * Half-cent results ($0.825 at $50 and $4.125 at $250) round up, matching that analysis.
+ */
+export const EBAY_INTERNATIONAL_FEE_PCT = 1.65
+export const EBAY_EIS_CAP = 2500
+export const EBAY_CURRENCY_CONVERSION_PCT = 3.25
+export const EBAY_GUITARS_PCT = 6.7
 
 function insertionCharge(events: number, allowance: number, rate: number) {
   const over = Math.max(0, events - allowance)
@@ -172,6 +187,28 @@ const insertion400Basic = insertionCharge(400, EBAY_BASIC_FIXED_PRICE_ALLOWANCE,
 const INSERTION_STALE_RENEWALS = 100
 const insertionStaleMonth = cents(INSERTION_STALE_RENEWALS * EBAY_INSERTION_FEE_NO_STORE)
 const insertionStaleYear = cents(insertionStaleMonth * 12)
+
+export function ebayInternationalFee(total: number): number {
+  return cents(total * (EBAY_INTERNATIONAL_FEE_PCT / 100))
+}
+
+const ebayGuitars = getCategory('ebay', 'guitars-basses')!
+
+function ebayIntlSale(item: number, category = ebayMost) {
+  const percentage = referralFee(item, category).amount
+  const perOrder = orderFee(ebay, item)
+  const domestic = cents(percentage + perOrder)
+  const international = ebayInternationalFee(item)
+  const total = cents(domestic + international)
+  const increaseTenths = Math.round((international / domestic) * 1000)
+  return { item, percentage, perOrder, domestic, international, total, increasePct: increaseTenths / 10 }
+}
+
+const intlAt50 = ebayIntlSale(50)
+const intlAt100 = ebayIntlSale(100)
+const intlAt250 = ebayIntlSale(250)
+const intlAt3000 = ebayIntlSale(3000)
+const intlGuitarAt3000 = ebayIntlSale(3000, ebayGuitars)
 
 /**
  * FBA returns processing fee rates from Amazon's current and 2027 cards, as
@@ -990,6 +1027,7 @@ export const ANSWER_PAGES: AnswerPage[] = [
       { href: '/fees/ebay/most-categories', label: 'eBay most-categories final value fee', note: `The ${EBAY_FVF_PCT}% rate used in the examples, on the first $7,500 per item, then ${EBAY_MOST_TAIL_PCT}%.` },
       { href: '/answers/ebay-fees-include-shipping-and-tax', label: 'Do eBay fees include shipping and tax?', note: 'How the total amount of the sale is built when the order has shipping and sales tax.' },
       { href: '/answers/ebay-per-order-fee', label: 'What is the eBay per-order fee?', note: `The ${usd(EBAY_ORDER_FEE_SMALL)} and ${usd(EBAY_ORDER_FEE_STANDARD)} lines, once per checkout.` },
+      { href: '/answers/ebay-international-fee', label: "How much is eBay's international fee?", note: 'The 1.65% international fee, and when eBay International Shipping skips it. Separate from the domestic totals above.' },
     ],
     analysisSlugs: ['ebay-per-order-fee-2026-under-10', 'etsy-vs-ebay-fees-2026-20-50-100'],
   },
@@ -1155,6 +1193,95 @@ export const ANSWER_PAGES: AnswerPage[] = [
       },
     ],
   },
+  {
+    slug: 'ebay-international-fee',
+    question: "How much is eBay's international fee?",
+    description: 'US sellers pay eBay 1.65% of the total sale on international orders not shipped with eBay International Shipping. Eligible eIS sales skip the fee.',
+    directAnswer: "For US-registered sellers, eBay charges 1.65% of the total amount of the sale when the item is not shipped with eBay International Shipping and either the delivery address or the buyer's registered address is outside the US. Eligible eBay International Shipping sales skip that fee. eBay's two pages both cap eligibility at $2,500, measured differently.",
+    marketplace: 'ebay',
+    jobs: ['fees'],
+    sources: [
+      { name: "eBay's selling fees page", url: EBAY_FEES_HELP, checkedOn: CHECKED_ON_2026_12_23 },
+      { name: "eBay's Seller Center International Shipping page", url: EBAY_EIS_SELLER_CENTER, checkedOn: CHECKED_ON_2026_12_23 },
+      { name: "eBay's eBay International Shipping help page", url: EBAY_EIS_HELP, checkedOn: CHECKED_ON_2026_12_23 },
+    ],
+    examples: [
+      {
+        heading: 'A $50, $100, and $250 Most Categories sale',
+        caption: `Hypothetical one-item sales to a buyer outside the US, shipped without eBay International Shipping, with $0 buyer shipping and $0 tax. The final value fee is ${EBAY_FVF_PCT}% of the total amount of the sale. The international fee is ${EBAY_INTERNATIONAL_FEE_PCT}% of that same total. Where ${EBAY_INTERNATIONAL_FEE_PCT}% produces a half cent, this page rounds up, matching the November 13, 2026 analysis, because eBay's page does not state its rounding. This is not an eBay invoice figure.`,
+        lines: [
+          line('$50 final value fee + per-order fee', usd(intlAt50.domestic), `${EBAY_FVF_PCT}% of $50.00 is ${usd(intlAt50.percentage)}, plus ${usd(intlAt50.perOrder)}.`),
+          line('$50 international fee', usd(intlAt50.international), `${EBAY_INTERNATIONAL_FEE_PCT}% of $50.00 is $0.825, rounded up to ${usd(intlAt50.international)}.`),
+          line('$50 eBay fees with the international fee', usd(intlAt50.total), `${usd(intlAt50.domestic)} + ${usd(intlAt50.international)}. ${intlAt50.increasePct.toFixed(1)}% more than the domestic fees.`),
+          line('$100 international fee', usd(intlAt100.international), `${EBAY_INTERNATIONAL_FEE_PCT}% of $100.00.`),
+          line('$100 eBay fees with the international fee', usd(intlAt100.total), `Domestic fees ${usd(intlAt100.domestic)}, plus ${usd(intlAt100.international)}. ${intlAt100.increasePct.toFixed(1)}% more than the domestic fees.`),
+          line('$250 international fee', usd(intlAt250.international), `${EBAY_INTERNATIONAL_FEE_PCT}% of $250.00 is $4.125, rounded up to ${usd(intlAt250.international)}.`),
+          line('$250 eBay fees with the international fee', usd(intlAt250.total), `Domestic fees ${usd(intlAt250.domestic)}, plus ${usd(intlAt250.international)}. ${intlAt250.increasePct.toFixed(1)}% more than the domestic fees.`),
+        ],
+      },
+      {
+        heading: 'The same $100 sale through the eBay International Shipping hub',
+        caption: `Hypothetical eligible $100 Most Categories order. eBay's selling fees page says a US-registered seller who offers eBay International Shipping on eligible listings is not charged an international fee when an eligible item sells. The seller ships to eBay's domestic hub. Final value fee and the per-order fee still apply. This comparison keeps shipping and tax at $0 so the only difference is the international fee.`,
+        lines: [
+          line('Self-shipped international order', usd(intlAt100.total), `Final value fee ${usd(intlAt100.percentage)}, per-order fee ${usd(intlAt100.perOrder)}, international fee ${usd(intlAt100.international)}.`),
+          line('Eligible eBay International Shipping hub order', usd(intlAt100.domestic), `Same final value fee and per-order fee. International fee ${usd(0)}.`),
+          line('International fee on the hub order', usd(0), 'eBay does not charge the 1.65% international fee when an eligible item sells through eBay International Shipping.'),
+          line('International fee avoided on this order', usd(intlAt100.international), 'The fee eBay International Shipping removes when the listing and the order are eligible.'),
+        ],
+      },
+      {
+        heading: 'A $3,000 sale above the $2,500 eIS cap',
+        caption: `Hypothetical one-item sales with $0 shipping and $0 tax. Above $2,500 under either eBay wording, eBay International Shipping is not an option, so the ${EBAY_INTERNATIONAL_FEE_PCT}% fee applies if the item sells to an overseas buyer. Most Categories stay at ${EBAY_FVF_PCT}% because $3,000 is under $7,500. Guitars & Basses are ${EBAY_GUITARS_PCT}% up to $7,500, so the same international fee is a larger share of a smaller domestic bill.`,
+        lines: [
+          line('$3,000 Most Categories, domestic fees', usd(intlAt3000.domestic), `${EBAY_FVF_PCT}% of $3,000.00 is ${usd(intlAt3000.percentage)}, plus ${usd(intlAt3000.perOrder)}.`),
+          line('$3,000 international fee', usd(intlAt3000.international), `${EBAY_INTERNATIONAL_FEE_PCT}% of $3,000.00.`),
+          line('$3,000 Most Categories, with the international fee', usd(intlAt3000.total), `${usd(intlAt3000.domestic)} + ${usd(intlAt3000.international)}. ${intlAt3000.increasePct.toFixed(1)}% more than the domestic fees.`),
+          line('$3,000 Guitars & Basses, domestic fees', usd(intlGuitarAt3000.domestic), `${EBAY_GUITARS_PCT}% of $3,000.00 is ${usd(intlGuitarAt3000.percentage)}, plus ${usd(intlGuitarAt3000.perOrder)}.`),
+          line('$3,000 Guitars & Basses, with the international fee', usd(intlGuitarAt3000.total), `${usd(intlGuitarAt3000.domestic)} + ${usd(intlGuitarAt3000.international)}. ${intlGuitarAt3000.increasePct.toFixed(1)}% more than the domestic fees.`),
+        ],
+      },
+    ],
+    checks: [
+      'Account Settings → Shipping Preferences. Confirm Enrolled next to eBay International Shipping. eBay says it enrolls sellers when the account is eligible.',
+      'On one recent international order that you shipped yourself, add the item price, handling, shipping collected, and sales tax. The international fee should be 1.65% of that total.',
+      'On an eligible eBay International Shipping order, confirm the international fee line is absent. The seller ships to eBay\'s domestic hub.',
+      'For every active listing over $2,500, and any that would exceed $2,500 once shipping is counted on the help-page wording, decide whether to offer international shipping and price in 1.65%, or exclude international buyers.',
+      `Keep the ${EBAY_CURRENCY_CONVERSION_PCT}% seller currency conversion charge separate. eBay's selling fees page applies that charge when it converts funds, for example on a sale listed on an international eBay site. A US seller listing on eBay.com and selling to an overseas buyer is looking at the 1.65% international fee.`,
+    ],
+    feeLinks: [
+      { href: '/fees/ebay', label: 'eBay fees by category', note: 'Basic non-Store final value rates. The calculator leaves the international fee out, because it depends on the buyer, not the item.' },
+      { href: '/fees/ebay/most-categories', label: 'eBay most-categories final value fee', note: `The ${EBAY_FVF_PCT}% rate used in the $50 to $3,000 Most Categories examples, on the first $7,500 per item.` },
+      { href: '/fees/ebay/guitars-basses', label: 'eBay Guitars & Basses final value fee', note: `The ${EBAY_GUITARS_PCT}% rate used in the $3,000 guitar example.` },
+      { href: '/answers/how-much-does-ebay-take-from-a-sale', label: 'How much does eBay take from a sale?', note: 'The domestic final value fee and the per-order fee. The international fee sits on top of those lines.' },
+      { href: '/answers/ebay-fees-include-shipping-and-tax', label: 'Do eBay fees include shipping and tax?', note: 'How the total amount of the sale is built. The international fee uses that same total.' },
+      { href: '/intelligence', label: 'MarketplaceBeta Intelligence', note: 'Operator analysis index, including the full international-fee piece.' },
+      { href: '/intelligence/forecasts', label: 'Forecast scorecard', note: 'Dated marketplace calls, graded. No open forecast is an eBay international-fee call.' },
+      { href: '/intelligence/dossier', label: 'Intelligence Dossier', note: 'Broader marketplace fee and channel context.' },
+    ],
+    analysisSlugs: ['ebay-international-fee-165-eis-2026'],
+    faqs: [
+      {
+        question: 'Does eBay International Shipping avoid the international fee?',
+        answer: "Yes. eBay's selling fees page, re-read December 23, 2026, says a US-registered seller who offers eBay International Shipping on eligible listings is not charged an international fee when an eligible item sells. The eIS help page says the same: there is no international fee when shipping with eBay International Shipping.",
+      },
+      {
+        question: 'What does the 1.65% fee add on a $100 sale?',
+        answer: `On a hypothetical Most Categories sale with no shipping or tax, ${usd(intlAt100.international)}. That takes eBay's total from ${usd(intlAt100.domestic)} to ${usd(intlAt100.total)}.`,
+      },
+      {
+        question: 'Which items qualify for eBay International Shipping?',
+        answer: "eBay's Seller Center page says eligibility depends on category, item value up to $2,500 excluding taxes, duties, and delivery fees, and the item being physically located in the US. Its help page describes the cap as an order cost that does not exceed $2,500 including shipping, and also requires Above Standard or Top Rated seller performance. Packages should not exceed 48 inches in length, 84 inches in length and girth, and 44 lbs. in billable weight (66 lbs. to Canada). An item priced under $2,500 can still miss eIS once shipping is counted.",
+      },
+      {
+        question: 'Do I pay the international fee if the item ships to a US address?',
+        answer: "Possibly. eBay's selling fees page says that if you are not using eBay International Shipping, the fee applies when the delivery address is outside the US, or when the buyer's registered address is outside the US, regardless of the delivery address.",
+      },
+      {
+        question: 'Is the 1.65% international fee the same as the 3.25% currency conversion charge?',
+        answer: `No. eBay's selling fees page sets the seller currency conversion charge at ${EBAY_CURRENCY_CONVERSION_PCT}% when eBay converts a US-registered seller's funds, for example for listings or sales on an international eBay site. The ${EBAY_INTERNATIONAL_FEE_PCT}% international fee is a separate line.`,
+      },
+    ],
+  },
 ]
 
 export function wordCount(text: string): number {
@@ -1282,6 +1409,13 @@ export const EBAY_INSERTION_EXAMPLES = {
   mixed: insertionMixed,
   at400: { noStore: insertion400NoStore, starter: insertion400Starter, basic: insertion400Basic },
   stale: { renewals: INSERTION_STALE_RENEWALS, month: insertionStaleMonth, year: insertionStaleYear },
+}
+export const EBAY_INTERNATIONAL_EXAMPLES = {
+  at50: intlAt50,
+  at100: intlAt100,
+  at250: intlAt250,
+  at3000: intlAt3000,
+  guitarAt3000: intlGuitarAt3000,
 }
 export const AMAZON_RETURNS_EXAMPLES = {
   at1: returnsAt1,

@@ -7,7 +7,7 @@ export const article = {
     "headline": "eBay's 1.65% international fee: eIS waives it under a $2,500 cap, and above that it's a pricing line you can't ship around",
     "dek": "US sellers who ship overseas themselves pay eBay an extra 1.65% of the total sale on international orders. eBay International Shipping removes the fee on eligible orders up to $2,500, though eBay's Seller Center page measures that cap as item value excluding taxes, duties and delivery fees, while its help page includes shipping. We re-read both eIS pages and eBay's selling fees page on November 13, 2026, worked the fee at five prices, and found where it hurts most: high-ticket items in low-rate categories.",
     "publishedOn": "2026-11-13",
-    "updatedOn": "2026-11-13",
+    "updatedOn": "2026-12-23",
     "author": "MarketplaceBeta Intelligence",
     "reviewMode": "automated",
     "readTime": "7 min",
@@ -29,7 +29,8 @@ export const article = {
         "paragraphs": [
           "eBay's US selling fees page, re-read November 13, 2026, says that if your registered address is in the US and you offer eBay International Shipping on eligible listings, you won't be charged an international fee when an eligible item sells. If you're not using eIS to ship the item, eBay charges an international fee when either the delivery address the buyer entered at checkout is outside the US, or the buyer's registered address is outside the US, regardless of the delivery address. The fee is 1.65% of the total amount of the sale and is deducted from your sales automatically.",
           "It sits on top of the normal final value fee. For a Most Categories item, eBay's page lists 13.6% of the total amount of the sale up to $7,500 plus a per-order fee of $0.30 on orders of $10.00 or less and $0.40 above, the same schedule as our [eBay fee table](/fees/ebay) and [Most Categories calculator](/fees/ebay/most-categories). Our calculators leave the international fee out on purpose, because it depends on the buyer, not the item. This piece fills that gap.",
-          "The table works the fee on hypothetical one-item sales to a buyer outside the US, shipped without eIS, with $0 buyer shipping and $0 tax. Because eBay charges on the total amount of the sale, which includes shipping collected and sales tax, real orders will pay somewhat more."
+          "The table works the fee on hypothetical one-item sales to a buyer outside the US, shipped without eIS, with $0 buyer shipping and $0 tax. Because eBay charges on the total amount of the sale, which includes shipping collected and sales tax, real orders will pay somewhat more.",
+          "The short version of this piece is [How much is eBay's international fee?](/answers/ebay-international-fee)."
         ],
         "table": {
           "caption": "Hypothetical: one item, buyer outside the US, not shipped with eIS, $0 shipping, $0 tax · Sources: eBay selling fees page (re-read Nov 13, 2026); our arithmetic, rounded to the cent",
@@ -179,6 +180,11 @@ export const article = {
         "label": "MarketplaceBeta: eBay Guitars & Basses fee calculator",
         "href": "/fees/ebay/guitars-basses",
         "context": "6.7% on the first $7,500 per item, then 2.35%."
+      },
+      {
+        "label": "MarketplaceBeta: How much is eBay's international fee?",
+        "href": "/answers/ebay-international-fee",
+        "context": "Short answer: 1.65% of the total sale when a US seller does not ship with eBay International Shipping. Eligible eIS sales skip the fee."
       },
       {
         "label": "MarketplaceBeta: eBay watch fees 2026 (Nov 9, 2026)",
