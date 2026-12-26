@@ -57,6 +57,8 @@ import { article as a34 } from '@/lib/analysis/articles/tiktok-shop-weekly-repor
 
 import { article as a35 } from '@/lib/analysis/articles/google-merchant-center-multipack-audit'
 
+import { article as a36 } from '@/lib/analysis/articles/bigcommerce-smart-edits-variant-check'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -95,4 +97,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a33,
   a34,
   a35,
+  a36,
 ]

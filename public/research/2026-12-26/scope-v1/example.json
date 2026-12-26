@@ -1,0 +1,35 @@
+{
+  "complete": true,
+  "roster": [
+    {
+      "product": "Cap",
+      "skus": [
+        "C-ink",
+        "C-sand"
+      ]
+    },
+    {
+      "product": "Tote",
+      "skus": [
+        "T-ink",
+        "T-sand",
+        "T-red"
+      ]
+    },
+    {
+      "product": "Mug",
+      "skus": [
+        "M-ink",
+        "M-sand",
+        "M-red",
+        "M-sage"
+      ]
+    }
+  ],
+  "targets": [
+    "C-ink",
+    "C-sand",
+    "T-ink",
+    "M-ink"
+  ]
+}
