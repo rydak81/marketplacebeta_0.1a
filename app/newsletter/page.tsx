@@ -202,7 +202,7 @@ export default function NewsletterPage() {
           </div>
         ) : (
           <div className="grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_420px]">
-            <div>
+            <div className="order-2 xl:order-1">
               <EditorialIntro eyebrow="The daily brief" title="A clearer start to your operating day." description="Marketplace developments, platform changes, and research worth your attention. Read the context, follow the sources, and decide what matters for your business." />
 
               <section aria-labelledby="dossier-brief-title" className="mt-8 rounded-xl border border-border bg-card p-6">
@@ -301,7 +301,7 @@ export default function NewsletterPage() {
               </section>
             </div>
 
-            <div id="subscribe" className="scroll-mt-24 xl:sticky xl:top-24">
+            <div id="subscribe" className="order-1 scroll-mt-24 xl:order-2 xl:sticky xl:top-24">
               <Card className="overflow-hidden rounded-xl border border-white/10 bg-slate-950 text-white editorial-elevated">
                 <CardContent className="p-7">
                   <div className="flex items-center justify-between gap-3">
