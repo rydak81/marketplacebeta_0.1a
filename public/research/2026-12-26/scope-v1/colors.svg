@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 284" role="img" aria-labelledby="title desc">
+<title id="title">Four target colors across three products</title>
+<desc id="desc">Both cap colors are in scope. Only ink is selected for the tote and mug. Expanding the selection to every sibling adds two tote and three mug colors.</desc>
+<rect width="360" height="284" rx="14" fill="#0b2037"/>
+<g font-family="Arial, sans-serif" fill="#fff">
+<text x="16" y="30" font-size="18" font-weight="bold">4 requested · 5 added by grouping</text>
+<text x="16" y="54" font-size="13" fill="#c6dcf6">Solid = requested</text><text x="184" y="54" font-size="13" fill="#ffcd85">+ = extra color</text>
+<g transform="translate(16 70)">
+<text y="23" font-size="15" font-weight="bold">Cap</text>
+<g transform="translate(53 0)"><rect width="64" height="36" rx="6" fill="#80ead7"/><text x="32" y="23" font-size="14" text-anchor="middle" fill="#082139">ink</text></g>
+<g transform="translate(123 0)"><rect width="64" height="36" rx="6" fill="#80ead7"/><text x="32" y="23" font-size="14" text-anchor="middle" fill="#082139">sand</text></g>
+</g>
+<g transform="translate(16 122)">
+<text y="23" font-size="15" font-weight="bold">Tote</text>
+<g transform="translate(53 0)"><rect width="64" height="36" rx="6" fill="#80ead7"/><text x="32" y="23" font-size="14" text-anchor="middle" fill="#082139">ink</text></g>
+<g transform="translate(123 0)"><rect width="64" height="36" rx="6" fill="none" stroke="#ffcd85" stroke-dasharray="4 2"/><text x="32" y="23" font-size="14" text-anchor="middle" fill="#ffcd85">+ sand</text></g>
+<g transform="translate(193 0)"><rect width="64" height="36" rx="6" fill="none" stroke="#ffcd85" stroke-dasharray="4 2"/><text x="32" y="23" font-size="14" text-anchor="middle" fill="#ffcd85">+ red</text></g>
+</g>
+<g transform="translate(16 174)">
+<text y="23" font-size="15" font-weight="bold">Mug</text>
+<g transform="translate(53 0)"><rect width="64" height="36" rx="6" fill="#80ead7"/><text x="32" y="23" font-size="14" text-anchor="middle" fill="#082139">ink</text></g>
+<g transform="translate(123 0)"><rect width="64" height="36" rx="6" fill="none" stroke="#ffcd85" stroke-dasharray="4 2"/><text x="32" y="23" font-size="14" text-anchor="middle" fill="#ffcd85">+ sand</text></g>
+<g transform="translate(193 0)"><rect width="64" height="36" rx="6" fill="none" stroke="#ffcd85" stroke-dasharray="4 2"/><text x="32" y="23" font-size="14" text-anchor="middle" fill="#ffcd85">+ red</text></g>
+<g transform="translate(263 0)"><rect width="64" height="36" rx="6" fill="none" stroke="#ffcd85" stroke-dasharray="4 2"/><text x="32" y="23" font-size="14" text-anchor="middle" fill="#ffcd85">+ sage</text></g>
+</g>
+<path d="M16 226H344" stroke="#53708a"/>
+<text x="16" y="248" font-size="13">Only the cap matches a whole product.</text>
+<text x="16" y="269" font-size="11" fill="#b3cce3">MarketplaceBeta · Synthetic example · Dec 26, 2026</text>
+</g></svg>
