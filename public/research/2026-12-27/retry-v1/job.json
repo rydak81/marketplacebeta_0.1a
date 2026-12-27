@@ -1,0 +1,10 @@
+{
+  "rows": 100,
+  "accepted": 60,
+  "retries": 20,
+  "recovered": 20,
+  "first_cost": 1,
+  "retry_cost": 1,
+  "extra_cost": 0,
+  "unsupported": 0
+}
