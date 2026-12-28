@@ -18,7 +18,8 @@ export const article = {
   ],
   "takeaway": "Approve the proposed use of the model first. Then approve the exact image revision against the contents of the child SKU. Either decision can keep an asset out of the listing.",
   "forecastIds": [],
-  "newsletterSource": "campaign_ai_measurement",
+  "newsletterSource": "campaign_kw_product_image_commercial_use",
+  "newerCoverage": ["ai-product-photo-hidden-detail-test"],
   "sections": [
     {
       "id": "permission",

@@ -18,7 +18,8 @@ export const article = {
   ],
   "takeaway": "Before removing an object, mark what it covers. If the edit would reveal a buyer-relevant detail that no original photo shows, take another shot with the obstruction moved.",
   "forecastIds": [],
-  "newsletterSource": "campaign_ai_measurement",
+  "newsletterSource": "campaign_kw_ai_photo_hidden_detail",
+  "newerCoverage": ["product-image-ai-commercial-use-review"],
   "sections": [
     {
       "id": "covered-surface",

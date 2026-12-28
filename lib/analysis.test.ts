@@ -133,10 +133,14 @@ describe('newer coverage', () => {
     }
   })
 
-  it('lists later parcel and peak pages on the dated surcharge calendar only', () => {
+  it('lists later parcel and peak pages on the dated surcharge calendar, plus the product-image cross-links', () => {
     const listed = ANALYSIS_ARTICLES.filter(article => article.newerCoverage?.length)
-    expect(listed.map(article => article.slug)).toEqual(['q4-2026-parcel-surcharge-calendar'])
-    const article = listed[0]
+    expect(listed.map(article => article.slug).sort()).toEqual([
+      'ai-product-photo-hidden-detail-test',
+      'product-image-ai-commercial-use-review',
+      'q4-2026-parcel-surcharge-calendar',
+    ])
+    const article = listed.find(item => item.slug === 'q4-2026-parcel-surcharge-calendar')!
     const ups = ANALYSIS_ARTICLES.find(item => item.slug === 'ups-fedex-2027-rate-increase-small-sellers')!
     const usps = ANALYSIS_ARTICLES.find(item => item.slug === 'usps-january-2027-price-change-fuel-surcharge')!
     expect(newerCoverageLinks(article, ANALYSIS_ARTICLES)).toEqual([
