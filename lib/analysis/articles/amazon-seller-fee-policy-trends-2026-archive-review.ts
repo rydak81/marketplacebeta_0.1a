@@ -2,9 +2,9 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article: AnalysisArticle = {
   slug: 'amazon-seller-fee-policy-trends-2026-archive-review',
-  seoTitle: 'Amazon seller fee & policy trends 2026',
+  seoTitle: 'Amazon seller fees and policy changes 2027',
   metaDescription:
-    'Audited 2026 archive of 7,394 headlines shows why Amazon fee spikes came from aggregators while policy titles grew nearly 4x and 2027 costs stack.',
+    'Amazon seller fee and policy changes from our 2026 archive audit, plus the 2027 dates to plan for: Jan 7 AWD limits, Jan 15 FBA fees, Feb 1 storage rules.',
   headline:
     'Amazon seller fee and policy trends in 2026: archive audit and Q1 2027 cost stack',
   dek: 'Across 7,394 eligible 2026 ecommerce headlines from 30 domains, syndicated aggregator feeds drove 54.84% of Amazon fee titles while direct-publisher fee coverage stayed steady and policy coverage nearly quadrupled. Beneath the noise, Amazon built a five-date fee and capacity stack running from April 2026 into February 2027.',
