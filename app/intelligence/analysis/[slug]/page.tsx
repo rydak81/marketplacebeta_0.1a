@@ -11,6 +11,8 @@ import { AnalysisInline } from '@/components/analysis-inline'
 import { AnalysisEbayReading, AnalysisEtsyReading, AnalysisFeeLinks, AnalysisHolidayReading, AnalysisPeerReading, AnalysisWorkflowLink } from '@/components/related-links'
 import { analysisDecisionBriefSource, ebayAnalysisBriefSource, etsyAnalysisBriefSource } from '@/lib/related-links'
 import { NewerCoverage } from '@/components/newer-coverage'
+import { TikTokHighValueClosedNote } from '@/components/tiktok-high-value-closed-note'
+import { TIKTOK_HIGH_VALUE_SLUG, tiktokHighValueWindowClosed } from '@/lib/tiktok-high-value-window'
 import { ShareButtons } from '@/components/share-buttons'
 import { HolidayHubBackLink } from '@/components/holiday-hub-link'
 import { isHolidayAnalysis } from '@/lib/holiday-hub'
@@ -66,6 +68,7 @@ export default async function AnalysisPage({ params }: Props) {
       </header>
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
         <article className="guide-copy rounded-2xl border border-border bg-card p-6 sm:p-10 editorial-elevated">
+          {a.slug === TIKTOK_HIGH_VALUE_SLUG && <TikTokHighValueClosedNote initiallyClosed={tiktokHighValueWindowClosed()} />}
           <div className="mb-10 rounded-xl border-l-4 border-blue-600 bg-blue-50 p-5 dark:bg-blue-950/40"><p className="font-bold">The decision</p><p className="mt-2">{a.takeaway}</p></div>
           {decisionBrief && <BriefCta source={decisionBrief} heading="Get the next one in your inbox" body="The free Daily Marketplace Brief: fee changes, forecast grades and operator analysis like this." className="mb-10" />}
           <AnalysisEbayReading article={a} />

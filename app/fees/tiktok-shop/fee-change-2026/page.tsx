@@ -4,6 +4,7 @@ import { ExternalLink } from "lucide-react"
 import { PremiumSiteHeader } from "@/components/premium-site-header"
 import { PremiumSiteFooter } from "@/components/premium-site-footer"
 import { BriefCta } from "@/components/brief-cta"
+import { BriefSignupLink } from "@/components/brief-signup-link"
 import { ORGANIZATION_REF } from "@/lib/site-jsonld"
 import { JsonLd } from "@/components/json-ld"
 import { ShareButtons } from "@/components/share-buttons"
@@ -16,6 +17,7 @@ import {
   SOURCES,
   TIKTOK_FEE_CHANGE_CTA,
   TIKTOK_FEE_CHANGE_SOURCE_KEY,
+  TIKTOK_FEE_CHANGE_2026_CALLOUT_SOURCE_KEY,
   TIKTOK_FEE_CHANGE_PATH,
   faqs,
   formatDate,
@@ -145,6 +147,22 @@ export default function TikTokFeeChange2026Page() {
           placement="fee-tiktok-shop-fee-change-2026"
           text={`TikTok Shop's own table still says ${PUBLISHED_RATE_PCT}%. Trade blogs say ${REPORTED_RATE_PCT}%. Here's how to check your settlement statement:`}
         />
+
+        <aside aria-labelledby="tiktok-high-value-callout" className="mt-8 rounded-2xl border border-sky-200 bg-sky-50 p-5 dark:border-sky-900 dark:bg-sky-950/40">
+          <h2 id="tiktok-high-value-callout" className="text-lg font-bold text-slate-900 dark:text-white">Selling higher-priced items on TikTok Shop?</h2>
+          <p className="mt-2 leading-relaxed text-slate-700 dark:text-slate-200">
+            TikTok Shop&apos;s separate 2.9% high-value rate has an end date of December 31, 2026.{" "}
+            <Link href="/intelligence/analysis/tiktok-shop-high-value-referral-fee-2-9-percent-ends-dec-31-2026" className="font-semibold text-primary underline underline-offset-2">
+              See what that means for your orders
+            </Link>.
+          </p>
+          <p className="mt-3 text-sm text-slate-700 dark:text-slate-200">
+            Want to hear about the next fee change?{" "}
+            <BriefSignupLink source={TIKTOK_FEE_CHANGE_2026_CALLOUT_SOURCE_KEY} className="font-semibold text-primary underline underline-offset-2">
+              Get the free Daily Brief
+            </BriefSignupLink>.
+          </p>
+        </aside>
 
         <section className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">What TikTok publishes</h2>
