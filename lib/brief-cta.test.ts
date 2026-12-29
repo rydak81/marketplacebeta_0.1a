@@ -114,7 +114,12 @@ describe('every fee and article template shows exactly one keyed Brief CTA and o
     const { default: Peak } = await import('@/app/fees/amazon/holiday-peak-2026/page')
     check(html(Peak()), 'campaign_kw_amazon_peak_fee_2026')
     const { default: TikTok } = await import('@/app/fees/tiktok-shop/fee-change-2026/page')
-    check(html(TikTok()), 'campaign_kw_tiktok_fee_change')
+    const { TIKTOK_FEE_CHANGE_2026_CALLOUT_SOURCE_KEY } = await import('@/lib/tiktok-fee-change-2026')
+    const tiktok = html(TikTok())
+    expect(TIKTOK_FEE_CHANGE_2026_CALLOUT_SOURCE_KEY).toBe('campaign_kw_tts_fee_change_2026')
+    expect(signupKeys(tiktok)).toEqual([TIKTOK_FEE_CHANGE_2026_CALLOUT_SOURCE_KEY, 'campaign_kw_tiktok_fee_change'])
+    expect(sponsorLinks(tiktok)).toBe(1)
+    expect(valid(TIKTOK_FEE_CHANGE_2026_CALLOUT_SOURCE_KEY)).toBe(true)
   })
   it('/intelligence/analysis hub and every analysis article', async () => {
     const { default: Hub } = await import('@/app/intelligence/analysis/page')

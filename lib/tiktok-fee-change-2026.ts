@@ -8,6 +8,8 @@
 
 export const TIKTOK_FEE_CHANGE_PATH = '/fees/tiktok-shop/fee-change-2026'
 export const TIKTOK_FEE_CHANGE_SOURCE_KEY = 'campaign_kw_tiktok_fee_change'
+/** Tracked signup in the high-value callout near the top of the page; accepted by lib/newsletter-source.ts. */
+export const TIKTOK_FEE_CHANGE_2026_CALLOUT_SOURCE_KEY = 'campaign_kw_tts_fee_change_2026' as const
 export const TIKTOK_FEE_CHANGE_CTA = `/newsletter?source=${TIKTOK_FEE_CHANGE_SOURCE_KEY}#subscribe`
 
 /** Date we last re-read every source on this list (YYYY-MM-DD). */
