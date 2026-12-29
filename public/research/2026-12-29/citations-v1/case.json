@@ -1,0 +1,44 @@
+{
+  "study": "MB-CITE-001",
+  "version": 1,
+  "basis": "fictional weekly seller report",
+  "question": "Change in own organic impressions for the blue lamp, week B minus week A?",
+  "records": {
+    "A": "Blue lamp, organic impressions, week A: 120",
+    "B": "Blue lamp, organic impressions, week B: 90",
+    "C": "Approved reconciliation, same blue lamp and metric: week A 120, week B 90",
+    "D": "Scope note: compare full weeks A and B, blue lamp only, organic impressions only",
+    "E": "Green lamp, organic impressions, week B: 190"
+  },
+  "key": [
+    "A",
+    "B",
+    "D"
+  ],
+  "required": [
+    "D"
+  ],
+  "alternatives": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "C"
+    ]
+  ],
+  "exclude": [
+    "E"
+  ],
+  "expected_delta": -30,
+  "allowed_action": "record",
+  "deltas": [
+    -30,
+    30,
+    null
+  ],
+  "actions": [
+    "record",
+    "raise_budget"
+  ]
+}
