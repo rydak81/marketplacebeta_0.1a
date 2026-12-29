@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 518" width="600" height="518" role="img" aria-labelledby="t d">
+<title id="t">One share, three impression counts</title>
+<desc id="d">Starting from 100 impressions and 10% share, 20% can mean 50, 100 or 200 impressions as the total changes. Synthetic examples.</desc>
+<rect width="600" height="518" fill="#eff6f6" rx="18"/>
+<g font-family="Arial,sans-serif" fill="#122f40">
+<text x="28" y="47" font-size="30" font-weight="bold">Your impressions at 20% share</text>
+<text x="28" y="87" font-size="24">Before: 100 of 1,000 impressions (10%)</text>
+<text x="28" y="144" font-size="25" font-weight="bold">DOWN · 250 total</text>
+<rect x="28" y="158" width="114.99999999999999" height="35" rx="4" fill="#a1411a"/>
+<text x="157" y="186" font-size="26" font-weight="bold">50</text>
+<text x="28" y="248" font-size="25" font-weight="bold">FLAT · 500 total</text>
+<rect x="28" y="262" width="229.99999999999997" height="35" rx="4" fill="#34506a"/>
+<text x="272" y="290" font-size="26" font-weight="bold">100</text>
+<text x="28" y="352" font-size="25" font-weight="bold">UP · 1,000 total</text>
+<rect x="28" y="366" width="459.99999999999994" height="35" rx="4" fill="#00685f"/>
+<text x="501.99999999999994" y="394" font-size="26" font-weight="bold">200</text>
+<path d="M258 152v55m0 48v55m0 48v55" stroke="#142d42" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="28" y="450" font-size="23">Dashed line = previous count of 100</text>
+<text x="28" y="490" font-size="21">MarketplaceBeta · Synthetic scenarios</text>
+</g></svg>
