@@ -18,7 +18,7 @@ export const article: AnalysisArticle = {
   ],
   "takeaway": "First find out whether your platform already sends your products to ChatGPT. If you run your own store, claim your business in OpenAI Business Hub, verify your identity, and upload a feed with every required field, one row per variant, and current prices and stock.",
   "forecastIds": [],
-  "newsletterSource": "campaign_kw_chatgpt_shopping_feed",
+  "newsletterSource": "campaign_kw_chatgpt_feed_checklist",
   "sections": [
     {
       "id": "what-changed",
@@ -153,7 +153,8 @@ export const article: AnalysisArticle = {
         "If you sell on Shopify, go to Sales channels, then Agentic, and confirm Shopify Catalog access for ChatGPT is on and your Terms of service, Privacy policy, and Return and refund policy are filled in.",
         "If you sell on Etsy, keep titles, prices, and stock accurate on Etsy itself. Etsy's help page describes purchases through its partnerships and does not ask sellers to upload a separate feed.",
         "Ask ChatGPT a shopping question a buyer would ask about your product, and note whether your listing appears and whether the price matches your site.",
-        "To see whether ChatGPT visits turn into orders, use our [ChatGPT discovery order ledger](/intelligence/analysis/chatgpt-discovery-metrics-order-ledger)."
+        "To see whether ChatGPT visits turn into orders, use our [ChatGPT discovery order ledger](/intelligence/analysis/chatgpt-discovery-metrics-order-ledger).",
+        "Next step: [agentic commerce protocols for sellers](/intelligence/analysis/agentic-commerce-protocols-for-sellers)."
       ]
     },
     {

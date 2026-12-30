@@ -153,7 +153,8 @@ export const article: AnalysisArticle = {
       "bullets": [
         "Hold any custom development quote until you have answers to the first two checks. Ask for a breakdown by protocol so you can drop work your platform already covers.",
         "Label each order from an AI channel in your own records and compare its refunds with orders from your website before expanding to another route.",
-        "Our [2026 agentic commerce archive study](/intelligence/analysis/ai-in-ecommerce-2026-agentic-commerce-archive-study) covers how news coverage of these topics developed. Protocol support in documentation, like news coverage, doesn't tell you how many customers will buy through an agent."
+        "Our [2026 agentic commerce archive study](/intelligence/analysis/ai-in-ecommerce-2026-agentic-commerce-archive-study) covers how news coverage of these topics developed. Protocol support in documentation, like news coverage, doesn't tell you how many customers will buy through an agent.",
+        "Next step: [ChatGPT shopping product feed checklist](/intelligence/analysis/chatgpt-shopping-product-feed-checklist)."
       ]
     },
     {
