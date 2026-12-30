@@ -65,6 +65,8 @@ import { article as a38 } from '@/lib/analysis/articles/google-ai-share-of-voice
 
 import { article as a39 } from '@/lib/analysis/articles/ai-report-citation-audit'
 
+import { article as a40 } from '@/lib/analysis/articles/ai-catalog-variant-sampling'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -107,4 +109,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a37,
   a38,
   a39,
+  a40,
 ]
