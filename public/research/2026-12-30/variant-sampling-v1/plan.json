@@ -1,0 +1,63 @@
+{
+  "study": "MB-VAR-001",
+  "version": 1,
+  "date": "2026-12-30",
+  "question": "At the same review budget, which repeated errors can a catalog sample miss?",
+  "hypothesis": "The fixed interval will miss more shared-size failures than either plan that checks each size once.",
+  "rival": "Rotation can align with a moving defect. Isolated errors should have the same coverage.",
+  "families": 12,
+  "sizes": 12,
+  "checks": 12,
+  "plans": {
+    "fixed": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "rotate": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "mixed": [
+      4,
+      11,
+      1,
+      6,
+      9,
+      2,
+      12,
+      7,
+      3,
+      10,
+      5,
+      8
+    ]
+  },
+  "scenarios": [
+    "each size across all families",
+    "each cyclic diagonal across families",
+    "each single family",
+    "each isolated SKU",
+    "one clean catalog"
+  ],
+  "unit": "A scenario is detected when at least one flagged SKU is checked. Perfect checker. No early stopping. All positions enumerated, no random draws."
+}

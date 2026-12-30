@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="552" viewBox="0 0 600 552" role="img" aria-labelledby="t d">
+<title id="t">Twelve reviews can cover one size or twelve</title>
+<desc id="d">Each row is one product family, each column a size. Dark circles mark reviews. The fixed sample misses the faulty sixth size in every family. Rotation intersects it once, at family six.</desc>
+<rect width="600" height="552" rx="14" fill="#f0f5fc"/>
+<g font-family="Arial,sans-serif" fill="#102742">
+<text x="26" y="46" font-size="31" font-weight="bold">Same budget, different coverage</text>
+<text x="26" y="84" font-size="24">Rows = families. Columns = sizes.</text>
+<circle cx="37" cy="124" r="8" fill="#133965"/><text x="57" y="132" font-size="23">Reviewed</text>
+<rect x="242" y="112" width="21" height="22" fill="#ffbf68"/><text x="275" y="132" font-size="23">Faulty size 6</text>
+<text x="35" y="187" font-size="26" font-weight="bold">Every 12th row</text>
+<rect x="35" y="212" width="240" height="240" fill="white"/><rect x="135" y="212" width="20" height="240" fill="#ffbf68"/>
+<path d="M35 212v240 M35 212h240" stroke="#aabdd2" fill="none"/>
+<path d="M55 212v240 M35 232h240" stroke="#aabdd2" fill="none"/>
+<path d="M75 212v240 M35 252h240" stroke="#aabdd2" fill="none"/>
+<path d="M95 212v240 M35 272h240" stroke="#aabdd2" fill="none"/>
+<path d="M115 212v240 M35 292h240" stroke="#aabdd2" fill="none"/>
+<path d="M135 212v240 M35 312h240" stroke="#aabdd2" fill="none"/>
+<path d="M155 212v240 M35 332h240" stroke="#aabdd2" fill="none"/>
+<path d="M175 212v240 M35 352h240" stroke="#aabdd2" fill="none"/>
+<path d="M195 212v240 M35 372h240" stroke="#aabdd2" fill="none"/>
+<path d="M215 212v240 M35 392h240" stroke="#aabdd2" fill="none"/>
+<path d="M235 212v240 M35 412h240" stroke="#aabdd2" fill="none"/>
+<path d="M255 212v240 M35 432h240" stroke="#aabdd2" fill="none"/>
+<path d="M275 212v240 M35 452h240" stroke="#aabdd2" fill="none"/>
+<circle cx="45" cy="222" r="7.6" fill="#133965"/>
+<circle cx="45" cy="242" r="7.6" fill="#133965"/>
+<circle cx="45" cy="262" r="7.6" fill="#133965"/>
+<circle cx="45" cy="282" r="7.6" fill="#133965"/>
+<circle cx="45" cy="302" r="7.6" fill="#133965"/>
+<circle cx="45" cy="322" r="7.6" fill="#133965"/>
+<circle cx="45" cy="342" r="7.6" fill="#133965"/>
+<circle cx="45" cy="362" r="7.6" fill="#133965"/>
+<circle cx="45" cy="382" r="7.6" fill="#133965"/>
+<circle cx="45" cy="402" r="7.6" fill="#133965"/>
+<circle cx="45" cy="422" r="7.6" fill="#133965"/>
+<circle cx="45" cy="442" r="7.6" fill="#133965"/>
+<text x="35" y="491" font-size="24" font-weight="bold">0 errors found</text>
+<text x="325" y="187" font-size="26" font-weight="bold">Rotate sizes</text>
+<rect x="325" y="212" width="240" height="240" fill="white"/><rect x="425" y="212" width="20" height="240" fill="#ffbf68"/>
+<path d="M325 212v240 M325 212h240" stroke="#aabdd2" fill="none"/>
+<path d="M345 212v240 M325 232h240" stroke="#aabdd2" fill="none"/>
+<path d="M365 212v240 M325 252h240" stroke="#aabdd2" fill="none"/>
+<path d="M385 212v240 M325 272h240" stroke="#aabdd2" fill="none"/>
+<path d="M405 212v240 M325 292h240" stroke="#aabdd2" fill="none"/>
+<path d="M425 212v240 M325 312h240" stroke="#aabdd2" fill="none"/>
+<path d="M445 212v240 M325 332h240" stroke="#aabdd2" fill="none"/>
+<path d="M465 212v240 M325 352h240" stroke="#aabdd2" fill="none"/>
+<path d="M485 212v240 M325 372h240" stroke="#aabdd2" fill="none"/>
+<path d="M505 212v240 M325 392h240" stroke="#aabdd2" fill="none"/>
+<path d="M525 212v240 M325 412h240" stroke="#aabdd2" fill="none"/>
+<path d="M545 212v240 M325 432h240" stroke="#aabdd2" fill="none"/>
+<path d="M565 212v240 M325 452h240" stroke="#aabdd2" fill="none"/>
+<circle cx="335" cy="222" r="7.6" fill="#133965"/>
+<circle cx="355" cy="242" r="7.6" fill="#133965"/>
+<circle cx="375" cy="262" r="7.6" fill="#133965"/>
+<circle cx="395" cy="282" r="7.6" fill="#133965"/>
+<circle cx="415" cy="302" r="7.6" fill="#133965"/>
+<circle cx="435" cy="322" r="7.6" fill="#133965"/>
+<circle cx="455" cy="342" r="7.6" fill="#133965"/>
+<circle cx="475" cy="362" r="7.6" fill="#133965"/>
+<circle cx="495" cy="382" r="7.6" fill="#133965"/>
+<circle cx="515" cy="402" r="7.6" fill="#133965"/>
+<circle cx="535" cy="422" r="7.6" fill="#133965"/>
+<circle cx="555" cy="442" r="7.6" fill="#133965"/>
+<text x="325" y="491" font-size="24" font-weight="bold">1 error found</text>
+<text x="35" y="530" font-size="21">MarketplaceBeta · Synthetic catalog example</text></g></svg>
