@@ -1,0 +1,34 @@
+{
+  "id": "MB-CONF-001",
+  "version": 1,
+  "date": "2026-12-31",
+  "type": "synthetic deterministic",
+  "question": "Does lower mean squared error on correctness always find more errors in five checks?",
+  "rival": "A worse score can still put errors earlier in line.",
+  "n": 20,
+  "incorrect": [
+    3,
+    5,
+    12,
+    19
+  ],
+  "firstGroupSize": 5,
+  "profiles": {
+    "flat": [
+      0.8,
+      0.8
+    ],
+    "bold": [
+      0.3,
+      0.95
+    ],
+    "soft": [
+      0.6,
+      0.85
+    ]
+  },
+  "budget": 5,
+  "tieRule": "Equal weight for every subset at the cutoff. Show full distribution.",
+  "secondary": "Repeat for budgets 1 through 20. Include every row. No tuning.",
+  "study": "https://marketplacebeta.com/intelligence/analysis/ai-confidence-review-queue"
+}
