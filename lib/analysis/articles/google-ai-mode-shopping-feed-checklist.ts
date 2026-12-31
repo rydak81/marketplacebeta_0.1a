@@ -226,7 +226,7 @@ export const article: AnalysisArticle = {
         "Reported by others: the pages that rank for this search are mostly SEO and AI agency blogs, and trade sites have reported Google testing new ad formats in AI Mode. We didn't use any of them as sources.",
         "Our reading and hypotheses: that missing facts can't match a shopper's criteria, that the feed is the main input a seller controls, that marketplace-only sellers don't control what reaches Google for marketplace listings, and the \"Buyer facts in text\" row of the checklist. Google doesn't document how it weighs products in AI Mode, and nothing here claims a ranking effect. The daypack is hypothetical: 7 passes out of 14 checks is 7 divided by 14, or 50%.",
         "This piece relates to F12 on our [forecast scorecard](/intelligence/forecasts): agentic commerce exceeds 2% of US e-commerce sessions by October 2027. F12 remains open and is due to resolve by October 31, 2027. The confirming indicator is session-share data from Adobe or Contentsquare; the invalidating indicators are platform-wide agent blocking or consumer disinterest. None of Google's figures above resolve that call, because none of them measure the share of US e-commerce sessions.",
-        "For broader context, see our [marketplace intelligence hub](/intelligence) and the [Intelligence Dossier](/intelligence/dossier)."
+        "For broader context, see our [marketplace intelligence hub](/intelligence), the [Intelligence Dossier](/intelligence/dossier) and our [marketplace fee pages](/fees)."
       ]
     }
   ],
