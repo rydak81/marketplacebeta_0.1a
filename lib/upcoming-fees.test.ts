@@ -151,6 +151,7 @@ describe('/fees/upcoming page', () => {
       expect(html, entry.id).toContain(`href="${entry.sourcePath}"`)
     }
     expect(html).toContain('href="/fees/changelog"')
+    expect(html).toContain('href="/fees/january-2027"')
     expect(html).toContain('href="/answers/amazon-fba-fees-2027"')
     expect(html).toContain('href="/answers/usps-january-2027-price-change"')
     expect(html).toContain(`href="/newsletter?source=${BRIEF_CTA_KEYS.feeUpcoming}#subscribe"`)
@@ -189,6 +190,7 @@ describe('/fees/upcoming page', () => {
     const { default: Fees } = await import('@/app/fees/page')
     const { default: Changelog } = await import('@/app/fees/changelog/page')
     expect(renderToStaticMarkup(createElement(Fees))).toContain(`href="${UPCOMING_FEES_PATH}"`)
+    expect(renderToStaticMarkup(createElement(Fees))).toContain('href="/fees/january-2027"')
     expect(renderToStaticMarkup(Changelog() as ReactElement)).toContain(`href="${UPCOMING_FEES_PATH}"`)
   })
 

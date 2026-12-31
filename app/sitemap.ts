@@ -7,6 +7,7 @@ import { MARKETPLACES, getAllFeeRoutes } from '@/lib/marketplace-fees'
 import { getAllPairs } from '@/lib/fee-compare'
 import { CHECKED_ON as AMAZON_PEAK_CHECKED, AMAZON_PEAK_PATH } from '@/lib/amazon-holiday-peak-2026'
 import { FEE_CHANGELOG } from '@/lib/fee-changelog'
+import { JANUARY_2027_FEES_PATH } from '@/lib/january-2027-fees'
 import { UPCOMING_FEES_AS_OF, UPCOMING_FEES_PATH } from '@/lib/upcoming-fees'
 import { FEE_BY_PRICE_PATH } from '@/lib/fee-by-price'
 import { CHECKED_ON as TIKTOK_FEE_CHANGE_CHECKED, TIKTOK_FEE_CHANGE_PATH } from '@/lib/tiktok-fee-change-2026'
@@ -109,6 +110,12 @@ const staticRoutes: MetadataRoute.Sitemap = [
     url: `${siteUrl}${UPCOMING_FEES_PATH}`,
     lastModified: new Date(UPCOMING_FEES_AS_OF),
     changeFrequency: 'weekly',
+    priority: 0.7,
+  },
+  {
+    url: `${siteUrl}${JANUARY_2027_FEES_PATH}`,
+    lastModified: new Date(UPCOMING_FEES_AS_OF),
+    changeFrequency: 'daily',
     priority: 0.7,
   },
   {

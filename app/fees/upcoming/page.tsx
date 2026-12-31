@@ -102,6 +102,7 @@ export default function UpcomingFeesPage() {
             Marketplace fee and shipping changes with a published effective date on or after December 1, 2026, including Amazon fee changes for January 2027. Each line is quoted or closely paraphrased from a MarketplaceBeta page and links to that page. Past edits to our fee tables stay on the <Link href="/fees/changelog" className="text-primary underline underline-offset-4">fee change log</Link>.
           </p>
           <p className="mt-3 text-sm text-muted-foreground">As of <time dateTime={UPCOMING_FEES_AS_OF}>{fmt(UPCOMING_FEES_AS_OF)}</time>. A line whose date is already past on the day this page was generated is listed under Recently took effect.</p>
+          <p className="mt-3 text-sm text-muted-foreground">January 2027 dates, including the TikTok Shop cuts that end December 31, 2026, are on <Link href="/fees/january-2027" className="font-medium text-primary underline underline-offset-4">January 2027 marketplace fee and shipping changes</Link>.</p>
         </section>
 
         <section id="upcoming" aria-labelledby="upcoming-heading" className="mt-10">

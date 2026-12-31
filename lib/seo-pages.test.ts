@@ -113,10 +113,10 @@ describe('sitemap after dedupe', () => {
     // Each new analysis article adds one URL; 157 was counted with 5 articles. +1: /fees/compare-by-item-price. Final +1: /holiday-2026.
     // +2: net new Walmart category pages on 2026-11-19 (removed unsourced Cell Phones; added Appliances - Compact, Musical Instruments, Personal Computers).
     // +8: Walmart pages on 2026-11-20 whose rate differs from a flat 15%. Music, Video & DVD, Luggage & Travel Accessories and Everything Else are table rows only.
-    // +1: eBay Basic Store trading-cards and comics page. +1: /fees/upcoming.
+    // +1: eBay Basic Store trading-cards and comics page. +1: /fees/upcoming. +1: /fees/january-2027.
     // -3: the retired /tools/repricer pages (now redirected to /tools).
     // +1: Open Intelligence announcement and connector documentation.
-    expect(urls).toHaveLength(157 - 19 - 25 + 1 + INDEXABLE_SALE_PAGES.length + (ANALYSIS_ARTICLES.length - 5) + AI_PLAYBOOKS.length + 1 + 2 + 8 + 1 - 3 + ANSWER_PATHS.length + 1 + 1)
+    expect(urls).toHaveLength(157 - 19 - 25 + 1 + INDEXABLE_SALE_PAGES.length + (ANALYSIS_ARTICLES.length - 5) + AI_PLAYBOOKS.length + 1 + 2 + 8 + 1 - 3 + ANSWER_PATHS.length + 1 + 1 + 1)
     expect(urls.filter(url => url === `${SITE}/open-intelligence`)).toHaveLength(1)
     expect(openIntelligenceMetadata.alternates?.canonical).toBe('/open-intelligence')
     expect(new Set(urls).size).toBe(urls.length)
@@ -383,8 +383,10 @@ describe('news article follow-on', () => {
     for (const article of relatedAnalysisForNews(['ebay'])) {
       expect(analysisMarketplaces(article).some(marketplace => marketplace.slug === 'ebay')).toBe(true)
     }
+    // relatedAnalysisForMarketplace keeps extra recent matches after the limit;
+    // news follow-on stays capped at three.
     expect(relatedAnalysisForNews(['tiktok']).map(article => article.slug)).toEqual(
-      relatedAnalysisForMarketplace('tiktok-shop', 3).map(article => article.slug),
+      relatedAnalysisForMarketplace('tiktok-shop', 3).map(article => article.slug).slice(0, 3),
     )
   })
 

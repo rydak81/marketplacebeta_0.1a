@@ -116,6 +116,7 @@ test('apex and preview hosts are not redirected by the www rule', async () => {
   assert.deepEqual(
     redirects.filter(route => !route.has).map(route => ({ source: route.source, destination: route.destination, permanent: route.permanent })),
     [
+      { source: '/intelligence/analysis/opening-commerce-intelligence-benchmark', destination: '/intelligence/analysis/open-commerce-intelligence-benchmark', permanent: true },
       { source: '/desktop-manufacturing', destination: '/ai', permanent: true },
       { source: '/answers/ebay_trading_cards', destination: '/answers/ebay-trading-card-fees', permanent: true },
       { source: '/fees/walmart/cell-phones', destination: '/fees/walmart', permanent: true },

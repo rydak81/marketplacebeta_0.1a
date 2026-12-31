@@ -110,6 +110,10 @@ describe('every fee and article template shows exactly one keyed Brief CTA and o
     const { default: Page } = await import('@/app/fees/changelog/page')
     check(html(Page()), BRIEF_CTA_KEYS.feeChangelog)
   })
+  it('/fees/january-2027 keeps its campaign_kw key', async () => {
+    const { default: Page } = await import('@/app/fees/january-2027/page')
+    check(html(Page()), 'campaign_kw_jan_2027_fee_changes')
+  })
   it('fee explainers keep their campaign_kw keys', async () => {
     const { default: Peak } = await import('@/app/fees/amazon/holiday-peak-2026/page')
     check(html(Peak()), 'campaign_kw_amazon_peak_fee_2026')
