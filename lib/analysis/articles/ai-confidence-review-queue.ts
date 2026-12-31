@@ -42,31 +42,11 @@ export const article = {
         "Signal Lab’s December 30 confidence exercise prompted us to ask whether the score for a whole batch can choose the better queue. We used the binary Brier score. For each edit, subtract the actual result (1 for correct, 0 for wrong) from its confidence and square the difference. Average over all edits. Lower is better.",
         "Look at row 12. Both ranked lists leave it unchecked. Bold assigned 0.95 to a wrong edit, adding 0.9025 to the sum. Soft assigned 0.85, adding 0.7225. The score rewards the smaller miss, even though the same bad pack count gets through."
       ],
-      "table": {
-        "caption": "Five checks, four errors. Found is the mean across all ways to break ties.",
-        "headings": [
-          "Profile",
-          "Brier ↓",
-          "Found"
-        ],
-        "rows": [
-          [
-            "Flat",
-            "0.160000",
-            "1"
-          ],
-          [
-            "Bold",
-            "0.174375",
-            "2"
-          ],
-          [
-            "Soft",
-            "0.146875",
-            "2"
-          ]
-        ]
-      }
+      "bullets": [
+        "Flat found 1 of 4 errors on average in five checks. Brier score 0.160000.",
+        "Bold found 2 of 4. Brier score 0.174375.",
+        "Soft found 2 of 4. Brier score 0.146875."
+      ]
     },
     {
       "id": "decision",
