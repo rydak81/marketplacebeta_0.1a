@@ -69,6 +69,8 @@ import { article as a40 } from '@/lib/analysis/articles/ai-catalog-variant-sampl
 
 import { article as a41 } from '@/lib/analysis/articles/ai-confidence-review-queue'
 
+import { article as a42 } from '@/lib/analysis/articles/shopify-inventory-webhook-replay'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -113,4 +115,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a39,
   a40,
   a41,
+  a42,
 ]
