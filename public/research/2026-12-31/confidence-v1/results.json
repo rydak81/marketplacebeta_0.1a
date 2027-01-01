@@ -1,0 +1,983 @@
+{
+  "id": "MB-CONF-001",
+  "version": 1,
+  "study": "https://marketplacebeta.com/intelligence/analysis/ai-confidence-review-queue",
+  "synthetic": true,
+  "primary_checks": 5,
+  "results": {
+    "flat": [
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 1,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 1,
+        "mean_found": 0.2,
+        "random_mean": 0.2,
+        "sets_by_errors_found": {
+          "0": 16,
+          "1": 4
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 2,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 2,
+        "mean_found": 0.4,
+        "random_mean": 0.4,
+        "sets_by_errors_found": {
+          "0": 120,
+          "1": 64,
+          "2": 6
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 3,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 3,
+        "mean_found": 0.6,
+        "random_mean": 0.6,
+        "sets_by_errors_found": {
+          "0": 560,
+          "1": 480,
+          "2": 96,
+          "3": 4
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 4,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 4,
+        "mean_found": 0.8,
+        "random_mean": 0.8,
+        "sets_by_errors_found": {
+          "0": 1820,
+          "1": 2240,
+          "2": 720,
+          "3": 64,
+          "4": 1
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 5,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 5,
+        "mean_found": 1.0,
+        "random_mean": 1.0,
+        "sets_by_errors_found": {
+          "0": 4368,
+          "1": 7280,
+          "2": 3360,
+          "3": 480,
+          "4": 16
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 6,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 6,
+        "mean_found": 1.2,
+        "random_mean": 1.2,
+        "sets_by_errors_found": {
+          "0": 8008,
+          "1": 17472,
+          "2": 10920,
+          "3": 2240,
+          "4": 120
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 7,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 7,
+        "mean_found": 1.4,
+        "random_mean": 1.4,
+        "sets_by_errors_found": {
+          "0": 11440,
+          "1": 32032,
+          "2": 26208,
+          "3": 7280,
+          "4": 560
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 8,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 8,
+        "mean_found": 1.6,
+        "random_mean": 1.6,
+        "sets_by_errors_found": {
+          "0": 12870,
+          "1": 45760,
+          "2": 48048,
+          "3": 17472,
+          "4": 1820
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 9,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 9,
+        "mean_found": 1.8,
+        "random_mean": 1.8,
+        "sets_by_errors_found": {
+          "0": 11440,
+          "1": 51480,
+          "2": 68640,
+          "3": 32032,
+          "4": 4368
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 10,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 10,
+        "mean_found": 2.0,
+        "random_mean": 2.0,
+        "sets_by_errors_found": {
+          "0": 8008,
+          "1": 45760,
+          "2": 77220,
+          "3": 45760,
+          "4": 8008
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 11,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 11,
+        "mean_found": 2.2,
+        "random_mean": 2.2,
+        "sets_by_errors_found": {
+          "0": 4368,
+          "1": 32032,
+          "2": 68640,
+          "3": 51480,
+          "4": 11440
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 12,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 12,
+        "mean_found": 2.4,
+        "random_mean": 2.4,
+        "sets_by_errors_found": {
+          "0": 1820,
+          "1": 17472,
+          "2": 48048,
+          "3": 45760,
+          "4": 12870
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 13,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 13,
+        "mean_found": 2.6,
+        "random_mean": 2.6,
+        "sets_by_errors_found": {
+          "0": 560,
+          "1": 7280,
+          "2": 26208,
+          "3": 32032,
+          "4": 11440
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 14,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 14,
+        "mean_found": 2.8,
+        "random_mean": 2.8,
+        "sets_by_errors_found": {
+          "0": 120,
+          "1": 2240,
+          "2": 10920,
+          "3": 17472,
+          "4": 8008
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 15,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 15,
+        "mean_found": 3.0,
+        "random_mean": 3.0,
+        "sets_by_errors_found": {
+          "0": 16,
+          "1": 480,
+          "2": 3360,
+          "3": 7280,
+          "4": 4368
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 16,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 16,
+        "mean_found": 3.2,
+        "random_mean": 3.2,
+        "sets_by_errors_found": {
+          "0": 1,
+          "1": 64,
+          "2": 720,
+          "3": 2240,
+          "4": 1820
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 17,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 17,
+        "mean_found": 3.4,
+        "random_mean": 3.4,
+        "sets_by_errors_found": {
+          "1": 4,
+          "2": 96,
+          "3": 480,
+          "4": 560
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 18,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 18,
+        "mean_found": 3.6,
+        "random_mean": 3.6,
+        "sets_by_errors_found": {
+          "2": 6,
+          "3": 64,
+          "4": 120
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 19,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 19,
+        "mean_found": 3.8,
+        "random_mean": 3.8,
+        "sets_by_errors_found": {
+          "3": 4,
+          "4": 16
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 20,
+        "brier": 0.16,
+        "cutoff": 0.8,
+        "tied": 20,
+        "seats": 20,
+        "mean_found": 4.0,
+        "random_mean": 4.0,
+        "sets_by_errors_found": {
+          "4": 1
+        }
+      }
+    ],
+    "bold": [
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 1,
+        "brier": 0.174375,
+        "cutoff": 0.3,
+        "tied": 5,
+        "seats": 1,
+        "mean_found": 0.4,
+        "random_mean": 0.2,
+        "sets_by_errors_found": {
+          "0": 3,
+          "1": 2
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 2,
+        "brier": 0.174375,
+        "cutoff": 0.3,
+        "tied": 5,
+        "seats": 2,
+        "mean_found": 0.8,
+        "random_mean": 0.4,
+        "sets_by_errors_found": {
+          "0": 3,
+          "1": 6,
+          "2": 1
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 3,
+        "brier": 0.174375,
+        "cutoff": 0.3,
+        "tied": 5,
+        "seats": 3,
+        "mean_found": 1.2,
+        "random_mean": 0.6,
+        "sets_by_errors_found": {
+          "0": 1,
+          "1": 6,
+          "2": 3
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 4,
+        "brier": 0.174375,
+        "cutoff": 0.3,
+        "tied": 5,
+        "seats": 4,
+        "mean_found": 1.6,
+        "random_mean": 0.8,
+        "sets_by_errors_found": {
+          "1": 2,
+          "2": 3
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 5,
+        "brier": 0.174375,
+        "cutoff": 0.3,
+        "tied": 5,
+        "seats": 5,
+        "mean_found": 2.0,
+        "random_mean": 1.0,
+        "sets_by_errors_found": {
+          "2": 1
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 6,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 1,
+        "mean_found": 2.1333333333333333,
+        "random_mean": 1.2,
+        "sets_by_errors_found": {
+          "2": 13,
+          "3": 2
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 7,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 2,
+        "mean_found": 2.2666666666666666,
+        "random_mean": 1.4,
+        "sets_by_errors_found": {
+          "2": 78,
+          "3": 26,
+          "4": 1
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 8,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 3,
+        "mean_found": 2.4,
+        "random_mean": 1.6,
+        "sets_by_errors_found": {
+          "2": 286,
+          "3": 156,
+          "4": 13
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 9,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 4,
+        "mean_found": 2.533333333333333,
+        "random_mean": 1.8,
+        "sets_by_errors_found": {
+          "2": 715,
+          "3": 572,
+          "4": 78
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 10,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 5,
+        "mean_found": 2.6666666666666665,
+        "random_mean": 2.0,
+        "sets_by_errors_found": {
+          "2": 1287,
+          "3": 1430,
+          "4": 286
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 11,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 6,
+        "mean_found": 2.8,
+        "random_mean": 2.2,
+        "sets_by_errors_found": {
+          "2": 1716,
+          "3": 2574,
+          "4": 715
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 12,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 7,
+        "mean_found": 2.933333333333333,
+        "random_mean": 2.4,
+        "sets_by_errors_found": {
+          "2": 1716,
+          "3": 3432,
+          "4": 1287
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 13,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 8,
+        "mean_found": 3.066666666666667,
+        "random_mean": 2.6,
+        "sets_by_errors_found": {
+          "2": 1287,
+          "3": 3432,
+          "4": 1716
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 14,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 9,
+        "mean_found": 3.2,
+        "random_mean": 2.8,
+        "sets_by_errors_found": {
+          "2": 715,
+          "3": 2574,
+          "4": 1716
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 15,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 10,
+        "mean_found": 3.3333333333333335,
+        "random_mean": 3.0,
+        "sets_by_errors_found": {
+          "2": 286,
+          "3": 1430,
+          "4": 1287
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 16,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 11,
+        "mean_found": 3.466666666666667,
+        "random_mean": 3.2,
+        "sets_by_errors_found": {
+          "2": 78,
+          "3": 572,
+          "4": 715
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 17,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 12,
+        "mean_found": 3.6,
+        "random_mean": 3.4,
+        "sets_by_errors_found": {
+          "2": 13,
+          "3": 156,
+          "4": 286
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 18,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 13,
+        "mean_found": 3.7333333333333334,
+        "random_mean": 3.6,
+        "sets_by_errors_found": {
+          "2": 1,
+          "3": 26,
+          "4": 78
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 19,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 14,
+        "mean_found": 3.8666666666666667,
+        "random_mean": 3.8,
+        "sets_by_errors_found": {
+          "3": 2,
+          "4": 13
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 20,
+        "brier": 0.174375,
+        "cutoff": 0.95,
+        "tied": 15,
+        "seats": 15,
+        "mean_found": 4.0,
+        "random_mean": 4.0,
+        "sets_by_errors_found": {
+          "4": 1
+        }
+      }
+    ],
+    "soft": [
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 1,
+        "brier": 0.146875,
+        "cutoff": 0.6,
+        "tied": 5,
+        "seats": 1,
+        "mean_found": 0.4,
+        "random_mean": 0.2,
+        "sets_by_errors_found": {
+          "0": 3,
+          "1": 2
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 2,
+        "brier": 0.146875,
+        "cutoff": 0.6,
+        "tied": 5,
+        "seats": 2,
+        "mean_found": 0.8,
+        "random_mean": 0.4,
+        "sets_by_errors_found": {
+          "0": 3,
+          "1": 6,
+          "2": 1
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 3,
+        "brier": 0.146875,
+        "cutoff": 0.6,
+        "tied": 5,
+        "seats": 3,
+        "mean_found": 1.2,
+        "random_mean": 0.6,
+        "sets_by_errors_found": {
+          "0": 1,
+          "1": 6,
+          "2": 3
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 4,
+        "brier": 0.146875,
+        "cutoff": 0.6,
+        "tied": 5,
+        "seats": 4,
+        "mean_found": 1.6,
+        "random_mean": 0.8,
+        "sets_by_errors_found": {
+          "1": 2,
+          "2": 3
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 5,
+        "brier": 0.146875,
+        "cutoff": 0.6,
+        "tied": 5,
+        "seats": 5,
+        "mean_found": 2.0,
+        "random_mean": 1.0,
+        "sets_by_errors_found": {
+          "2": 1
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 6,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 1,
+        "mean_found": 2.1333333333333333,
+        "random_mean": 1.2,
+        "sets_by_errors_found": {
+          "2": 13,
+          "3": 2
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 7,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 2,
+        "mean_found": 2.2666666666666666,
+        "random_mean": 1.4,
+        "sets_by_errors_found": {
+          "2": 78,
+          "3": 26,
+          "4": 1
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 8,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 3,
+        "mean_found": 2.4,
+        "random_mean": 1.6,
+        "sets_by_errors_found": {
+          "2": 286,
+          "3": 156,
+          "4": 13
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 9,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 4,
+        "mean_found": 2.533333333333333,
+        "random_mean": 1.8,
+        "sets_by_errors_found": {
+          "2": 715,
+          "3": 572,
+          "4": 78
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 10,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 5,
+        "mean_found": 2.6666666666666665,
+        "random_mean": 2.0,
+        "sets_by_errors_found": {
+          "2": 1287,
+          "3": 1430,
+          "4": 286
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 11,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 6,
+        "mean_found": 2.8,
+        "random_mean": 2.2,
+        "sets_by_errors_found": {
+          "2": 1716,
+          "3": 2574,
+          "4": 715
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 12,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 7,
+        "mean_found": 2.933333333333333,
+        "random_mean": 2.4,
+        "sets_by_errors_found": {
+          "2": 1716,
+          "3": 3432,
+          "4": 1287
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 13,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 8,
+        "mean_found": 3.066666666666667,
+        "random_mean": 2.6,
+        "sets_by_errors_found": {
+          "2": 1287,
+          "3": 3432,
+          "4": 1716
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 14,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 9,
+        "mean_found": 3.2,
+        "random_mean": 2.8,
+        "sets_by_errors_found": {
+          "2": 715,
+          "3": 2574,
+          "4": 1716
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 15,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 10,
+        "mean_found": 3.3333333333333335,
+        "random_mean": 3.0,
+        "sets_by_errors_found": {
+          "2": 286,
+          "3": 1430,
+          "4": 1287
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 16,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 11,
+        "mean_found": 3.466666666666667,
+        "random_mean": 3.2,
+        "sets_by_errors_found": {
+          "2": 78,
+          "3": 572,
+          "4": 715
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 17,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 12,
+        "mean_found": 3.6,
+        "random_mean": 3.4,
+        "sets_by_errors_found": {
+          "2": 13,
+          "3": 156,
+          "4": 286
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 18,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 13,
+        "mean_found": 3.7333333333333334,
+        "random_mean": 3.6,
+        "sets_by_errors_found": {
+          "2": 1,
+          "3": 26,
+          "4": 78
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 19,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 14,
+        "mean_found": 3.8666666666666667,
+        "random_mean": 3.8,
+        "sets_by_errors_found": {
+          "3": 2,
+          "4": 13
+        }
+      },
+      {
+        "n": 20,
+        "errors": 4,
+        "checks": 20,
+        "brier": 0.146875,
+        "cutoff": 0.85,
+        "tied": 15,
+        "seats": 15,
+        "mean_found": 4.0,
+        "random_mean": 4.0,
+        "sets_by_errors_found": {
+          "4": 1
+        }
+      }
+    ]
+  }
+}

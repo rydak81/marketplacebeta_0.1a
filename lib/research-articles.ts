@@ -67,6 +67,8 @@ import { article as a39 } from '@/lib/analysis/articles/ai-report-citation-audit
 
 import { article as a40 } from '@/lib/analysis/articles/ai-catalog-variant-sampling'
 
+import { article as a41 } from '@/lib/analysis/articles/ai-confidence-review-queue'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -110,4 +112,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a38,
   a39,
   a40,
+  a41,
 ]

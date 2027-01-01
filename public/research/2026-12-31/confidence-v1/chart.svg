@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 345" role="img" aria-labelledby="title desc">
+<title id="title">How often five random checks find each error count</title>
+<desc id="desc">December 31, 2026. Among 15,504 five-edit sets, 4,368 find zero errors, 7,280 find one, 3,360 find two, 480 find three and 16 find four. Both ranked lists find two.</desc>
+<rect width="352" height="345" fill="#f3f7fa" rx="10"/>
+<g fill="#112a42" font-family="Arial, sans-serif" font-size="15">
+<text x="17" y="29" font-size="19" font-weight="bold">What five spot checks can catch</text>
+<text x="17" y="52">20 fictional edits · 4 wrong pack counts</text>
+<g font-size="13" font-weight="bold">
+<text x="17" y="81">Found</text><text x="76" y="81">Random sets of five</text><text x="331" y="81" text-anchor="end">Sets</text></g>
+<path d="M73 89V257" stroke="#8b9cae"/>
+<g id="hits-0" transform="translate(0 94)">
+<rect x="74" width="109.2" height="20" fill="#325a86"/>
+<text x="331" y="16" text-anchor="end">4,368</text><text x="32" y="16">0</text></g>
+<g id="hits-1" transform="translate(0 128)">
+<rect x="74" width="182" height="20" fill="#325a86"/>
+<text x="331" y="16" text-anchor="end">7,280</text><text x="32" y="16">1</text></g>
+<g id="hits-2" transform="translate(0 162)">
+<rect x="74" width="84" height="20" fill="#006858"/>
+<text x="331" y="16" text-anchor="end">3,360</text><text x="32" y="16">2</text></g>
+<g id="hits-3" transform="translate(0 196)">
+<rect x="74" width="12" height="20" fill="#325a86"/>
+<text x="331" y="16" text-anchor="end">480</text><text x="32" y="16">3</text></g>
+<g id="hits-4" transform="translate(0 230)">
+<rect x="74" width="0.4" height="20" fill="#325a86"/>
+<text x="331" y="16" text-anchor="end">16</text><text x="32" y="16">4</text></g>
+<path stroke="#bcc9d4" d="M17 265H335"/>
+<text x="17" y="288" fill="#006858" font-weight="bold">Both ranked lists found 2 errors.</text>
+<text x="17" y="310">3,856 of 15,504 sets did at least as well.</text>
+<text x="17" y="332" font-size="12">MarketplaceBeta · Synthetic replay · Dec 31, 2026</text>
+</g></svg>
