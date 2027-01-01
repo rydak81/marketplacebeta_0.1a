@@ -160,6 +160,23 @@ describe('sanitizeResolutions', () => {
     expect(out[0].evidence.map(e => e.title)).toEqual([TITLES[0]])
   })
 
+  it('rejects a grade that cites a real source but records no settling figure', () => {
+    // A verified title says an article was read, not what in it settled the
+    // forecast; the audit row is only checkable if the figure is in it.
+    const noFigure = { ...ok, evidence: [{ title: TITLES[0] }] }
+    expect(sanitizeResolutions({ resolutions: [noFigure] }, [1], TITLES)).toEqual([])
+  })
+
+  it('accepts bare corroborating citations alongside one that carries the figure', () => {
+    const mixed = {
+      ...ok,
+      evidence: [{ title: TITLES[0], detail: '+4.8% YoY' }, { title: TITLES[1] }],
+    }
+    const out = sanitizeResolutions({ resolutions: [mixed] }, [1], TITLES)
+    expect(out).toHaveLength(1)
+    expect(out[0].evidence).toHaveLength(2)
+  })
+
   it('grades nothing when no coverage was available to cite', () => {
     expect(sanitizeResolutions({ resolutions: [ok] }, [1], [])).toEqual([])
   })
@@ -197,7 +214,7 @@ describe('sanitizeResolutions', () => {
         resolutions: [{
           ...ok,
           notes: 'x'.repeat(5000),
-          evidence: Array.from({ length: 20 }, () => ({ title: TITLES[0] })),
+          evidence: Array.from({ length: 20 }, () => ({ title: TITLES[0], detail: '+4.8% YoY' })),
         }],
       },
       [1],
@@ -212,7 +229,7 @@ describe('sanitizeResolutions', () => {
     // reject a grade whose evidence was in fact real.
     const longTitle = 'z'.repeat(500)
     const out = sanitizeResolutions(
-      { resolutions: [{ ...ok, evidence: [{ title: longTitle }] }] },
+      { resolutions: [{ ...ok, evidence: [{ title: longTitle, detail: '+4.8% YoY' }] }] },
       [1],
       [longTitle],
     )

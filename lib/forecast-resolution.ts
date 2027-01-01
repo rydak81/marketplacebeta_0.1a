@@ -156,7 +156,9 @@ Respond with JSON only:
  * checked — a model with no sources can produce a plausible publication and
  * figure that satisfies every other rule here. Evidence is therefore kept only
  * when its title matches a supplied source exactly, and a proposal left with
- * none is rejected.
+ * none is rejected. At least one surviving citation must also carry the figure
+ * that settles the forecast, so the audit row can be checked rather than just
+ * showing that something was read.
  */
 export function sanitizeResolutions(
   raw: unknown,
@@ -199,6 +201,12 @@ export function sanitizeResolutions(
 
       // An unevidenced grade is the failure mode this path guards against.
       if (!evidence.length) return null
+
+      // A verified title alone says a real article was read, not what in it
+      // settled the forecast. The audit row exists so a published grade can be
+      // checked against the figure that produced it, so at least one citation
+      // has to carry that figure; further entries may be bare corroboration.
+      if (!evidence.some((e) => e.detail)) return null
 
       return { id, outcome, notes, evidence }
     })
