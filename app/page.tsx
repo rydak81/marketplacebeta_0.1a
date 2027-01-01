@@ -1,8 +1,10 @@
 import HomePageClient from "@/components/home-page-client"
 import { HomepageFeeReferences } from "@/components/homepage-fee-references"
+import { HomepageJanuary2027Callout } from "@/components/homepage-january-2027-callout"
 import { loadHomepageData } from "@/lib/homepage-data"
 import { homepageLatestAnalysis } from "@/lib/homepage-latest"
 import { homepageReferences } from "@/lib/homepage-references"
+import { january2027HomepageCalloutVisible } from "@/lib/january-2027-homepage-callout"
 import { JsonLd } from "@/components/json-ld"
 
 const SITE_URL = "https://marketplacebeta.com"
@@ -39,6 +41,7 @@ export default async function HomePage() {
         initialArticles={initialArticles}
         initialBreakingNews={initialBreakingNews}
         latestAnalysis={homepageLatestAnalysis()}
+        januaryCallout={<HomepageJanuary2027Callout initiallyVisible={january2027HomepageCalloutVisible()} />}
         feeReferences={<HomepageFeeReferences references={homepageReferences()} />}
       />
     </>

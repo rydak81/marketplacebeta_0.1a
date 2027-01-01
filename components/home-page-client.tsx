@@ -162,6 +162,8 @@ interface HomePageClientProps {
   initialArticles: NewsArticle[]
   initialBreakingNews: BreakingNews[]
   latestAnalysis: HomepageAnalysisCard[]
+  /** Server-rendered January 2027 fee callout. Kept out of client state so the href is in the first HTML. */
+  januaryCallout: ReactNode
   /** Server-rendered fee and analysis links. Kept out of client state so the hrefs are in the first HTML. */
   feeReferences: ReactNode
 }
@@ -170,6 +172,7 @@ export default function HomePageClient({
   initialArticles,
   initialBreakingNews,
   latestAnalysis,
+  januaryCallout,
   feeReferences,
 }: HomePageClientProps) {
   const { resolvedTheme, setTheme } = useTheme()
@@ -460,6 +463,8 @@ export default function HomePageClient({
           <Link href="/open-intelligence" className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline">Explore Open Intelligence <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </aside>
+
+      {januaryCallout}
 
       {/* Editorial masthead */}
       <section className="editorial-hero border-b border-border bg-card">
