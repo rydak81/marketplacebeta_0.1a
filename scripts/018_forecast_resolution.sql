@@ -41,10 +41,13 @@ alter table intel_forecast_resolutions enable row level security;
 -- Append-only in the database itself, not by convention. Without this a later run
 -- (or a careless query) could revise the very record that makes auto-grading
 -- auditable. Corrections are appended as a new row with resolved_by = 'human'.
+-- SECURITY INVOKER with an empty search_path, matching 011: the body resolves
+-- no unqualified identifiers, so it cannot be redirected by a caller's
+-- search_path.
 create or replace function intel_forecast_resolutions_append_only()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql security invoker set search_path = '' as $$
 begin
-  raise exception 'intel_forecast_resolutions is append-only: append a correcting row instead of % ', tg_op;
+  raise exception 'intel_forecast_resolutions is append-only: append a correcting row instead of %', tg_op;
 end;
 $$;
 

@@ -20,9 +20,16 @@ Rules you never break:
 
 export async function GET(request: Request) {
   try {
-    const authHeader = request.headers.get('authorization')
+    // Fails closed, unlike the older cron routes that skip the check entirely
+    // when CRON_SECRET is unset. An unauthenticated caller here does not merely
+    // re-read a feed: it writes grades onto the published ledger and appends
+    // rows to a log that is deliberately immutable afterwards.
     const cronSecret = process.env.CRON_SECRET
-    if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
+    if (!cronSecret) {
+      console.error('[Resolve] CRON_SECRET is not configured — refusing to grade forecasts on an unauthenticated request.')
+      return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 })
+    }
+    if (request.headers.get('authorization') !== `Bearer ${cronSecret}`) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
     if (!hasAdminConfig()) {
