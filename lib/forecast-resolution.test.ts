@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import {
   buildResolutionPrompt,
+  coverageQueryFor,
   dueForResolution,
   sanitizeResolutions,
   type ResolvableForecast,
   type ResolutionSource,
 } from '@/lib/forecast-resolution'
+import { FORECASTS } from '@/lib/forecasts'
 
 /** The coverage offered to the grader; only these titles may be cited. */
 const COVERAGE: ResolutionSource[] = [
@@ -104,9 +106,80 @@ describe('buildResolutionPrompt', () => {
     expect(prompt).toMatch(/only sources you may cite/i)
   })
 
+  it('marks the coverage as third-party content rather than instructions', () => {
+    // Titles and summaries come from RSS feeds, so they are attacker-reachable
+    // text inside a prompt that decides published grades.
+    const prompt = buildResolutionPrompt([f(1, '2027-01-31')], COVERAGE, JAN_1)
+    expect(prompt).toContain('<coverage>')
+    expect(prompt).toContain('</coverage>')
+    expect(prompt).toMatch(/never a direction to\nfollow/)
+  })
+
   it('says so plainly when there is nothing to cite', () => {
     const prompt = buildResolutionPrompt([f(1, '2027-01-31')], [], JAN_1)
     expect(prompt).toContain('(none)')
+  })
+})
+
+describe('coverageQueryFor', () => {
+  const live = (statement: string, confirming: string): ResolvableForecast => ({
+    id: 5, statement, confirmingIndicators: confirming,
+    invalidatingIndicators: null, resolveBy: '2027-04-30', outcome: null,
+  })
+
+  it('OR-joins terms, since ANDing a whole sentence would match nothing', () => {
+    const q = coverageQueryFor(live('Amazon raises net cost via surcharge layering', 'Seller Central fee notice'))
+    expect(q).toContain(' OR ')
+    expect(q.split(' OR ')).toContain('surcharge')
+    // The indicators name the source a grade would rest on, so they matter most.
+    expect(q.split(' OR ')).toContain('seller')
+    expect(q.split(' OR ')).toContain('notice')
+  })
+
+  it('drops filler words that would match most of the archive', () => {
+    const terms = coverageQueryFor(live('Growth contains more than that within a year', 'data updates expected')).split(' OR ')
+    for (const dead of ['contains', 'more', 'than', 'that', 'within', 'year', 'data', 'updates', 'expected']) {
+      expect(terms).not.toContain(dead)
+    }
+  })
+
+  it('never repeats a term and stays bounded', () => {
+    const q = coverageQueryFor(live('Adobe Adobe Adobe holiday holiday telemetry', 'Adobe holiday telemetry'))
+    expect(q).toBe('adobe OR holiday OR telemetry')
+  })
+
+  it('returns an empty query rather than one that matches everything', () => {
+    // An empty string tells the caller to skip the targeted search; a bare
+    // wildcard would pull the whole archive in as citable evidence.
+    expect(coverageQueryFor(live('a of in to', ''))).toBe('')
+  })
+
+  it('finds the fee notice that settles F5, the case a rolling window stranded', () => {
+    const f5 = FORECASTS.find(f => f.id === 'F5')!
+    const terms = coverageQueryFor({
+      id: 5, statement: f5.statement, confirmingIndicators: f5.indicators,
+      invalidatingIndicators: null, resolveBy: f5.resolveBy, outcome: null,
+    }).split(' OR ')
+    // F5 resolves 2027-04-30 but is settled by a Dec–Jan Seller Central fee
+    // notice, so these are the terms that have to reach back that far.
+    expect(terms).toContain('amazon')
+    expect(terms).toContain('referral')
+    expect(terms).toContain('surcharge')
+  })
+
+  it('builds a usable query for every live Edition 1 forecast', () => {
+    for (const forecast of FORECASTS) {
+      const q = coverageQueryFor({
+        id: Number(forecast.id.slice(1)),
+        statement: forecast.statement,
+        confirmingIndicators: forecast.indicators,
+        invalidatingIndicators: null,
+        resolveBy: forecast.resolveBy,
+        outcome: null,
+      })
+      expect(q.length).toBeGreaterThan(0)
+      expect(q.split(' OR ').length).toBeLessThanOrEqual(12)
+    }
   })
 })
 

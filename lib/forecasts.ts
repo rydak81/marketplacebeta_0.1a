@@ -222,7 +222,7 @@ export async function loadForecasts(): Promise<Forecast[]> {
     const supabase = createClient(url, key)
     const { data, error } = await supabase
       .from('intel_forecasts')
-      .select('id, horizon, statement, probability, confirming_indicators, invalidating_indicators, resolve_by, resolved_on, outcome, outcome_notes, dossier_edition, indicator_signal, indicator_note, indicators_checked_at')
+      .select('id, horizon, statement, probability, confirming_indicators, invalidating_indicators, resolve_by, resolved_on, outcome, outcome_notes, resolution_id, dossier_edition, indicator_signal, indicator_note, indicators_checked_at')
       .eq('dossier_edition', LEDGER_EDITION_KEY)
       .order('id', { ascending: true })
     if (error || !data?.length) return FORECASTS
@@ -236,19 +236,25 @@ export async function loadForecasts(): Promise<Forecast[]> {
     // If this query fails the invariant cannot be honoured, and the choice is
     // between live probabilities or no ledger at all; it degrades to live
     // values, which keeps the grades visible and is the lesser loss.
-    const { data: resolutions } = await supabase
-      .from('intel_forecast_resolutions')
-      .select('forecast_id, probability, created_at')
-      .in('forecast_id', data.map(r => Number(r.id)))
-      .order('created_at', { ascending: false })
+    //
+    // The row is found through intel_forecasts.resolution_id, not by taking the
+    // newest row for the forecast. A resolution row is appended before the
+    // guarded update that applies it, so a run whose update was refused — a
+    // human having graded the forecast while it waited on the AI — leaves a
+    // newer row whose grade was never published. Scoring against that row would
+    // pair the published outcome with a probability from a rejected attempt.
+    const resolutionIds = data
+      .map(r => Number(r.resolution_id))
+      .filter(id => Number.isInteger(id) && id > 0)
+    const { data: resolutions } = resolutionIds.length
+      ? await supabase
+          .from('intel_forecast_resolutions')
+          .select('id, probability')
+          .in('id', resolutionIds)
+      : { data: [] as { id: number; probability: unknown }[] }
 
-    // Latest row per forecast wins, so an appended human correction supersedes
-    // the agent's original grade without the earlier row being altered.
     const snapshot = new Map<number, number | undefined>()
-    for (const r of resolutions ?? []) {
-      const forecastId = Number(r.forecast_id)
-      if (!snapshot.has(forecastId)) snapshot.set(forecastId, toProbability(r.probability))
-    }
+    for (const r of resolutions ?? []) snapshot.set(Number(r.id), toProbability(r.probability))
 
     const horizons: Record<string, ForecastHorizon> = { '0-3m': '0–3m', '3-6m': '3–6m', '6-12m': '6–12m', '12-24m': '12–24m' }
     // The ledger stores only the date; whether it was stated or horizon-derived is documented here.
@@ -258,12 +264,13 @@ export async function loadForecasts(): Promise<Forecast[]> {
       edition: FORECAST_EDITION.id,
       horizon: horizons[row.horizon] ?? '0–3m',
       statement: row.statement,
-      // A resolution row present means the snapshot governs, even when it holds
-      // no probability: falling back to the live column there would reintroduce
-      // the drift the snapshot exists to prevent. The live value is used only
-      // while a forecast is open, or when it was graded before 018 existed.
-      probability: row.outcome && snapshot.has(Number(row.id))
-        ? snapshot.get(Number(row.id))
+      // A linked resolution governs, even when it holds no probability:
+      // falling back to the live column there would reintroduce the drift the
+      // snapshot exists to prevent. The live value is used only while a
+      // forecast is open, or when it was graded before 018/019 existed and so
+      // has no linked row to score against.
+      probability: row.outcome && snapshot.has(Number(row.resolution_id))
+        ? snapshot.get(Number(row.resolution_id))
         : toProbability(row.probability),
       indicators: row.invalidating_indicators
         ? `${row.confirming_indicators} · Invalidated by: ${row.invalidating_indicators}`
