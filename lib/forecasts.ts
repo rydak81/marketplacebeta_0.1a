@@ -105,8 +105,18 @@ export function outcomeValue(status: ForecastStatus): number | null {
   }
 }
 
-/** Brier score of always predicting 50%: the thing a forecast has to beat to mean anything. */
-export const REFERENCE_BRIER = 0.25
+/**
+ * What always predicting 50% would have scored on this exact cohort — the thing
+ * a forecast has to beat to mean anything.
+ *
+ * Not a constant 0.25. That holds only when every outcome is a full hit or
+ * miss: against a partial, 0.5 is exactly right and scores 0. Comparing a real
+ * Brier against a flat 0.25 once partials are graded would let the scorecard
+ * call a worse-than-hedging score better than hedging.
+ */
+function referenceBrierFor(outcomes: readonly number[]): number {
+  return outcomes.reduce((sum, o) => sum + (0.5 - o) ** 2, 0) / outcomes.length
+}
 
 /** Below this many scored forecasts the bands are noise, not a track record. */
 export const MIN_SCORED_FOR_CALIBRATION = 10
@@ -132,7 +142,8 @@ export interface ForecastCalibration {
   excluded: number
   /** Mean squared error between probability and outcome. 0 is perfect; null until something resolves. */
   brier: number | null
-  referenceBrier: number
+  /** What predicting 50% on every forecast in this same cohort would have scored. */
+  referenceBrier: number | null
   /** Ascending by probability; only bands containing a scored forecast appear. */
   bands: CalibrationBand[]
   /** Whether `scored` has reached MIN_SCORED_FOR_CALIBRATION. */
@@ -153,7 +164,7 @@ export function calibrateForecasts(forecasts: readonly Forecast[] = FORECASTS): 
   const excluded = resolved - scorable.length
 
   if (!scorable.length) {
-    return { scored: 0, excluded, brier: null, referenceBrier: REFERENCE_BRIER, bands: [], sufficient: false }
+    return { scored: 0, excluded, brier: null, referenceBrier: null, bands: [], sufficient: false }
   }
 
   const brier = scorable.reduce((sum, x) => sum + (x.p - x.o) ** 2, 0) / scorable.length
@@ -180,7 +191,7 @@ export function calibrateForecasts(forecasts: readonly Forecast[] = FORECASTS): 
     scored: scorable.length,
     excluded,
     brier,
-    referenceBrier: REFERENCE_BRIER,
+    referenceBrier: referenceBrierFor(scorable.map(x => x.o)),
     bands,
     sufficient: scorable.length >= MIN_SCORED_FOR_CALIBRATION,
   }
@@ -215,6 +226,30 @@ export async function loadForecasts(): Promise<Forecast[]> {
       .eq('dossier_edition', LEDGER_EDITION_KEY)
       .order('id', { ascending: true })
     if (error || !data?.length) return FORECASTS
+
+    // A graded forecast is scored against the probability that was published
+    // when it resolved, not whatever intel_forecasts.probability says now:
+    // editing that column must not retroactively move a past Brier score.
+    // Migration 018 snapshots it for exactly this, so the snapshot is the
+    // source of truth for anything already graded.
+    //
+    // If this query fails the invariant cannot be honoured, and the choice is
+    // between live probabilities or no ledger at all; it degrades to live
+    // values, which keeps the grades visible and is the lesser loss.
+    const { data: resolutions } = await supabase
+      .from('intel_forecast_resolutions')
+      .select('forecast_id, probability, created_at')
+      .in('forecast_id', data.map(r => Number(r.id)))
+      .order('created_at', { ascending: false })
+
+    // Latest row per forecast wins, so an appended human correction supersedes
+    // the agent's original grade without the earlier row being altered.
+    const snapshot = new Map<number, number | undefined>()
+    for (const r of resolutions ?? []) {
+      const forecastId = Number(r.forecast_id)
+      if (!snapshot.has(forecastId)) snapshot.set(forecastId, toProbability(r.probability))
+    }
+
     const horizons: Record<string, ForecastHorizon> = { '0-3m': '0–3m', '3-6m': '3–6m', '6-12m': '6–12m', '12-24m': '12–24m' }
     // The ledger stores only the date; whether it was stated or horizon-derived is documented here.
     const basisById = new Map(FORECASTS.map(f => [f.id, f.resolveByBasis]))
@@ -223,7 +258,13 @@ export async function loadForecasts(): Promise<Forecast[]> {
       edition: FORECAST_EDITION.id,
       horizon: horizons[row.horizon] ?? '0–3m',
       statement: row.statement,
-      probability: toProbability(row.probability),
+      // A resolution row present means the snapshot governs, even when it holds
+      // no probability: falling back to the live column there would reintroduce
+      // the drift the snapshot exists to prevent. The live value is used only
+      // while a forecast is open, or when it was graded before 018 existed.
+      probability: row.outcome && snapshot.has(Number(row.id))
+        ? snapshot.get(Number(row.id))
+        : toProbability(row.probability),
       indicators: row.invalidating_indicators
         ? `${row.confirming_indicators} · Invalidated by: ${row.invalidating_indicators}`
         : row.confirming_indicators,

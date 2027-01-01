@@ -3,7 +3,6 @@ import {
   calibrateForecasts,
   outcomeValue,
   MIN_SCORED_FOR_CALIBRATION,
-  REFERENCE_BRIER,
   type Forecast,
   type ForecastStatus,
 } from '@/lib/forecasts'
@@ -39,6 +38,7 @@ describe('calibrateForecasts', () => {
   it('reports no Brier score while every forecast is still open', () => {
     const c = calibrateForecasts([f(0.7, 'open'), f(0.8, 'open')])
     expect(c.brier).toBeNull()
+    expect(c.referenceBrier).toBeNull()
     expect(c.scored).toBe(0)
     expect(c.excluded).toBe(0)
     expect(c.bands).toEqual([])
@@ -55,8 +55,23 @@ describe('calibrateForecasts', () => {
   it('scores a perfectly confident correct call at 0 and names the coin-flip reference', () => {
     const c = calibrateForecasts([f(0.99, 'hit')])
     expect(c.brier).toBeCloseTo(0.0001, 10)
-    expect(c.referenceBrier).toBe(REFERENCE_BRIER)
-    expect(REFERENCE_BRIER).toBe(0.25)
+    // All-or-nothing outcomes: hedging at 50% really would score 0.25.
+    expect(c.referenceBrier).toBeCloseTo(0.25, 10)
+  })
+
+  it('drops the reference below 0.25 once a partial is scored, because 50% is right about a partial', () => {
+    // A flat 0.25 reference would let the page call a worse-than-hedging score better.
+    // One partial at 90%: we score (0.9-0.5)^2 = 0.16, hedging scores (0.5-0.5)^2 = 0.
+    const c = calibrateForecasts([f(0.9, 'partial')])
+    expect(c.brier).toBeCloseTo(0.16, 10)
+    expect(c.referenceBrier).toBeCloseTo(0, 10)
+    expect(c.brier!).toBeGreaterThan(c.referenceBrier!)
+  })
+
+  it('computes the reference over the same mixed cohort it scores', () => {
+    // hit, miss, partial -> (0.25 + 0.25 + 0) / 3
+    const c = calibrateForecasts([f(0.7, 'hit', 'F1'), f(0.7, 'miss', 'F2'), f(0.7, 'partial', 'F3')])
+    expect(c.referenceBrier).toBeCloseTo(0.5 / 3, 10)
   })
 
   it('treats a partial as a half-credit outcome', () => {
@@ -123,7 +138,9 @@ describe('calibrateForecasts', () => {
     ])
     // 0.49 + 0.04 + 0.09 + 0.16 = 0.78 over 4 -> 0.195, better than a coin flip.
     expect(c.brier).toBeCloseTo(0.195, 10)
-    expect(c.brier!).toBeLessThan(REFERENCE_BRIER)
+    // All four are full hits or misses, so the reference really is 0.25 here.
+    expect(c.referenceBrier).toBeCloseTo(0.25, 10)
+    expect(c.brier!).toBeLessThan(c.referenceBrier!)
     expect(c.sufficient).toBe(false) // four is a cohort, not a track record
   })
 })

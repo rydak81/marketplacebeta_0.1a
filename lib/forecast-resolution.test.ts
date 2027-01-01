@@ -4,7 +4,26 @@ import {
   dueForResolution,
   sanitizeResolutions,
   type ResolvableForecast,
+  type ResolutionSource,
 } from '@/lib/forecast-resolution'
+
+/** The coverage offered to the grader; only these titles may be cited. */
+const COVERAGE: ResolutionSource[] = [
+  {
+    title: 'Adobe Digital Economy Index',
+    sourceName: 'Adobe',
+    publishedAt: '2027-01-05T00:00:00Z',
+    summary: 'US online holiday sales rose 4.8% YoY.',
+  },
+  {
+    title: 'Parcel rates climb again',
+    sourceName: 'Supply Chain Dive',
+    publishedAt: '2027-01-03T00:00:00Z',
+    summary: 'Average parcel cost per package up 8.4% in Q4.',
+  },
+]
+
+const TITLES = COVERAGE.map(c => c.title)
 
 const f = (
   id: number,
@@ -54,12 +73,12 @@ describe('dueForResolution', () => {
 
 describe('buildResolutionPrompt', () => {
   it('never mentions the probability, so the grade cannot bend toward the claim', () => {
-    const prompt = buildResolutionPrompt([f(1, '2027-01-31')], JAN_1)
+    const prompt = buildResolutionPrompt([f(1, '2027-01-31')], COVERAGE, JAN_1)
     expect(prompt).not.toMatch(/probabilit/i)
   })
 
   it('carries the statement, both indicator sets and the resolve-by date', () => {
-    const prompt = buildResolutionPrompt([f(1, '2027-01-31')], JAN_1)
+    const prompt = buildResolutionPrompt([f(1, '2027-01-31')], COVERAGE, JAN_1)
     expect(prompt).toContain('Forecast 1:')
     expect(prompt).toContain('statement 1')
     expect(prompt).toContain('confirms 1')
@@ -68,12 +87,26 @@ describe('buildResolutionPrompt', () => {
   })
 
   it('tells the agent to omit a forecast it cannot evidence rather than guess', () => {
-    expect(buildResolutionPrompt([f(1, '2027-01-31')], JAN_1)).toMatch(/omit that forecast/i)
+    expect(buildResolutionPrompt([f(1, '2027-01-31')], COVERAGE, JAN_1)).toMatch(/omit that forecast/i)
   })
 
   it('distinguishes unresolvable from simply wrong', () => {
-    expect(buildResolutionPrompt([f(1, '2027-01-31')], JAN_1))
+    expect(buildResolutionPrompt([f(1, '2027-01-31')], COVERAGE, JAN_1))
       .toMatch(/Do NOT use this for a forecast that simply turned out wrong/i)
+  })
+
+  it('supplies the coverage the grade has to be drawn from', () => {
+    const prompt = buildResolutionPrompt([f(1, '2027-01-31')], COVERAGE, JAN_1)
+    for (const c of COVERAGE) {
+      expect(prompt).toContain(c.title)
+      expect(prompt).toContain(c.summary!)
+    }
+    expect(prompt).toMatch(/only sources you may cite/i)
+  })
+
+  it('says so plainly when there is nothing to cite', () => {
+    const prompt = buildResolutionPrompt([f(1, '2027-01-31')], [], JAN_1)
+    expect(prompt).toContain('(none)')
   })
 })
 
@@ -86,68 +119,111 @@ describe('sanitizeResolutions', () => {
   }
 
   it('accepts a well-formed grade for a due forecast', () => {
-    const out = sanitizeResolutions({ resolutions: [ok] }, [1])
+    const out = sanitizeResolutions({ resolutions: [ok] }, [1], TITLES)
     expect(out).toHaveLength(1)
     expect(out[0]).toMatchObject({ id: 1, outcome: 'incorrect' })
     expect(out[0].evidence[0].detail).toBe('+4.8% YoY')
   })
 
   it('refuses to close a forecast that is not due', () => {
-    expect(sanitizeResolutions({ resolutions: [ok] }, [2, 3])).toEqual([])
+    expect(sanitizeResolutions({ resolutions: [ok] }, [2, 3], TITLES)).toEqual([])
   })
 
   it('drops a grade with no evidence rather than persisting it', () => {
-    expect(sanitizeResolutions({ resolutions: [{ ...ok, evidence: [] }] }, [1])).toEqual([])
-    expect(sanitizeResolutions({ resolutions: [{ ...ok, evidence: undefined }] }, [1])).toEqual([])
+    expect(sanitizeResolutions({ resolutions: [{ ...ok, evidence: [] }] }, [1], TITLES)).toEqual([])
+    expect(sanitizeResolutions({ resolutions: [{ ...ok, evidence: undefined }] }, [1], TITLES)).toEqual([])
     // Evidence whose only entry has no title is no evidence at all.
-    expect(sanitizeResolutions({ resolutions: [{ ...ok, evidence: [{ detail: 'x' }] }] }, [1])).toEqual([])
+    expect(sanitizeResolutions({ resolutions: [{ ...ok, evidence: [{ detail: 'x' }] }] }, [1], TITLES)).toEqual([])
+  })
+
+  it('rejects a grade whose evidence cites a source that was never supplied', () => {
+    // The core protection: without this, a model given no retrieval can invent
+    // a plausible publication and figure that satisfies every other rule here,
+    // and it gets published as a cited grade.
+    const fabricated = {
+      ...ok,
+      evidence: [{ title: 'Mastercard SpendingPulse December 2026', detail: '+5.1% YoY' }],
+    }
+    expect(sanitizeResolutions({ resolutions: [fabricated] }, [1], TITLES)).toEqual([])
+  })
+
+  it('keeps only the cited sources that were actually supplied', () => {
+    const mixed = {
+      ...ok,
+      evidence: [
+        { title: 'Invented Retail Monitor', detail: 'made up' },
+        { title: TITLES[0], detail: '+4.8% YoY' },
+      ],
+    }
+    const out = sanitizeResolutions({ resolutions: [mixed] }, [1], TITLES)
+    expect(out).toHaveLength(1)
+    expect(out[0].evidence.map(e => e.title)).toEqual([TITLES[0]])
+  })
+
+  it('grades nothing when no coverage was available to cite', () => {
+    expect(sanitizeResolutions({ resolutions: [ok] }, [1], [])).toEqual([])
   })
 
   it('drops a grade with no reasoning', () => {
-    expect(sanitizeResolutions({ resolutions: [{ ...ok, notes: '   ' }] }, [1])).toEqual([])
+    expect(sanitizeResolutions({ resolutions: [{ ...ok, notes: '   ' }] }, [1], TITLES)).toEqual([])
   })
 
   it('drops an outcome outside the ledger enum instead of defaulting it', () => {
-    expect(sanitizeResolutions({ resolutions: [{ ...ok, outcome: 'mostly_right' }] }, [1])).toEqual([])
-    expect(sanitizeResolutions({ resolutions: [{ ...ok, outcome: undefined }] }, [1])).toEqual([])
+    expect(sanitizeResolutions({ resolutions: [{ ...ok, outcome: 'mostly_right' }] }, [1], TITLES)).toEqual([])
+    expect(sanitizeResolutions({ resolutions: [{ ...ok, outcome: undefined }] }, [1], TITLES)).toEqual([])
   })
 
   it('accepts every grade the ledger allows', () => {
     for (const outcome of ['correct', 'partially_correct', 'incorrect', 'unresolvable']) {
-      const out = sanitizeResolutions({ resolutions: [{ ...ok, outcome }] }, [1])
+      const out = sanitizeResolutions({ resolutions: [{ ...ok, outcome }] }, [1], TITLES)
       expect(out[0]?.outcome).toBe(outcome)
     }
   })
 
   it('keeps only the first grade when a response contradicts itself', () => {
-    const out = sanitizeResolutions({ resolutions: [ok, { ...ok, outcome: 'correct' }] }, [1])
+    const out = sanitizeResolutions({ resolutions: [ok, { ...ok, outcome: 'correct' }] }, [1], TITLES)
     expect(out).toHaveLength(1)
     expect(out[0].outcome).toBe('incorrect')
   })
 
   it('bounds list and field sizes', () => {
     const many = Array.from({ length: 30 }, (_, i) => ({ ...ok, id: i + 1 }))
-    expect(sanitizeResolutions({ resolutions: many }, many.map(m => m.id))).toHaveLength(12)
+    expect(sanitizeResolutions({ resolutions: many }, many.map(m => m.id), TITLES)).toHaveLength(12)
 
+    // Evidence is capped at 6 entries and notes at 2000 chars. Every entry
+    // cites a real supplied title, since an uncitable one is dropped outright.
     const long = sanitizeResolutions(
       {
         resolutions: [{
           ...ok,
           notes: 'x'.repeat(5000),
-          evidence: Array.from({ length: 20 }, () => ({ title: 'y'.repeat(500) })),
+          evidence: Array.from({ length: 20 }, () => ({ title: TITLES[0] })),
         }],
       },
       [1],
+      TITLES,
     )
     expect(long[0].notes).toHaveLength(2000)
     expect(long[0].evidence).toHaveLength(6)
-    expect(long[0].evidence[0].title).toHaveLength(240)
+  })
+
+  it('truncates an over-long source title on both sides so it still matches', () => {
+    // Truncating only the citation would break the comparison and silently
+    // reject a grade whose evidence was in fact real.
+    const longTitle = 'z'.repeat(500)
+    const out = sanitizeResolutions(
+      { resolutions: [{ ...ok, evidence: [{ title: longTitle }] }] },
+      [1],
+      [longTitle],
+    )
+    expect(out).toHaveLength(1)
+    expect(out[0].evidence[0].title).toHaveLength(240)
   })
 
   it('returns nothing for malformed input', () => {
-    expect(sanitizeResolutions(null, [1])).toEqual([])
-    expect(sanitizeResolutions({}, [1])).toEqual([])
-    expect(sanitizeResolutions({ resolutions: 'nope' }, [1])).toEqual([])
-    expect(sanitizeResolutions({ resolutions: [null] }, [1])).toEqual([])
+    expect(sanitizeResolutions(null, [1], TITLES)).toEqual([])
+    expect(sanitizeResolutions({}, [1], TITLES)).toEqual([])
+    expect(sanitizeResolutions({ resolutions: 'nope' }, [1], TITLES)).toEqual([])
+    expect(sanitizeResolutions({ resolutions: [null] }, [1], TITLES)).toEqual([])
   })
 })

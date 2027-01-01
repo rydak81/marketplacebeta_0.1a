@@ -46,8 +46,22 @@ export interface ResolvableForecast {
   outcome: string | null
 }
 
+/**
+ * A classified article offered to the grader as citable evidence.
+ *
+ * The model is given no retrieval tools, so whatever is in here is the only
+ * material it can ground a grade in. Anything it cites that is not in here is
+ * unverifiable by definition and is dropped.
+ */
+export interface ResolutionSource {
+  title: string
+  sourceName: string | null
+  publishedAt: string
+  summary: string | null
+}
+
 export interface ResolutionEvidence {
-  /** What was cited: a publication, release or filing. */
+  /** What was cited: must be the exact title of a supplied source. */
   title: string
   url?: string
   /** The figure or finding that settles it, e.g. "holiday online sales +4.8% YoY". */
@@ -81,8 +95,18 @@ export function dueForResolution<T extends ResolvableForecast>(forecasts: readon
  * The grading prompt. Deliberately carries the statement, indicators and
  * resolve-by date but NOT the probability, so the grade cannot be bent toward
  * the confidence that was claimed.
+ *
+ * `coverage` is the only evidence the grader has: the model is called without
+ * retrieval tools, so a prompt of statements alone would leave it choosing
+ * between never grading anything and inventing a figure. Citations are
+ * restricted to these titles so that every published grade traces to a real
+ * article the pipeline actually ingested.
  */
-export function buildResolutionPrompt(due: readonly ResolvableForecast[], asOf: Date = new Date()): string {
+export function buildResolutionPrompt(
+  due: readonly ResolvableForecast[],
+  coverage: readonly ResolutionSource[],
+  asOf: Date = new Date(),
+): string {
   const today = asOf.toISOString().slice(0, 10)
   const items = due.map(f => [
     `Forecast ${f.id}:`,
@@ -92,9 +116,18 @@ export function buildResolutionPrompt(due: readonly ResolvableForecast[], asOf: 
     `  Resolve-by date: ${f.resolveBy} (window now closed)`,
   ].join('\n')).join('\n\n')
 
+  const sources = coverage
+    .map((c, i) => `${i + 1}. "${c.title}" (${c.sourceName ?? 'unknown source'}, ${c.publishedAt.slice(0, 10)})${c.summary ? ` — ${c.summary}` : ''}`)
+    .join('\n')
+
   return `Today is ${today}. You are grading published ecommerce forecasts whose measurement windows have closed.
 
 ${items}
+
+## Citable coverage
+These are the only sources you may cite. Each "title" in your evidence must be copied exactly from this list.
+
+${sources || '(none)'}
 
 Grade each forecast against what actually happened. Be strict and be honest: this ledger is published with the misses intact, and a forecast graded generously destroys the only thing it is worth.
 
@@ -104,7 +137,7 @@ Grades:
 - "incorrect" — the threshold was not met, or the forecast's direction was wrong.
 - "unresolvable" — the measuring source stopped publishing, changed methodology so the figure is no longer comparable, or never reported the number. Do NOT use this for a forecast that simply turned out wrong.
 
-Every grade must cite the evidence that settles it — the publication and the actual figure. If you cannot cite a real, specific source and number for a forecast, omit that forecast from your response entirely rather than guessing. An omitted forecast stays open and is graded by a later run; a fabricated grade is far worse.
+Every grade must cite the evidence that settles it, drawn from the coverage above: the exact title, and the actual figure it reports. If the coverage does not contain a source that settles a forecast, omit that forecast from your response entirely rather than reaching for something you remember. An omitted forecast stays open and is graded by a later run once the coverage arrives; a grade citing a source that is not listed above is discarded anyway.
 
 Respond with JSON only:
 {"resolutions":[{"id":1,"outcome":"incorrect","notes":"why this grade, citing the number","evidence":[{"title":"source","url":"https://...","detail":"the figure"}]}]}`
@@ -117,12 +150,26 @@ Respond with JSON only:
  * whose window is still open. A proposal missing a grade, its reasoning or its
  * evidence is dropped rather than repaired: the run then leaves that forecast
  * open for a later run, which is the safe direction to fail in.
+ *
+ * `allowedTitles` is what makes the evidence requirement real rather than
+ * decorative. Requiring a citation proves nothing if the citation cannot be
+ * checked — a model with no sources can produce a plausible publication and
+ * figure that satisfies every other rule here. Evidence is therefore kept only
+ * when its title matches a supplied source exactly, and a proposal left with
+ * none is rejected.
  */
-export function sanitizeResolutions(raw: unknown, dueIds: readonly number[]): ResolutionProposal[] {
+export function sanitizeResolutions(
+  raw: unknown,
+  dueIds: readonly number[],
+  allowedTitles: readonly string[],
+): ResolutionProposal[] {
   if (!raw || typeof raw !== 'object') return []
   const list = (raw as Record<string, unknown>).resolutions
   if (!Array.isArray(list)) return []
   const due = new Set(dueIds)
+  // Truncated the same way the model's citation will be, so a source title
+  // longer than TITLE_MAX still matches itself instead of silently failing.
+  const citable = new Set(allowedTitles.map((t) => str(t, TITLE_MAX)))
 
   return list
     .map((r): ResolutionProposal | null => {
@@ -146,7 +193,8 @@ export function sanitizeResolutions(raw: unknown, dueIds: readonly number[]): Re
           const detail = str(ev?.detail, DETAIL_MAX)
           return { title, ...(url ? { url } : {}), ...(detail ? { detail } : {}) }
         })
-        .filter((e) => e.title)
+        // An unlisted title cannot be verified, so it is not evidence.
+        .filter((e) => e.title && citable.has(e.title))
         .slice(0, MAX_EVIDENCE)
 
       // An unevidenced grade is the failure mode this path guards against.

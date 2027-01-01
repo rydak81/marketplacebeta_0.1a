@@ -6,6 +6,7 @@ import {
   dueForResolution,
   sanitizeResolutions,
   type ResolvableForecast,
+  type ResolutionSource,
 } from '@/lib/forecast-resolution'
 
 export const maxDuration = 60
@@ -13,7 +14,7 @@ export const maxDuration = 60
 const SYSTEM_PROMPT = `You are the resolution analyst for MarketplaceBeta, an ecommerce intelligence service. You grade forecasts that this desk published in advance, and your grades appear on a public scorecard alongside the original call.
 
 Rules you never break:
-- Evidence only. Every grade cites the publication and the actual figure that settles it. Never invent a statistic, a source, or a release that you are not certain of.
+- Evidence only, and only from the coverage you are given. Every grade cites the exact title of a supplied source and the actual figure it reports. A citation to anything not in that list is discarded, so reaching for a figure you remember cannot help you.
 - Grade the forecast as written. A forecast that names a threshold is correct only if that threshold was met — not if the direction merely felt right.
 - When you cannot evidence a grade, omit that forecast. It stays open and is graded later. A forecast left open costs nothing; a fabricated grade destroys the record.
 - "unresolvable" is for a number the world stopped reporting, never for a call that turned out wrong.`
@@ -71,14 +72,50 @@ export async function GET(request: Request) {
       })
     }
 
+    // The grader is called without retrieval tools, so the classified coverage
+    // is the only material it can ground a grade in. The window is far wider
+    // than the analyst's 48 hours because the figure that settles a forecast
+    // can publish any time inside the measurement period.
+    const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString()
+    const { data: coverageRows, error: coverageError } = await supabase
+      .from('articles')
+      .select('title, source_name, ai_summary, summary, published_at')
+      .gte('published_at', since)
+      .lte('published_at', new Date().toISOString())
+      .eq('relevant', true)
+      .gte('relevance_score', 50)
+      .order('relevance_score', { ascending: false })
+      .limit(60)
+    if (coverageError) {
+      return NextResponse.json({ error: `Failed to read coverage: ${coverageError.message}` }, { status: 500 })
+    }
+
+    const coverage: ResolutionSource[] = (coverageRows ?? []).map((a) => ({
+      title: a.title,
+      sourceName: a.source_name,
+      publishedAt: a.published_at,
+      summary: a.ai_summary || a.summary,
+    }))
+
+    // With nothing citable there is no honest grade to make, so the run stops
+    // before spending an AI call that could only produce an unverifiable one.
+    if (!coverage.length) {
+      return NextResponse.json({
+        success: true,
+        resolved: 0,
+        due: due.map((f) => f.id),
+        message: 'No citable coverage in the window; all due forecasts remain open',
+      })
+    }
+
     const { data: rawOutput, provider, model } = await callAIForJSON<{ resolutions?: unknown[] }>({
-      prompt: buildResolutionPrompt(due),
+      prompt: buildResolutionPrompt(due, coverage),
       systemPrompt: SYSTEM_PROMPT,
       maxTokens: 3000,
     })
 
     const dueIds = due.map((f) => f.id)
-    const resolutions = sanitizeResolutions(rawOutput, dueIds)
+    const resolutions = sanitizeResolutions(rawOutput, dueIds, coverage.map((c) => c.title))
     if (!resolutions.length) {
       // Not an error: the agent is instructed to omit what it cannot evidence,
       // and those forecasts stay open for a later run.

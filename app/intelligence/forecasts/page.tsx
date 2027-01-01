@@ -119,7 +119,7 @@ export default async function ForecastScorecardPage() {
               <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{calibration.scored} graded{calibration.excluded > 0 ? ` · ${calibration.excluded} not scorable` : ''}</p>
             </div>
             <p className="mt-4 leading-8 text-muted-foreground">
-              Calling something at 70% and being right is not the same as calling it at 95% and being right. The Brier score measures the gap between the probability we stated and what actually happened, so a confident miss costs more than a hedged one. Lower is better: <strong className="text-foreground tabular-nums">0</strong> is perfect and <strong className="text-foreground tabular-nums">{calibration.referenceBrier}</strong> is what you would score by saying &ldquo;50%&rdquo; to everything.
+              Calling something at 70% and being right is not the same as calling it at 95% and being right. The Brier score measures the gap between the probability we stated and what actually happened, so a confident miss costs more than a hedged one. Lower is better: <strong className="text-foreground tabular-nums">0</strong> is perfect, and <strong className="text-foreground tabular-nums">{calibration.referenceBrier?.toFixed(3)}</strong> is what saying &ldquo;50%&rdquo; to every one of these same forecasts would have scored.
             </p>
 
             <dl className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -127,17 +127,19 @@ export default async function ForecastScorecardPage() {
                 <dt className="text-sm text-muted-foreground">Our Brier score</dt>
                 <dd className="mt-2 text-3xl font-bold tabular-nums">{calibration.brier.toFixed(3)}</dd>
                 <dd className="mt-1 text-xs text-muted-foreground">
-                  {calibration.brier < calibration.referenceBrier
-                    ? 'Better than hedging at 50% on everything.'
-                    : calibration.brier > calibration.referenceBrier
-                      ? 'Worse than hedging at 50% on everything. Stated plainly because that is the point of keeping score.'
-                      : 'Exactly what hedging at 50% would have scored.'}
+                  {calibration.referenceBrier === null
+                    ? null
+                    : calibration.brier < calibration.referenceBrier
+                      ? 'Better than hedging at 50% on everything.'
+                      : calibration.brier > calibration.referenceBrier
+                        ? 'Worse than hedging at 50% on everything. Stated plainly because that is the point of keeping score.'
+                        : 'Exactly what hedging at 50% would have scored.'}
                 </dd>
               </div>
               <div className="rounded-xl border border-border bg-background p-5">
                 <dt className="text-sm text-muted-foreground">Coin-flip reference</dt>
-                <dd className="mt-2 text-3xl font-bold tabular-nums text-muted-foreground">{calibration.referenceBrier.toFixed(3)}</dd>
-                <dd className="mt-1 text-xs text-muted-foreground">Saying &ldquo;50%&rdquo; to every forecast, forever.</dd>
+                <dd className="mt-2 text-3xl font-bold tabular-nums text-muted-foreground">{calibration.referenceBrier?.toFixed(3)}</dd>
+                <dd className="mt-1 text-xs text-muted-foreground">Saying &ldquo;50%&rdquo; to these same forecasts. Not a fixed 0.25: against a partial, 50% is exactly right.</dd>
               </div>
             </dl>
 
