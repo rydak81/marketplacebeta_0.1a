@@ -5,12 +5,12 @@ export const article = {
   "seoTitle": "Which five AI listing edits should you review?",
   "headline": "Which five AI listing edits should you review?",
   "metaDescription": "Test whether an AI confidence score helps you catch bad listing edits. Replay a 20-SKU example and audit your own review order offline.",
-  "dek": "Two scorecards gave the same five SKUs to a reviewer. One scored best on the full catalog and the other scored worst. Here’s how to test the queue you actually use.",
+  "dek": "You have time to check five listing edits before upload. A better confidence score still lets the same two pack-count errors through. Here’s how to find that blind spot in your own catalog.",
   "publishedOn": "2026-12-31",
-  "updatedOn": "2026-12-31",
+  "updatedOn": "2027-01-01",
   "author": "MarketplaceBeta Research",
   "reviewMode": "automated",
-  "readTime": "5 min",
+  "readTime": "7 min",
   "tags": [
     "Ecommerce AI",
     "Catalog operations",
@@ -18,15 +18,50 @@ export const article = {
   ],
   "forecastIds": [],
   "newsletterSource": "campaign_ai_measurement",
-  "takeaway": "Before you sort a review queue by AI confidence, freeze the number of checks you can afford. Count how many known mistakes those checks catch against your current order and a random draw.",
+  "takeaway": "Give a new scoring system the same five review slots as your current process. Which mistakes does it bring to a human, and which mistakes would still reach the listing?",
   "sections": [
     {
       "id": "order",
-      "title": "The first five rows can fool you",
+      "title": "Five checks before the listings go live",
       "paragraphs": [
-        "Imagine a seller updating pack counts on 20 listings. A box of six replacement filters has become a single filter in the draft copy. You have time for five checks before the upload. Should the assistant’s least confident edits go first?",
-        "We built a fictional batch with four wrong counts, on rows 3, 5, 12 and 19. Give every edit the same 80% confidence that it’s correct. Sort lowest first, keep the original order for ties and check the first five. You catch two errors. Reverse the file and repeat. You catch one. The assistant’s scores never changed.",
-        "That first result looks good because the export put two mistakes near the top. To see what the score alone buys you, give every possible set of five tied rows equal weight. The average falls to one error found. In 4,368 sets you miss all four."
+        "Your agent drafts pack counts for 20 apparel listings. You can check five against the supplier sheet before upload. If a three-pack of gloves is advertised as six, a customer could order twice the quantity you will actually ship. Which five edits should get your attention?",
+        "We tested that decision on 20 synthetic edits with four known errors. The two ranked queues both selected rows 1–5. Here are apparel examples for the four wrong rows. The row IDs, right-or-wrong labels and review decisions come from the published sample. The products and quantities below are illustrations we added to make those decisions visible."
+      ],
+      "bullets": [
+        "Caught · PACK-03, shirts. The supplier sheet lists two shirts per pack. The draft promises three. The reviewer changes the count back to two.",
+        "Caught · PACK-05, hats. One beanie ships per order. The draft says two. The reviewer removes the two-pack claim.",
+        "Missed · PACK-12, gloves. The carton holds six pairs, but the sellable pack holds three. The draft advertises six pairs. Both profiles put this edit below the five-review cutoff.",
+        "Missed · PACK-19, socks. The source lists three pairs. The draft says three individual socks. The number matches, but the selling unit changed. Neither queue sent it to a reviewer."
+      ]
+    },
+    {
+      "id": "scores",
+      "title": "Why the better score missed the same gloves",
+      "paragraphs": [
+        "The binary label answers one question. Did the proposed quantity AND unit match the approved sellable SKU? A human assigns y = 1 for correct and y = 0 for wrong. Before that check, p is the agent’s stated probability that the edit is correct, written as a decimal. In this experiment we assigned those probabilities ourselves.",
+        "Binary Brier score = sum of (p − y)² across all edits, divided by the number of edits. Smaller is better. The scikit-learn link gives the definition. Our [replay code](/research/2026-12-31/confidence-v1/audit.py) calculates it directly with standard Python.",
+        "Take the wrong glove edit, so y = 0. Bold gave it 95% confidence, so (0.95 − 0)² = 0.9025. Soft gave it 85%, so (0.85 − 0)² = 0.7225. For a correct edit at 95%, the same calculation gives (0.95 − 1)² = 0.0025. A confident wrong answer costs the score much more than a confident right one.",
+        "Across all 20 rows, Bold scored 0.174375 and Soft scored 0.146875. Yet Bold put rows 1–5 at 30% and the rest at 95%. Soft put the same groups at 60% and 85%. Sorting lowest confidence first still sends the same five SKUs to a human. The glove and sock edits stay unchecked. The experiment shows why review missed them. It did not test why a model would generate either error."
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Was that a good use of five reviews?",
+      "paragraphs": [
+        "Three of the five reviewed edits were already correct. Two needed fixing. The other two errors sat in the 15 unchecked edits. These are the numbers a catalog lead can use to evaluate a queue."
+      ],
+      "bullets": [
+        "Review yield = errors caught ÷ edits checked = 2 ÷ 5 = 40%. This tells you what share of the reviewer’s workload produced a correction.",
+        "Error coverage = errors caught ÷ all verified errors = 2 ÷ 4 = 50%. You can measure it here because every edit has a known outcome. A live log of flagged rows alone cannot tell you how many errors escaped.",
+        "Random review would catch 5 × (4 ÷ 20) = 1 error on average. Both ranked queues caught two, but so did checking the first five rows in file order. Against that existing workflow, the ranked queue gained zero catches on this batch."
+      ]
+    },
+    {
+      "id": "ties",
+      "title": "What if every edit gets the same confidence?",
+      "paragraphs": [
+        "The flat profile gave all 20 edits 80% confidence and scored 0.160000, between Bold and Soft. With all scores tied, file order decides who gets checked. The original first five catch two errors. Reverse the file and the first five catch one. Across every possible five-row selection, the average is one.",
+        "Capacity matters. If you hold every edit below 50% confidence, Bold sends five edits and Soft sends none. Set your review budget before comparing systems."
       ],
       "figure": {
         "src": "/research/2026-12-31/confidence-v1/chart.svg",
@@ -35,36 +70,13 @@ export const article = {
       }
     },
     {
-      "id": "scores",
-      "title": "What a better score buys you",
-      "paragraphs": [
-        "Now let the assistant flag the first five as harder. Give those five a 30% chance of being correct and the other 15 a 95% chance. Call that the bold version. The soft version uses 60% and 85%. Both send precisely the same edits to the reviewer, even if you shuffle the file.",
-        "Signal Lab’s December 30 confidence exercise prompted us to ask whether the score for a whole batch can choose the better queue. We used the binary Brier score. For each edit, subtract the actual result (1 for correct, 0 for wrong) from its confidence and square the difference. Average over all edits. Lower is better.",
-        "Look at row 12. Both ranked lists leave it unchecked. Bold assigned 0.95 to a wrong edit, adding 0.9025 to the sum. Soft assigned 0.85, adding 0.7225. The score rewards the smaller miss, even though the same bad pack count gets through."
-      ],
-      "bullets": [
-        "Flat found 1 of 4 errors on average in five checks. Brier score 0.160000.",
-        "Bold found 2 of 4. Brier score 0.174375.",
-        "Soft found 2 of 4. Brier score 0.146875."
-      ]
-    },
-    {
-      "id": "decision",
-      "title": "When would you change the queue?",
-      "paragraphs": [
-        "If you select a system by its whole-batch score, you’d pick flat over bold and give up one catch on average in this example. You’d also pick soft over bold and gain no catches. Both comparisons matter when a vendor offers you a new scoring system.",
-        "Ask which edits cross the review cutoff after the update. If none move, the reviewer still sees the same work. A score change can matter for a fixed threshold, though. With a rule to hold everything below 50%, bold holds five and soft holds none. Decide whether you’re buying a better order or changing the size of the queue.",
-        "Capacity changes the answer too. With 20 checks every profile finds all four errors. If your real constraint is when the work arrives, use the [upload cutoff replay](/intelligence/analysis/catalog-ai-review-queue-cutoff)."
-      ]
-    },
-    {
       "id": "pilot",
-      "title": "Replay one completed upload",
+      "title": "Put it to work on your next catalog upload",
       "paragraphs": [
-        "Choose one field and a batch where someone checked every row against the source. Save the original order and the confidence logged before review. A file of escalations alone leaves you blind to mistakes outside the queue. Keep mandatory checks separate.",
-        "Use the [offline checker](/research/2026-12-31/confidence-v1/audit.py) and [pilot instructions](/research/2026-12-31/confidence-v1/review.md). Give each row a unique anonymous SKU, a correctness label and its original confidence. Run python3 audit.py local.csv 5 for five checks. Compare its mean with the errors your team actually caught in its first five checks.",
-        "Give your assistant only the totals and this instruction. “Compare the expected errors caught under the proposed order, random review and our current process at the same capacity. Show how many errors remain. Flag any tie that could change the decision. If the batch is incomplete or no errors occurred, stop and explain what we still need to test.”",
-        "Repeat on an unseen batch before changing the workflow. If the proposed order loses to your current process or misses a critical issue your team would catch, keep the current order. Use the [seller tools](/tools) alongside the review log when planning the next upload."
+        "Start with one completed batch of pack-count edits that someone can check in full. Save the proposed quantity and unit, sellable SKU, source row, model version and original confidence before revealing the answer. Confirm labels against the approved SKU sheet. If the source is missing or describes only the outer carton, leave the edit on hold.",
+        "Give the listing agent this instruction before the next time it drafts a listing. “For each pack-count edit, return the proposed quantity, selling unit and exact source row for this SKU and variant. If the only evidence is a case count, the units conflict, or the source is missing, hold the edit for a person. Keep the listing unchanged until the hold is cleared.” This rule would flag the carton-versus-pack conflict in the glove example even with 95% confidence. Test that behavior on your catalog.",
+        "For an offline replay, save one row per edit as sku,correct,confidence and run python3 audit.py local.csv 5. Keep required holds separate and charge their reviews against your real capacity. Compare competing queues on the same remaining rows with the same remaining slots. Use the [offline checker](/research/2026-12-31/confidence-v1/audit.py) and [pilot instructions](/research/2026-12-31/confidence-v1/review.md).",
+        "On a second fully checked batch, compare the exact SKUs caught and missed against your current order. Keep your current process if the new queue adds no catches or lets a critical quantity error through that you used to catch. If it consistently improves coverage, pilot it with human release approval and randomly audit some skipped rows. Track corrected quantities now. Measure returns or refunds separately before claiming a financial benefit."
       ]
     },
     {
