@@ -3,6 +3,7 @@ import {
   buildResolutionPrompt,
   coverageQueryFor,
   dueForResolution,
+  interleaveByRank,
   sanitizeResolutions,
   type ResolvableForecast,
   type ResolutionSource,
@@ -180,6 +181,28 @@ describe('coverageQueryFor', () => {
       expect(q.length).toBeGreaterThan(0)
       expect(q.split(' OR ').length).toBeLessThanOrEqual(12)
     }
+  })
+})
+
+describe('interleaveByRank', () => {
+  it('takes every list’s best candidate before any list’s second', () => {
+    expect(interleaveByRank([['a1', 'a2'], ['b1', 'b2'], ['c1']])).toEqual(['a1', 'b1', 'c1', 'a2', 'b2'])
+  })
+
+  it('spreads the context cap across the cohort instead of truncating the tail', () => {
+    // The real shape: 12 due forecasts, 6 candidates each, capped at 80 after
+    // the recent slice. Concatenating would give the last forecasts nothing.
+    const lists = Array.from({ length: 12 }, (_, f) => Array.from({ length: 6 }, (_, r) => `f${f}r${r}`))
+    const capped = interleaveByRank(lists).slice(0, 40)
+    for (let f = 0; f < 12; f++) {
+      expect(capped).toContain(`f${f}r0`)
+    }
+  })
+
+  it('handles empty and ragged input', () => {
+    expect(interleaveByRank([])).toEqual([])
+    expect(interleaveByRank([[], []])).toEqual([])
+    expect(interleaveByRank([[], ['b1'], []])).toEqual(['b1'])
   })
 })
 
