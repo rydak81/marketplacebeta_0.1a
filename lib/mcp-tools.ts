@@ -8,8 +8,9 @@
  * testable without a server.
  *
  * Nothing here writes, and nothing here exposes a field the public site does
- * not already render: forecast probabilities are internal-only and are not
- * present in any source these functions read.
+ * not already render. Forecast probabilities and the calibration score are
+ * published, so an agent reading the ledger can weight a call by how well
+ * this desk's stated probabilities have actually held up.
  */
 import {
   MARKETPLACES,
@@ -19,7 +20,7 @@ import {
   rateLabel,
   type Marketplace,
 } from '@/lib/marketplace-fees'
-import { loadForecasts, scoreForecasts, FORECAST_EDITION } from '@/lib/forecasts'
+import { loadForecasts, scoreForecasts, calibrateForecasts, FORECAST_EDITION } from '@/lib/forecasts'
 import { ANALYSIS_ARTICLES, getAnalysis } from '@/lib/analysis'
 import { computePressureIndex, loadPressureArticles } from '@/lib/pressure-index'
 import { analystRunFreshness, analystStaleNotice, loadLatestAnalystRun, type AnalystLogRun } from '@/lib/analyst'
@@ -103,12 +104,14 @@ export async function getForecastLedger() {
   return {
     edition: FORECAST_EDITION.label,
     loggedOn: FORECAST_EDITION.loggedOn,
-    grading: 'hit | partial | miss | unresolvable — only a fully correct call is a hit; probabilities are internal and never published',
+    grading: 'hit | partial | miss | unresolvable — only a fully correct call is a hit. Scored against the stated probability: hit 1, partial 0.5, miss 0; unresolvable is excluded rather than counted as a miss.',
     score: scoreForecasts(forecasts),
+    calibration: calibrateForecasts(forecasts),
     forecasts: forecasts.map((f) => ({
       id: f.id,
       horizon: f.horizon,
       statement: f.statement,
+      ...(f.probability !== undefined ? { probability: f.probability } : {}),
       indicators: f.indicators,
       resolveBy: f.resolveBy,
       resolveByBasis: f.resolveByBasis,

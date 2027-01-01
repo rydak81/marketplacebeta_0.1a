@@ -6,10 +6,13 @@ import { MARKETPLACES } from '@/lib/marketplace-fees'
 import { newsletterSource } from '@/lib/newsletter-source'
 
 describe('forecast ledger', () => {
-  it('seeds the 12 Edition 1 forecasts, all open, with valid dates and no probabilities', () => {
+  it('seeds the 12 Edition 1 forecasts with valid dates, and no probabilities in the fallback', () => {
     expect(FORECASTS.map(f => f.id)).toEqual(Array.from({ length: 12 }, (_, i) => `F${i + 1}`))
     for (const f of FORECASTS) {
       expect(f.status).toBe('open')
+      // Probabilities are published, but only from the intel_forecasts ledger: keeping them
+      // out of this static fallback stops a database outage serving numbers that have
+      // drifted from the graded record. calibrateForecasts excludes anything without one.
       expect(f).not.toHaveProperty('probability')
       expect(Number.isFinite(Date.parse(f.resolveBy))).toBe(true)
     }
