@@ -98,8 +98,9 @@ describe('analysis article metadata', () => {
         title: article.seoTitle,
         description: article.metaDescription,
       })
-      expect(JSON.stringify(meta.openGraph)).toContain('/api/og?')
-      expect(JSON.stringify(meta.twitter)).toContain('/api/og?')
+      const expectedImage = article.cover && /\.(?:jpe?g|png)$/i.test(article.cover.src) ? article.cover.src : '/api/og?'
+      expect(JSON.stringify(meta.openGraph)).toContain(expectedImage)
+      expect(JSON.stringify(meta.twitter)).toContain(expectedImage)
     }
   })
 })

@@ -20,9 +20,9 @@ export const article = {
   "newsletterSource": "campaign_ai_measurement",
   "takeaway": "Give a new scoring system the same five review slots as your current process. Which mistakes does it bring to a human, and which mistakes would still reach the listing?",
   "cover": {
-    "src": "/images/analysis-covers/ai-confidence-review-queue.webp",
-    "alt": "Both ranked queues check rows 1–5 of 20. They catch the shirt and hat pack-count errors on rows 3 and 5 and miss the glove and sock errors on rows 12 and 19.",
-    "caption": "Five checks caught half the errors. The four row outcomes come from the synthetic dataset. The apparel examples illustrate what each error would look like on a listing."
+    "src": "/images/analysis-covers/ai-confidence-review-queue.jpg",
+    "alt": "Gloves and socks illustrate the two pack-count mistakes that escaped both review queues. Of 20 synthetic edits, five were checked and two of four errors were caught.",
+    "caption": "Both scoring systems sent the same five edits to review. The gloves and socks illustrate the two errors left outside that cutoff."
   },
   "sections": [
     {
@@ -32,6 +32,11 @@ export const article = {
         "Your agent drafts pack counts for 20 apparel listings. You can check five against the supplier sheet before upload. If a three-pack of gloves is advertised as six, a customer could order twice the quantity you will actually ship. Which five edits should get your attention?",
         "We tested that decision on 20 synthetic edits with four known errors. The two ranked queues both selected rows 1–5. Here are apparel examples for the four wrong rows. The row IDs, right-or-wrong labels and review decisions come from the published sample. The products and quantities below are illustrations we added to make those decisions visible."
       ],
+      "figure": {
+        "src": "/images/analysis-covers/ai-confidence-review-queue.webp",
+        "alt": "Both ranked queues check rows 1–5 of 20. They catch the shirt and hat pack-count errors on rows 3 and 5 and miss the glove and sock errors on rows 12 and 19.",
+        "caption": "Five checks caught half the errors. The four row outcomes come from the synthetic dataset. The apparel examples illustrate what each error would look like on a listing."
+      },
       "bullets": [
         "Caught · PACK-03, shirts. The supplier sheet lists two shirts per pack. The draft promises three. The reviewer changes the count back to two.",
         "Caught · PACK-05, hats. One beanie ships per order. The draft says two. The reviewer removes the two-pack claim.",

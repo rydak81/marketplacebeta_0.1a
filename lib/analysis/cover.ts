@@ -3,7 +3,6 @@ import type { AnalysisArticle, AnalysisFigure } from './types'
 // Descriptions for the original illustrations created for the archive.
 const archiveDescriptions: Record<string, string> = {
   "2026-marketplace-seller-year-in-review-fee-policy-changes": "What changes at the year boundary? Ends Dec 31: TikTok’s high-value fee tier. Runs to Jan 14: Amazon’s peak FBA fees.",
-  "google-ai-mode-shopping-feed-checklist": "One daypack, two prices. Example feed price: $89. Example sale page: $74.",
   "optimize-amazon-listings-for-rufus": "Can Rufus answer the buyer’s question? Ask about one variant: “Will it fit?”. Open its detail page: Find the stated dimensions.",
   "agentic-commerce-protocols-for-sellers": "Who owns checkout? Before payment: Check stock and order total. After payment: Send updates and handle refunds.",
   "chatgpt-shopping-product-feed-checklist": "Give every variant its own row. Blue, size S: Its own stock and price. Blue, size M: Its own stock and price.",

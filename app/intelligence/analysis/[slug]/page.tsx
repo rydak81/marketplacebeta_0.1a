@@ -33,13 +33,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = getAnalysis(slug)
   if (!a) return { title: 'Analysis not found | MarketplaceBeta' }
   const path = `/intelligence/analysis/${slug}`
-  const ogImage = '/api/og?title=' + encodeURIComponent(a.headline) + '&category=' + encodeURIComponent('Analysis')
+  const socialImage = a.cover && /\.(?:jpe?g|png)$/i.test(a.cover.src)
+    ? { url: a.cover.src, alt: a.cover.alt }
+    : { url: '/api/og?title=' + encodeURIComponent(a.headline) + '&category=' + encodeURIComponent('Analysis'), width: 1200, height: 630 }
   return {
     title: `${a.seoTitle} | MarketplaceBeta`,
     description: a.metaDescription,
     alternates: { canonical: path },
-    openGraph: { title: a.seoTitle, description: a.metaDescription, url: path, type: 'article', publishedTime: a.publishedOn, modifiedTime: a.updatedOn, tags: a.tags, images: [{ url: ogImage, width: 1200, height: 630 }] },
-    twitter: { card: 'summary_large_image', title: a.seoTitle, description: a.metaDescription, images: [ogImage] },
+    openGraph: { title: a.seoTitle, description: a.metaDescription, url: path, type: 'article', publishedTime: a.publishedOn, modifiedTime: a.updatedOn, tags: a.tags, images: [socialImage] },
+    twitter: { card: 'summary_large_image', title: a.seoTitle, description: a.metaDescription, images: [socialImage] },
   }
 }
 
