@@ -19,6 +19,11 @@ export const article = {
   "forecastIds": [],
   "newsletterSource": "campaign_ai_measurement",
   "takeaway": "Give a new scoring system the same five review slots as your current process. Which mistakes does it bring to a human, and which mistakes would still reach the listing?",
+  "cover": {
+    "src": "/images/analysis-covers/ai-confidence-review-queue.webp",
+    "alt": "Both ranked queues check rows 1–5 of 20. They catch the shirt and hat pack-count errors on rows 3 and 5 and miss the glove and sock errors on rows 12 and 19.",
+    "caption": "Five checks caught half the errors. The four row outcomes come from the synthetic dataset. The apparel examples illustrate what each error would look like on a listing."
+  },
   "sections": [
     {
       "id": "order",

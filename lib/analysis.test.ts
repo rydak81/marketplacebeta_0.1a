@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs'
+import { analysisCover } from './analysis/cover'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { ANALYSIS_ARTICLES, getAnalysis, latestAnalysis, parseInlineLinks } from '@/lib/analysis'
@@ -157,7 +158,7 @@ describe('newer coverage', () => {
     expect(() => newerCoveragePath('https://example.com/fees')).toThrow(/site path/)
   })
 
-  it('renders the callout under the date on that page only', async () => {
+  it('links from the date to newer coverage after the sources on that page only', async () => {
     const { default: Page } = await import('@/app/intelligence/analysis/[slug]/page')
     const html = renderToStaticMarkup(await Page({ params: Promise.resolve({ slug: 'q4-2026-parcel-surcharge-calendar' }) }))
     const marker = html.indexOf('id="newer-coverage-label"')
@@ -165,7 +166,11 @@ describe('newer coverage', () => {
     expect(dateAt).toBeGreaterThan(-1)
     expect(marker).toBeGreaterThan(html.indexOf('<h1'))
     expect(marker).toBeGreaterThan(dateAt)
-    expect(marker).toBeLessThan(html.indexOf('The decision'))
+    const pointer = html.indexOf('href="#newer-coverage-label"')
+    expect(pointer).toBeGreaterThan(dateAt)
+    expect(pointer).toBeLessThan(html.indexOf('The decision'))
+    expect(html.indexOf('id="sources"')).toBeGreaterThan(pointer)
+    expect(marker).toBeGreaterThan(html.indexOf('id="sources"'))
     expect(html).toContain('>Newer coverage<')
     for (const link of newerCoverageLinks(ANALYSIS_ARTICLES.find(article => article.slug === 'q4-2026-parcel-surcharge-calendar')!, ANALYSIS_ARTICLES)) {
       expect(html).toContain(`href="${link.href}"`)
@@ -176,5 +181,15 @@ describe('newer coverage', () => {
     const other = renderToStaticMarkup(await Page({ params: Promise.resolve({ slug: 'ups-fedex-2027-rate-increase-small-sellers' }) }))
     expect(other).not.toContain('id="newer-coverage-label"')
     expect(other).not.toContain('>Newer coverage<')
+  })
+})
+
+
+describe('original analysis covers', () => {
+  it.each(ANALYSIS_ARTICLES)('$slug has an illustrated cover with a text alternative', article => {
+    const cover = analysisCover(article)
+    expect(cover?.alt.trim()).toBeTruthy()
+    expect(cover?.src).toBeTruthy()
+    if (cover?.src.startsWith('/')) expect(existsSync(`public${cover.src}`)).toBe(true)
   })
 })

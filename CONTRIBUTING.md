@@ -18,3 +18,9 @@ The catalog loads every file in `lib/analysis/registry/`. Published articles sta
 Run `npm test` and `npm run build`.
 
 A research report uses the same two files, and its slug is appended to `RESEARCH_ARTICLES` in `lib/research-articles.ts`. Append it. Do not insert it at the top. That array is what the research pages already import, and the first entry stays the article those tests address.
+
+### Visuals for original analysis
+
+Give the reader one useful picture before the first section. Set `cover` on the article with a source path, descriptive alt text and a caption, or design the first section figure to work as the cover. The template shows that asset once. Keep distinct supporting figures beside the findings they explain.
+
+Show the decision a seller faces. For a queue study, mark the reviewed rows, catches and misses. For a fee change, show a worked order with units and effective dates. For a checklist, illustrate a specific product or workflow. Label synthetic inputs, examples and estimates. Use legible labels at phone width, explain the result in text, and place the related-reading list after the sources. Link a specific source or worked example inline where the reader needs it.
