@@ -50,6 +50,10 @@
       "schedule": "0 20 * * *"
     },
     {
+      "path": "/api/intel/resolve",
+      "schedule": "0 21 * * *"
+    },
+    {
       "path": "/api/intel/analyst",
       "schedule": "0 23 * * *"
     }
@@ -77,6 +81,9 @@
       "maxDuration": 60
     },
     "app/api/intel/analyst/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/intel/resolve/route.ts": {
       "maxDuration": 60
     }
   }

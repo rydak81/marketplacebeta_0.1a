@@ -7,7 +7,7 @@ import { PremiumSiteFooter } from '@/components/premium-site-footer'
 import { SponsorBriefLink } from '@/components/brief-cta'
 import { JsonLd } from '@/components/json-ld'
 import { UpgradeCta } from '@/components/upgrade-cta'
-import { FORECAST_EDITION, loadForecasts, scoreForecasts, type ForecastStatus } from '@/lib/forecasts'
+import { FORECAST_EDITION, MIN_SCORED_FOR_CALIBRATION, calibrateForecasts, loadForecasts, scoreForecasts, type ForecastStatus } from '@/lib/forecasts'
 import { analystRunFreshness, loadLatestAnalystRun } from '@/lib/analyst'
 
 const URL_ = 'https://marketplacebeta.com/intelligence/forecasts'
@@ -35,6 +35,8 @@ const STATUS_STYLE: Record<ForecastStatus, string> = {
 
 const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
 
+const fmtPct = (p: number) => `${Math.round(p * 100)}%`
+
 const SIGNAL_STYLE: Record<string, string> = {
   confirming: 'text-emerald-700 dark:text-emerald-300',
   invalidating: 'text-rose-700 dark:text-rose-300',
@@ -46,6 +48,7 @@ export const revalidate = 300
 export default async function ForecastScorecardPage() {
   const [forecasts, analystRun] = await Promise.all([loadForecasts(), loadLatestAnalystRun()])
   const score = scoreForecasts(forecasts)
+  const calibration = calibrateForecasts(forecasts)
   const analystFreshness = analystRun ? analystRunFreshness(analystRun.runDate) : null
   const analystStale = analystFreshness?.stale ?? false
   const nextResolve = forecasts.filter(f => f.status === 'open').map(f => f.resolveBy).sort()[0]
@@ -59,8 +62,12 @@ export default async function ForecastScorecardPage() {
     creator: ORGANIZATION_REF,
     datePublished: FORECAST_EDITION.loggedOn,
     isAccessibleForFree: true,
-    variableMeasured: ['status', 'resolveBy'],
-    hasPart: forecasts.map(f => ({ '@type': 'Claim', name: `${f.id}: ${f.statement}`, text: `${f.statement} (resolve by ${f.resolveBy}, status: ${f.status})` })),
+    variableMeasured: ['probability', 'status', 'resolveBy'],
+    hasPart: forecasts.map(f => ({
+      '@type': 'Claim',
+      name: `${f.id}: ${f.statement}`,
+      text: `${f.statement} (${f.probability !== undefined ? `stated probability ${fmtPct(f.probability)}, ` : ''}resolve by ${f.resolveBy}, status: ${f.status})`,
+    })),
   }
 
   return (
@@ -87,13 +94,14 @@ export default async function ForecastScorecardPage() {
         <div className="overflow-x-auto rounded-2xl border border-border bg-card">
           <table className="w-full min-w-[820px] text-left text-sm">
             <thead className="border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
-              <tr><th className="p-4">#</th><th className="p-4">Horizon</th><th className="p-4">Forecast</th><th className="p-4">Confirms / invalidates</th><th className="p-4">Resolve by</th><th className="p-4">Status</th></tr>
+              <tr><th className="p-4">#</th><th className="p-4">Horizon</th><th className="p-4">Our call</th><th className="p-4">Forecast</th><th className="p-4">Confirms / invalidates</th><th className="p-4">Resolve by</th><th className="p-4">Status</th></tr>
             </thead>
             <tbody>
               {forecasts.map(f => (
                 <tr key={f.id} id={f.id.toLowerCase()} className="border-b border-border last:border-0 align-top">
                   <td className="p-4 font-mono font-semibold">{f.id}</td>
                   <td className="p-4 whitespace-nowrap tabular-nums">{f.horizon}</td>
+                  <td className="p-4 whitespace-nowrap tabular-nums font-semibold">{f.probability !== undefined ? fmtPct(f.probability) : <span className="font-normal text-muted-foreground">—</span>}</td>
                   <td className="p-4 font-medium">{f.statement}{f.resolutionNote ? <p className="mt-2 text-xs text-muted-foreground">{f.resolutionNote}</p> : null}</td>
                   <td className="p-4 text-muted-foreground">{f.indicators}{f.indicatorSignal && f.indicatorSignal !== 'none' && f.indicatorNote ? <p className="mt-2 text-xs"><span className={`font-bold capitalize ${SIGNAL_STYLE[f.indicatorSignal] ?? ''}`}>{f.indicatorSignal}</span>{f.indicatorsCheckedAt ? <span> · checked {fmtDate(f.indicatorsCheckedAt.slice(0, 10))}</span> : null} — {f.indicatorNote}</p> : null}</td>
                   <td className="p-4 whitespace-nowrap tabular-nums">{fmtDate(f.resolveBy)}{f.resolveByBasis === 'horizon' ? <span className="block text-xs text-muted-foreground">end of horizon</span> : null}</td>
@@ -103,6 +111,66 @@ export default async function ForecastScorecardPage() {
             </tbody>
           </table>
         </div>
+
+        {calibration.brier !== null ? (
+          <section className="mt-10 rounded-2xl border border-border bg-card p-7" aria-labelledby="calibration-title">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="calibration-title" className="text-2xl font-bold">Were the probabilities any good?</h2>
+              <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{calibration.scored} graded{calibration.excluded > 0 ? ` · ${calibration.excluded} not scorable` : ''}</p>
+            </div>
+            <p className="mt-4 leading-8 text-muted-foreground">
+              Calling something at 70% and being right is not the same as calling it at 95% and being right. The Brier score measures the gap between the probability we stated and what actually happened, so a confident miss costs more than a hedged one. Lower is better: <strong className="text-foreground tabular-nums">0</strong> is perfect and <strong className="text-foreground tabular-nums">{calibration.referenceBrier}</strong> is what you would score by saying &ldquo;50%&rdquo; to everything.
+            </p>
+
+            <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-border bg-background p-5">
+                <dt className="text-sm text-muted-foreground">Our Brier score</dt>
+                <dd className="mt-2 text-3xl font-bold tabular-nums">{calibration.brier.toFixed(3)}</dd>
+                <dd className="mt-1 text-xs text-muted-foreground">
+                  {calibration.brier < calibration.referenceBrier
+                    ? 'Better than hedging at 50% on everything.'
+                    : calibration.brier > calibration.referenceBrier
+                      ? 'Worse than hedging at 50% on everything. Stated plainly because that is the point of keeping score.'
+                      : 'Exactly what hedging at 50% would have scored.'}
+                </dd>
+              </div>
+              <div className="rounded-xl border border-border bg-background p-5">
+                <dt className="text-sm text-muted-foreground">Coin-flip reference</dt>
+                <dd className="mt-2 text-3xl font-bold tabular-nums text-muted-foreground">{calibration.referenceBrier.toFixed(3)}</dd>
+                <dd className="mt-1 text-xs text-muted-foreground">Saying &ldquo;50%&rdquo; to every forecast, forever.</dd>
+              </div>
+            </dl>
+
+            {calibration.bands.length > 0 ? (
+              <div className="mt-6">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">When we said X, how often were we right?</h3>
+                <div className="mt-3 overflow-x-auto rounded-xl border border-border">
+                  <table className="w-full min-w-[460px] text-left text-sm">
+                    <thead className="border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
+                      <tr><th className="p-3">Stated</th><th className="p-3">Forecasts</th><th className="p-3">Average call</th><th className="p-3">What happened</th></tr>
+                    </thead>
+                    <tbody>
+                      {calibration.bands.map(b => (
+                        <tr key={b.lowerPct} className="border-b border-border last:border-0">
+                          <td className="p-3 whitespace-nowrap tabular-nums font-semibold">{b.lowerPct}&ndash;{b.upperPctExclusive - 1}%</td>
+                          <td className="p-3 tabular-nums">{b.n}</td>
+                          <td className="p-3 tabular-nums">{fmtPct(b.meanProbability)}</td>
+                          <td className="p-3 tabular-nums">{fmtPct(b.observedRate)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ) : null}
+
+            {!calibration.sufficient ? (
+              <p role="note" className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
+                <strong>Too early to read as calibration.</strong> {calibration.scored} graded forecast{calibration.scored === 1 ? '' : 's'} {calibration.scored === 1 ? 'is' : 'are'} a cohort, not a track record. Below {MIN_SCORED_FOR_CALIBRATION} the bands above move on a single outcome, so treat this as the record so far and not as evidence that our probabilities are well tuned.
+              </p>
+            ) : null}
+          </section>
+        ) : null}
 
         {analystRun ? (
           <section className="mt-10 rounded-2xl border border-border bg-card p-7" aria-labelledby="analyst-log-title">
@@ -139,7 +207,9 @@ export default async function ForecastScorecardPage() {
               <li><strong className="text-foreground">Forecasts are evidence-based judgments, not model outputs.</strong> Each one is grounded in the cited evidence in the <Link href="/intelligence/dossier" className="text-primary underline underline-offset-4">Intelligence Dossier</Link>.</li>
               <li><strong className="text-foreground">Resolution is fixed in advance.</strong> Each forecast names the indicators that confirm or invalidate it. Where the forecast does not name a date, the resolve-by date is the end of its stated horizon from the October 2026 edition.</li>
               <li><strong className="text-foreground">Scoring.</strong> Each resolved forecast receives one of four grades — hit, partial, miss, or unresolvable — and the scorecard shows the running count of each. Only a fully correct call is a hit: a partially correct call is marked partial, and a forecast whose measuring source stops publishing is marked unresolvable rather than quietly dropped. The first forecasts resolve in January 2027.</li>
+              <li><strong className="text-foreground">The probability is published with the call, and scored against it.</strong> Every forecast carries the probability we assigned before the outcome was known, so the record can be checked rather than taken on trust. A hit scores 1, a partial 0.5, a miss 0, and the Brier score is the mean squared gap between what we said and what happened — which means a confident miss is punished harder than a hedged one. An unresolvable forecast is excluded from the score rather than counted as a miss, since no ground truth exists to score it against.</li>
               <li><strong className="text-foreground">Indicators are checked by an agent, daily.</strong> An analyst agent reviews each open forecast&rsquo;s confirming and invalidating indicators against the day&rsquo;s classified coverage and posts its read on the ledger. When a forecast resolves, it writes a post-mortem to its memory, and future runs — and future forecasts — are made with those post-mortems in context.</li>
+              <li><strong className="text-foreground">Resolution is automatic, evidenced, and logged.</strong> Once a forecast passes its resolve-by date an agent grades it, and every grade must cite the publication and the figure that settles it — a grade it cannot evidence is refused, and the forecast stays open until it can be. The agent is not shown the probability while grading, so it cannot grade toward the confidence we claimed. Each resolution is appended to a record that later runs cannot rewrite.</li>
               <li><strong className="text-foreground">Nothing is deleted.</strong> Misses stay on the ledger. New editions add forecasts; they do not rewrite old ones.</li>
             </ul>
             <p className="mt-4 text-sm text-muted-foreground">The first grades arrive when the holiday forecasts (F1–F4) resolve in January 2027.</p>
