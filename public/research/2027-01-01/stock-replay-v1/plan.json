@@ -1,0 +1,37 @@
+{
+  "id": "MB-STOCK-001",
+  "version": 1,
+  "date": "2027-01-01",
+  "study": "https://marketplacebeta.com/intelligence/analysis/shopify-inventory-webhook-replay",
+  "question": "Can a late stock snapshot reopen a sold-out offer, even if the newest event wins across the item?",
+  "rival": "One high-water mark per item is sufficient.",
+  "fixture": "Synthetic. One merchant and item. Starting cached quantities A=3 B=2. No other inventory. Independent final count A=0 B=0.",
+  "updates": [
+    [
+      "A",
+      1,
+      6
+    ],
+    [
+      "B",
+      2,
+      4
+    ],
+    [
+      "A",
+      3,
+      0
+    ],
+    [
+      "B",
+      4,
+      0
+    ]
+  ],
+  "cases": [
+    "complete",
+    "omit A3",
+    "omit B4"
+  ],
+  "protocol": "For each case use every permutation of remaining updates once. Compare last arrival, greatest revision on item, greatest revision per location, and final authoritative reread per location. Count positive final totals and location mismatches. Include all orders. Also test both final quantities positive, no stale event, invalid rows and equal revision conflict. No random draw."
+}
