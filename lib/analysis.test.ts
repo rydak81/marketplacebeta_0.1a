@@ -1,4 +1,8 @@
 import { existsSync } from 'node:fs'
+import { editorialCover } from './editorial-covers'
+import { OPERATOR_GUIDES } from './operator-guides'
+import { AI_PLAYBOOKS } from './ai-playbooks'
+import { ANSWER_PAGES } from './answers'
 import { analysisCover } from './analysis/cover'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -189,7 +193,25 @@ describe('original analysis covers', () => {
   it.each(ANALYSIS_ARTICLES)('$slug has an illustrated cover with a text alternative', article => {
     const cover = analysisCover(article)
     expect(cover?.alt.trim()).toBeTruthy()
-    expect(cover?.src).toBeTruthy()
+    expect(cover?.src).toMatch(/\.(?:jpe?g|png)$/i)
     if (cover?.src.startsWith('/')) expect(existsSync(`public${cover.src}`)).toBe(true)
   })
+})
+
+
+describe('team editorial covers', () => {
+  const sections = [
+    ['guides', OPERATOR_GUIDES.map(g => g.slug)],
+    ['ai', AI_PLAYBOOKS.map(p => p.slug)],
+    ['answers', ANSWER_PAGES.map(a => a.slug)],
+    ['fees', ['amazon-holiday-peak-2026', 'tiktok-shop-fee-change-2026']],
+    ['dossier', ['margin-squeeze']],
+  ] as const
+  for (const [desk, slugs] of sections) {
+    it.each([...slugs])(`${desk}/%s has accessible local cover art`, slug => {
+      const cover = editorialCover(desk, slug)
+      expect(cover?.alt.trim()).toBeTruthy()
+      expect(existsSync(`public${cover?.src}`)).toBe(true)
+    })
+  }
 })

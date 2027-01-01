@@ -1,0 +1,151 @@
+/** Copy printed on the approved, article-specific artwork. */
+const descriptions: Record<string, Record<string, string>> = {
+  "analysis": {
+    "2026-marketplace-seller-year-in-review-fee-policy-changes": "A new year of seller fees. One calendar for Etsy, TikTok Shop and Amazon.",
+    "optimize-amazon-listings-for-rufus": "Will Rufus find the fit? Ask the buyer’s question on the exact listing.",
+    "agentic-commerce-protocols-for-sellers": "Who owns checkout? Verify stock, totals, updates and refunds.",
+    "chatgpt-shopping-product-feed-checklist": "One variant, one feed row. Give each size its own price and stock record.",
+    "ebay-authenticity-guarantee-prepaid-labels-jan-18-2027": "The cost of authentication. Model buyer-paid and seller-paid shipping.",
+    "california-sb-1050-ai-performer-disclosure-etsy-listings-2027": "When the model is synthetic. Audit the disclosure and the original product photo.",
+    "ecommerce-news-trends-2026-equal-weighted-archive-audit": "Who gets a vote? Compare headline volume with publisher-weighted coverage.",
+    "amazon-seller-fee-policy-trends-2026-archive-review": "Five costs, different dates. Date each cost before repricing a SKU.",
+    "amazon-returns-processing-fee-2027-size-tiers": "A new tier for returns. Match the return to its actual size tier.",
+    "ai-product-gallery-release-yield": "Is the whole gallery ready? Count complete child-SKU galleries.",
+    "model-alias-catalog-cache-replay": "Did the new model run? Compare cached verdicts with fresh executions.",
+    "walmart-customer-favorites-incentive-ends-jan-31-2027": "When does the discount start? Check when the seller opted in.",
+    "catalog-ai-request-pricing-threshold": "The price of a longer request. Price each request at its own input length.",
+    "cbp-entry-type-13-mandatory-jan-20-2027": "Who files the entry? Trace the entry before the parcel ships.",
+    "amazon-awd-capacity-limits-jan-7-2027": "Will this inbound fit? Count on-hand, open and planned shipments.",
+    "catalog-agent-out-of-order-results": "Which revision passed? Match the result to its SKU, revision and job.",
+    "ai-referral-pilot-ordering-visit-audit": "Can you trace the order? Count distinct ordering visits by source.",
+    "section-301-china-exclusions-expire-jan-9-2027": "Check the entry date. Match the HTS code and the entry time.",
+    "tiktok-shop-high-value-referral-fee-2-9-percent-ends-dec-31-2026": "The high-value fee reset. Model January at the category rate.",
+    "usps-january-2027-price-filing-fuel-surcharge-repricing-fee": "Price the box again. In the filing, $24.30 plus 11% becomes $26.97.",
+    "tiktok-shop-live-auction-referral-fee-ends-dec-31-2026": "After the auction ends. Reprice the next LIVE show at its category rate.",
+    "etsy-share-and-save-6-5-to-4-percent-jan-4-2027": "When the refund changes. Eligible orders move from 6.5% back to 4%.",
+    "ebay-currency-conversion-fee-325-2026": "A fee inside the rate. A change from 3% to 3.25% on converted funds.",
+    "local-ai-catalog-job-speedup-budget": "What gets faster? A 2× faster step only speeds up part of the job.",
+    "foreign-importer-of-record-ctpat-jan-5-2027": "Who imported the shipment? Verify who files the entry before shipment.",
+    "shopping-agent-missing-requirement-test": "Will this actually fit? Two buyers can share a query and need different fits.",
+    "cyber-monday-ai-referral-revenue-per-purchasing-visit": "A visit or a purchase? Separate purchase conversion from revenue per purchasing visit.",
+    "section-301-tariff-proposal-2027-order-early-or-wait": "Order early or wait? Weigh carrying cost against a proposed tariff.",
+    "fba-wfs-unsellable-returns-remove-or-dispose-2026": "Remove or dispose? Compare recovery value with disposal cost.",
+    "product-photo-crop-paired-errors": "What did the crop cut off? Score the same detail before and after the crop.",
+    "amazon-inbound-placement-fee-2026-minimal-vs-optimized-splits": "Split the shipment? Compare placement fees with extra freight.",
+    "catalog-ai-shortlist-coverage": "Was the right variant there? Check retrieval before paying for a better selector.",
+    "computer-agent-benchmark-task-mix": "When task mix flips the rank. Weight the benchmark by your actual workload.",
+    "product-image-ai-commercial-use-review": "Can this image go live? Review the rights and the exact product revision.",
+    "tiktok-shop-vs-etsy-fees-2026-20-50-100": "Two fees on the same sale. Worked US example • $100 sale",
+    "ecommerce-ai-provider-route-audit": "Where did the request go? Trace the primary and fallback provider.",
+    "ebay-trading-card-fees-2026-store-break-even": "When does a Store pay? Measure fee savings against the Store subscription.",
+    "amazon-vs-walmart-referral-fees-2026-where-walmart-is-lower": "One category, two rates. Computers example • Amazon 8% • Walmart 6%",
+    "amazon-2027-fba-fee-changes-storage-low-inventory": "Two dates for FBA costs. Fulfillment and inventory charges follow different dates.",
+    "etsy-fees-on-a-20-sale-2026-shipping-tax-ads": "What remains of $20? Worked US example • $2.35 in fees",
+    "ebay-international-fee-165-eis-2026": "Who ships it abroad? Check whether the order qualifies for eIS.",
+    "amazon-030-minimum-referral-fee-categories-2026": "When the minimum wins. At 15%, a $2 sale reaches the $0.30 floor.",
+    "etsy-vs-ebay-fees-2026-20-50-100": "The same $100 order. Worked US example • Etsy $9.95 • eBay $14",
+    "ebay-guitar-fees-2026-6-7-percent": "Which rate fits the guitar? Check the instrument’s category before pricing.",
+    "etsy-ddp-us-orders-2026-duty-paid-pricing": "Who pays the duty? Recalculate fees after adding duty to the price.",
+    "walmart-wfs-long-term-storage-fees-2026": "When storage steps up. Check the age of each WFS inventory unit.",
+    "ebay-watch-fees-2026-15-percent-to-1000": "A watch, three fee tiers. Apply each rate to its portion of the sale.",
+    "ebay-per-order-fee-2026-under-10": "One cent changes the fee. $10.00 and $10.01 fall on different sides.",
+    "holiday-returns-2026-amazon-walmart-etsy-ebay": "How long is the return window? Work back from each marketplace’s return deadline.",
+    "walmart-new-seller-savings-2026-worth-it": "What is the launch discount worth? Price the eligible sales against launch costs.",
+    "ai-commerce-headlines-are-not-adoption-data": "Headlines or adoption? Measure merchant usage before claiming adoption.",
+    "shopify-ai-channel-fees-chatgpt-checkout-2026": "Can the order finish? Test one product, buyer location and purchase path.",
+    "amazon-holiday-peak-fees-2026-fba-surcharge": "Three clocks on one bill. Separate the shipment, surcharge and storage dates.",
+    "ecommerce-ai-agent-evaluation-final-state-cost": "Did the job actually finish? Verify the change in the system of record.",
+    "shopify-ai-knowledge-base-published-facts-audit": "Can a shopper find the fact? Check publication, accuracy and supporting sources.",
+    "amazon-selling-partner-plugin-approval-record": "Approve the exact SKU. Group by parent. Verify the child and field.",
+    "chatgpt-discovery-metrics-order-ledger": "Can you reconcile the order? Reconcile attributed orders and costs.",
+    "self-hosted-agent-migration-input-completion-check": "Did every input arrive? Confirm the input, tool result and saved output.",
+    "ecommerce-ai-forecast-backtest-cutoff-ledger": "What was known at cutoff? Freeze the history at each forecast date.",
+    "ai-research-headline-origin-audit": "One story, how many sources? Trace repeated reporting to its origin.",
+    "holiday-shipping-cutoffs-2026-small-sellers": "Work back from ship-by. Subtract your handling time from the carrier date.",
+    "tiktok-shop-referral-fee-6-or-8-percent": "Which rate did you pay? Compare the published rate with settlement records.",
+    "ups-fedex-2027-rate-increase-small-sellers": "Price your actual parcel. Use the actual weight, zone and surcharges.",
+    "la-long-beach-rail-backlog-strike-holiday-inventory": "Stock at port or on shelf? Check the fulfillment stock before promoting it.",
+    "eu-3-euro-duty-2-euro-handling-fee-us-sellers": "Count the distinct items. Mixed parcels can change the duty calculation.",
+    "etsy-offsite-ads-fees-2026": "Can you opt out? Check the shop’s 365-day sales history.",
+    "usps-january-2027-price-change-fuel-surcharge": "What will the label cost? Separate the base price from the fuel surcharge.",
+    "usps-foreign-duty-billing-2026": "Who gets the duty bill? Check the destination and duty-paid option.",
+    "de-minimis-suspension-small-sellers-2026": "Before the parcel crosses. Confirm the filer, duty and entry cost.",
+    "ieepa-tariff-refunds-marketplace-sellers": "Whose refund is it? Start with the importer of record.",
+    "q4-2026-holiday-forecasts-marketplace-sellers": "Set a discount floor. Model peak fees before setting the promotion.",
+    "walmart-new-carriers-vs-ship-with-walmart": "Which label carries the risk? Compare label savings with loss and lateness.",
+    "q4-2026-parcel-surcharge-calendar": "Two steps in peak pricing. Match each parcel to its ship date.",
+    "2026-ecommerce-archive-year-in-review": "A busy archive has a bias. Give every publisher an equal vote.",
+    "ai-agent-approval-decision-ledger-test": "Before an agent changes a price. Show the old value, the proposed change and the evidence.",
+    "ai-catalog-retry-cost": "What is a retry worth? Count parser attempts per SKU.",
+    "ai-catalog-variant-sampling": "Twelve checks. Which sizes? Two synthetic samples cover different variants.",
+    "ai-in-ecommerce-2026-agentic-commerce-archive-study": "Coverage can change direction. Raw and source-balanced archive measures diverged.",
+    "ai-inbox-repeatability": "Which tickets keep failing? Track the same scenarios across repeat runs.",
+    "ai-product-photo-hidden-detail-test": "What hides under the tag? A missing product detail calls for another photo.",
+    "ai-report-citation-audit": "Can the report back its claim? Check the arithmetic, source rows and proposed action.",
+    "ai-review-card-pilot-ceiling-result": "When everyone scores perfectly. A perfect synthetic score can hide an easy test.",
+    "bigcommerce-smart-edits-variant-check": "Four requested. Nine selected.. Synthetic promotion • Check the extra variants.",
+    "catalog-ai-review-queue-cutoff": "Will review finish in time? Replay the hours before the upload cutoff.",
+    "ebay-insertion-fee-250-listings-2026": "What uses a free listing? Count renewals and relists as well as new listings.",
+    "ecommerce-freight-parcel-surcharges-2026-archive-review": "What does this address cost? Check the residential surcharge per destination.",
+    "google-ai-share-of-voice-impressions": "A larger share of what? Read impression share alongside the impression count.",
+    "google-merchant-center-multipack-audit": "Twelve pieces. How many packs? Count the manufacturer’s sellable units.",
+    "open-commerce-intelligence-benchmark": "Six requests. Two plausible pairs.. Neither pair established a price winner.",
+    "product-photo-qa-accuracy-trap": "Could a second angle settle it? Photograph the missing detail before the sample leaves.",
+    "shopify-inventory-webhook-replay": "Is it really back in stock? Check the latest count at each eligible location.",
+    "split-order-delivery-test": "Will the whole order arrive? Every item needs a delivery estimate.",
+    "tiktok-shop-weekly-report-mix-test": "Did performance fall or did the mix shift? Replay this week using last week’s view shares."
+  },
+  "guides": {
+    "product-profitability": "What remains of a $30 order? Trace one sale through fees, fulfillment and returns.",
+    "break-even-advertising": "What can you spend on a click? Start with contribution per order.",
+    "adding-a-marketplace": "Can the next channel pay? Test one assortment before committing the catalog."
+  },
+  "ai": {
+    "ai-product-listing-workflow": "Draft from verified facts. Give every listing claim a traceable source.",
+    "ai-weekly-operating-brief": "Which number needs a decision? Reconcile the totals before writing the brief.",
+    "ai-customer-support-drafts": "Can you promise that refund? Ground the draft in the store’s approved policy.",
+    "ai-ad-search-term-review": "Before you cut a search term. Check intent, spend and conversion lag.",
+    "ai-inventory-exception-brief": "Which stock alert needs a human? Separate confirmed inbound from estimated stock.",
+    "ai-product-feed-publication-checklist": "What did the feed actually send? Inspect the final fields, images and provenance.",
+    "build-internal-ecommerce-tool-with-ai": "Test one price file first. Use duplicate SKUs and missing prices in the trial.",
+    "design-agentic-ecommerce-workflow": "Where should the agent pause? Map the decision before giving the workflow permission."
+  },
+  "dossier": {
+    "margin-squeeze": "The 2026 margin squeeze. What changes between gross margin and net?"
+  },
+  "answers": {
+    "etsy-offsite-ads-fee": "When an outside ad earns a fee. Trace the order back to the ad.",
+    "can-i-turn-off-etsy-offsite-ads": "Can this Etsy shop opt out? Start with the shop’s sales history.",
+    "amazon-fba-fees-2027": "Which FBA fee changes when? Check the effective date for each charge.",
+    "how-much-does-amazon-take-from-a-sale": "What does Amazon keep? Separate referral fees from fulfillment.",
+    "ebay-fees-include-shipping-and-tax": "What counts toward the eBay fee? Start with the sale, shipping and tax.",
+    "ebay-per-order-fee": "The fixed fee on a small sale. Check the total on either side of $10.",
+    "how-much-does-walmart-take-from-a-sale": "What does Walmart keep? Start with the product’s referral category.",
+    "walmart-wfs-fees": "What does fulfillment cost? Check weight, dimensions and storage.",
+    "tiktok-shop-seller-fees": "Which TikTok fee applies? Match the category to the settlement.",
+    "how-much-does-etsy-take-from-a-sale": "What does Etsy keep? Count listing, transaction and processing fees.",
+    "ebay-trading-card-fees": "What does selling the card cost? Compare the seller’s Store tier.",
+    "how-much-does-ebay-take-from-a-sale": "What does eBay keep? Check category, selling price and order fee.",
+    "ebay-insertion-fee": "Which listing event counts? A relist can use a listing allowance.",
+    "amazon-returns-processing-fee-2027": "Which return rate applies? Match the product to its size tier.",
+    "ebay-international-fee": "When does the international fee apply? Check who ships the order.",
+    "usps-january-2027-price-change": "What changes on the postal label? Separate base postage from the fuel charge."
+  },
+  "fees": {
+    "amazon-holiday-peak-2026": "What does peak add per unit? Match the FBA rate to size, weight and price band.",
+    "tiktok-shop-fee-change-2026": "Which fee reached the payout? Check the published rate against a clean settlement."
+  }
+}
+
+export type CoverDesk = 'analysis' | 'guides' | 'ai' | 'answers' | 'fees' | 'dossier'
+
+export function editorialCover(desk: CoverDesk, slug: string) {
+  const alt = descriptions[desk]?.[slug]
+  if (!alt) return undefined
+  return { src: `/images/editorial/${desk}/${slug}.jpg`, alt, caption: '' }
+}
+
+export function editorialShareImages(desk: CoverDesk, slug: string) {
+  const cover = editorialCover(desk, slug)
+  return cover ? [{ url: cover.src, alt: cover.alt, width: 1280, height: 670 }] : undefined
+}

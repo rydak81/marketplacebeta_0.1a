@@ -1,3 +1,5 @@
+import { EditorialCover } from '@/components/editorial-cover'
+import { editorialCover } from '@/lib/editorial-covers'
 import type { Metadata } from "next"
 import Link from "next/link"
 import { PremiumSiteHeader } from "@/components/premium-site-header"
@@ -40,6 +42,7 @@ function AnswerCard({ slug }: { slug: string }) {
   const page = ANSWER_PAGES.find(item => item.slug === slug)!
   return (
     <li className="rounded-2xl border border-slate-200 p-5 dark:border-white/10">
+      <EditorialCover cover={editorialCover('answers', slug)} thumbnail />
       <h4 className="text-lg font-bold text-slate-900 dark:text-white">
         <Link href={answerPath(page.slug)} className="underline decoration-sky-400/60 underline-offset-4 hover:decoration-sky-600">{page.question}</Link>
       </h4>

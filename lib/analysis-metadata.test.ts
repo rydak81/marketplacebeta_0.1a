@@ -1,3 +1,4 @@
+import { analysisCover } from './analysis/cover'
 import { existsSync, readFileSync } from 'node:fs'
 import { createElement, type ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -98,7 +99,8 @@ describe('analysis article metadata', () => {
         title: article.seoTitle,
         description: article.metaDescription,
       })
-      const expectedImage = article.cover && /\.(?:jpe?g|png)$/i.test(article.cover.src) ? article.cover.src : '/api/og?'
+      const cover = analysisCover(article)
+      const expectedImage = cover && /\.(?:jpe?g|png)$/i.test(cover.src) ? cover.src : '/api/og?'
       expect(JSON.stringify(meta.openGraph)).toContain(expectedImage)
       expect(JSON.stringify(meta.twitter)).toContain(expectedImage)
     }

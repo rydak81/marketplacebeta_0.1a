@@ -1,3 +1,5 @@
+import { EditorialCover } from '@/components/editorial-cover'
+import { editorialCover, editorialShareImages } from '@/lib/editorial-covers'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = OPERATOR_GUIDES.find(g => g.slug === slug)
   if (!guide) return { title: 'Guide not found | MarketplaceBeta' }
   const title = documentTitle(guide.seoTitle ?? guide.title)
-  return { title, description: guide.description, alternates: { canonical: `/guides/${slug}` }, openGraph: { title, description: guide.description, url: `/guides/${slug}`, type: 'article', publishedTime: GUIDE_PUBLISHED, modifiedTime: GUIDE_UPDATED } }
+  return { title, description: guide.description, alternates: { canonical: `/guides/${slug}` }, openGraph: { title, description: guide.description, url: `/guides/${slug}`, type: 'article', publishedTime: GUIDE_PUBLISHED, modifiedTime: GUIDE_UPDATED, images: editorialShareImages('guides', slug) }, twitter: { card: 'summary_large_image', title, description: guide.description, images: editorialShareImages('guides', slug) } }
 }
 export default async function GuidePage({ params }: Props) {
   const { slug } = await params
@@ -52,6 +54,7 @@ export default async function GuidePage({ params }: Props) {
       </header>
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
         <article className="guide-copy rounded-2xl border border-border bg-card p-6 sm:p-10 editorial-elevated">
+          <EditorialCover cover={editorialCover('guides', slug)} />
           <div className="mb-10 rounded-xl border-l-4 border-blue-600 bg-blue-50 p-5 dark:bg-blue-950/40"><p className="font-bold">The decision</p><p className="mt-2">{guide.takeaway}</p></div>
           <GuideScenarioCalculator key={slug} kind={slug as GuideScenario} />
           {guide.sections.map(section => <section key={section.id} id={section.id} className="mb-10 scroll-mt-48 last:mb-0">

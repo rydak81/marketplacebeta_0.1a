@@ -33,8 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = getAnalysis(slug)
   if (!a) return { title: 'Analysis not found | MarketplaceBeta' }
   const path = `/intelligence/analysis/${slug}`
-  const socialImage = a.cover && /\.(?:jpe?g|png)$/i.test(a.cover.src)
-    ? { url: a.cover.src, alt: a.cover.alt }
+  const cover = analysisCover(a)
+  const socialImage = cover && /\.(?:jpe?g|png)$/i.test(cover.src)
+    ? { url: cover.src, alt: cover.alt }
     : { url: '/api/og?title=' + encodeURIComponent(a.headline) + '&category=' + encodeURIComponent('Analysis'), width: 1200, height: 630 }
   return {
     title: `${a.seoTitle} | MarketplaceBeta`,
