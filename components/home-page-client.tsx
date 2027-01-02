@@ -164,6 +164,8 @@ interface HomePageClientProps {
   initialArticles: NewsArticle[]
   initialBreakingNews: BreakingNews[]
   latestAnalysis: HomepageAnalysisCard[]
+  /** Server-rendered January 2027 fee callout. Kept out of client state so the href is in the first HTML. */
+  januaryCallout: ReactNode
   /** Server-rendered fee and analysis links. Kept out of client state so the hrefs are in the first HTML. */
   feeReferences: ReactNode
 }
@@ -172,6 +174,7 @@ export default function HomePageClient({
   initialArticles,
   initialBreakingNews,
   latestAnalysis,
+  januaryCallout,
   feeReferences,
 }: HomePageClientProps) {
   const { resolvedTheme, setTheme } = useTheme()
@@ -455,6 +458,8 @@ export default function HomePageClient({
           </div>
         }
       />
+
+      {januaryCallout}
 
       {latestAnalysis.length === 0 && <h1 className="mx-auto site-width px-4 pt-5 text-2xl font-bold sm:px-6">Marketplace intelligence</h1>}
       <HomepageLatestAnalysis articles={latestAnalysis} />
