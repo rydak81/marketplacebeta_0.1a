@@ -75,7 +75,17 @@ describe('topic matching', () => {
   it('maps workflows to relevant analysis', () => {
     const rel = (slug: string) => relatedAnalysisForPlaybook(pb(slug)).map(a => a.slug)
     if (getAnalysis('holiday-returns-2026-amazon-walmart-etsy-ebay')) expect(rel('ai-customer-support-drafts')).toContain('holiday-returns-2026-amazon-walmart-etsy-ebay')
-    if (getAnalysis('etsy-offsite-ads-fees-2026')) expect(rel('ai-ad-search-term-review')).toContain('etsy-offsite-ads-fees-2026')
+    // The newest advertising articles can displace older ones from the limited list.
+    if (getAnalysis('etsy-offsite-ads-fees-2026')) {
+      const advertising = pb('ai-ad-search-term-review')
+      expect(articleMatchesTopics(getAnalysis('etsy-offsite-ads-fees-2026')!, AI_WORKFLOW_TOPICS[advertising.category])).toBe(true)
+      const expected = ANALYSIS_ARTICLES
+        .filter(a => articleMatchesTopics(a, AI_WORKFLOW_TOPICS[advertising.category]))
+        .sort((a, b) => b.publishedOn.localeCompare(a.publishedOn))
+        .slice(0, RELATED_ANALYSIS_LIMIT)
+        .map(a => a.slug)
+      expect(rel('ai-ad-search-term-review')).toEqual(expected)
+    }
     for (const a of relatedAnalysisForHub()) expect(a.tags).toContain('AI agents')
   })
 })

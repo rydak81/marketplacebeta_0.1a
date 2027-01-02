@@ -178,6 +178,21 @@ class ResponseContractTests(unittest.TestCase):
                                    "assumption_id": {"type": "string", "enum": ["A", "B", "C"]},
                                    "evidence_id": {"type": "string", "enum": ["R1", "R2", "R3"]}},
                         "conditional_nulls": []}
+            for field, rule in (
+                ('decision', {'type': 'string', 'enum': ['answer', 'hold']}),
+                ('decision', {'type': 'string', 'enum': ['approve', 'reject'], 'nullable': True}),
+                ('assumption_id', {'type': 'integer'}),
+            ):
+                incompatible = copy.deepcopy(contract)
+                incompatible['fields'][field] = rule
+                with self.assertRaisesRegex(ValueError, 'exact nonnullable review fields and enums'):
+                    lab.prepare(root/'incompatible-contract', incompatible)
+                self.assertFalse((root/'incompatible-contract').exists())
+            incompatible = copy.deepcopy(contract)
+            del incompatible['fields']['evidence_id']
+            with self.assertRaisesRegex(ValueError, 'exact nonnullable review fields and enums'):
+                lab.prepare(root/'missing-contract-field', incompatible)
+            self.assertFalse((root/'missing-contract-field').exists())
             study = root / 'new-study'
             manifest = lab.prepare(study, contract)
             self.assertNotEqual(manifest['protocol_version'], lab.VERSION)

@@ -82,6 +82,9 @@ Add the module alongside the lab harness. For future study runners only:
 `instructions-candidate.patch` proposes this addition to lab documentation only.
 `lab-integration-candidate.patch` adds explicit opt-in flags while preserving the
 original default prepare/score behavior. It does not authorize regrading a prior study.
+This fixed review harness accepts only the exact nonnullable `case_id`, `decision`,
+`assumption_id` and `evidence_id` field rules and original label enums at prepare
+time; generic contracts for other tasks must use their own matching scorer.
 For new studies use `lab.py prepare NEW_DIRECTORY --response-contract CONTRACT.json`
 and `lab.py score NEW_DIRECTORY --use-response-contract --audit-directory NEW_AUDIT`.
 The contract's case IDs must match the new packet. A future
@@ -96,4 +99,10 @@ wrong types and labels, duplicate JSON keys, null/hold invariants, immutable CLI
 outputs, partial execution and invalid experiments after completed ingestion.
 Wrong but well-formed quantities remain untouched for the truth scorer to reject.
 No model benchmark, customer data, paid API, database write or publication occurs.
+Integer fields use strict Python JSON token typing: `7` is accepted while `7.0`
+and `7e0` are rejected, even though JSON Schema validators may treat these numbers
+as integers mathematically. Numeric strings and booleans are also rejected. This
+lexical restriction is intentional; the Python validator is authoritative and no
+numeric coercion is performed. Reviewer instructions must state it when using
+integer fields. The review-specific lab integration uses string fields only.
 Repository/artifact licensing still applies; this candidate grants no new rights.
