@@ -1,0 +1,999 @@
+{
+  "id": "MB-CLOCK-001",
+  "version": 1,
+  "synthetic": true,
+  "study": "https://marketplacebeta.com/intelligence/analysis/google-shopping-sale-time-zone",
+  "units": "minutes",
+  "totals": {
+    "offset": {
+      "n": 12,
+      "shifted": 0,
+      "disjoint": 0,
+      "holds": 0,
+      "basic_matches": 12
+    },
+    "utc": {
+      "n": 12,
+      "shifted": 0,
+      "disjoint": 0,
+      "holds": 0,
+      "basic_matches": 12
+    },
+    "missing": {
+      "n": 12,
+      "shifted": 9,
+      "disjoint": 4,
+      "holds": 12,
+      "basic_matches": 12
+    },
+    "wrongZ": {
+      "n": 12,
+      "shifted": 9,
+      "disjoint": 4,
+      "holds": 9,
+      "basic_matches": 12
+    }
+  },
+  "cases": [
+    {
+      "mode": "offset",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-01",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0800",
+        "approved_end": "2027-01-02T13:00-0800",
+        "feed_start": "2027-01-02T09:00-0800",
+        "feed_end": "2027-01-02T13:00-0800"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 240,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "offset",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-02",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0800",
+        "approved_end": "2027-01-02T17:00-0800",
+        "feed_start": "2027-01-02T09:00-0800",
+        "feed_end": "2027-01-02T17:00-0800"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 480,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "offset",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-03",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0800",
+        "approved_end": "2027-01-03T09:00-0800",
+        "feed_start": "2027-01-02T09:00-0800",
+        "feed_end": "2027-01-03T09:00-0800"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 1440,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "offset",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-04",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0500",
+        "approved_end": "2027-01-02T13:00-0500",
+        "feed_start": "2027-01-02T09:00-0500",
+        "feed_end": "2027-01-02T13:00-0500"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 240,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "offset",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-05",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0500",
+        "approved_end": "2027-01-02T17:00-0500",
+        "feed_start": "2027-01-02T09:00-0500",
+        "feed_end": "2027-01-02T17:00-0500"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 480,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "offset",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-06",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0500",
+        "approved_end": "2027-01-03T09:00-0500",
+        "feed_start": "2027-01-02T09:00-0500",
+        "feed_end": "2027-01-03T09:00-0500"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 1440,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "offset",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-07",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0000",
+        "approved_end": "2027-01-02T13:00+0000",
+        "feed_start": "2027-01-02T09:00+0000",
+        "feed_end": "2027-01-02T13:00+0000"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 240,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "offset",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-08",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0000",
+        "approved_end": "2027-01-02T17:00+0000",
+        "feed_start": "2027-01-02T09:00+0000",
+        "feed_end": "2027-01-02T17:00+0000"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 480,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "offset",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-09",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0000",
+        "approved_end": "2027-01-03T09:00+0000",
+        "feed_start": "2027-01-02T09:00+0000",
+        "feed_end": "2027-01-03T09:00+0000"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 1440,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "offset",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-10",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0530",
+        "approved_end": "2027-01-02T13:00+0530",
+        "feed_start": "2027-01-02T09:00+0530",
+        "feed_end": "2027-01-02T13:00+0530"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 240,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "offset",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-11",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0530",
+        "approved_end": "2027-01-02T17:00+0530",
+        "feed_start": "2027-01-02T09:00+0530",
+        "feed_end": "2027-01-02T17:00+0530"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 480,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "offset",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-12",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0530",
+        "approved_end": "2027-01-03T09:00+0530",
+        "feed_start": "2027-01-02T09:00+0530",
+        "feed_end": "2027-01-03T09:00+0530"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 1440,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "utc",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-13",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0800",
+        "approved_end": "2027-01-02T13:00-0800",
+        "feed_start": "2027-01-02T17:00Z",
+        "feed_end": "2027-01-02T21:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 240,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "utc",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-14",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0800",
+        "approved_end": "2027-01-02T17:00-0800",
+        "feed_start": "2027-01-02T17:00Z",
+        "feed_end": "2027-01-03T01:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 480,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "utc",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-15",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0800",
+        "approved_end": "2027-01-03T09:00-0800",
+        "feed_start": "2027-01-02T17:00Z",
+        "feed_end": "2027-01-03T17:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 1440,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "utc",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-16",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0500",
+        "approved_end": "2027-01-02T13:00-0500",
+        "feed_start": "2027-01-02T14:00Z",
+        "feed_end": "2027-01-02T18:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 240,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "utc",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-17",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0500",
+        "approved_end": "2027-01-02T17:00-0500",
+        "feed_start": "2027-01-02T14:00Z",
+        "feed_end": "2027-01-02T22:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 480,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "utc",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-18",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0500",
+        "approved_end": "2027-01-03T09:00-0500",
+        "feed_start": "2027-01-02T14:00Z",
+        "feed_end": "2027-01-03T14:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 1440,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "utc",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-19",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0000",
+        "approved_end": "2027-01-02T13:00+0000",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-02T13:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 240,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "utc",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-20",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0000",
+        "approved_end": "2027-01-02T17:00+0000",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-02T17:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 480,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "utc",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-21",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0000",
+        "approved_end": "2027-01-03T09:00+0000",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-03T09:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 1440,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "utc",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-22",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0530",
+        "approved_end": "2027-01-02T13:00+0530",
+        "feed_start": "2027-01-02T03:30Z",
+        "feed_end": "2027-01-02T07:30Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 240,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "utc",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-23",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0530",
+        "approved_end": "2027-01-02T17:00+0530",
+        "feed_start": "2027-01-02T03:30Z",
+        "feed_end": "2027-01-02T11:30Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 480,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "utc",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-24",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0530",
+        "approved_end": "2027-01-03T09:00+0530",
+        "feed_start": "2027-01-02T03:30Z",
+        "feed_end": "2027-01-03T03:30Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 1440,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "missing",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-25",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0800",
+        "approved_end": "2027-01-02T13:00-0800",
+        "feed_start": "2027-01-02T09:00",
+        "feed_end": "2027-01-02T13:00"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": true,
+      "overlap": 0,
+      "feed_only": 240,
+      "checkout_only": 240,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "missing",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-26",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0800",
+        "approved_end": "2027-01-02T17:00-0800",
+        "feed_start": "2027-01-02T09:00",
+        "feed_end": "2027-01-02T17:00"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": true,
+      "overlap": 0,
+      "feed_only": 480,
+      "checkout_only": 480,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "missing",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-27",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0800",
+        "approved_end": "2027-01-03T09:00-0800",
+        "feed_start": "2027-01-02T09:00",
+        "feed_end": "2027-01-03T09:00"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": true,
+      "overlap": 960,
+      "feed_only": 480,
+      "checkout_only": 480,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "missing",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-28",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0500",
+        "approved_end": "2027-01-02T13:00-0500",
+        "feed_start": "2027-01-02T09:00",
+        "feed_end": "2027-01-02T13:00"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": true,
+      "overlap": 0,
+      "feed_only": 240,
+      "checkout_only": 240,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "missing",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-29",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0500",
+        "approved_end": "2027-01-02T17:00-0500",
+        "feed_start": "2027-01-02T09:00",
+        "feed_end": "2027-01-02T17:00"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": true,
+      "overlap": 180,
+      "feed_only": 300,
+      "checkout_only": 300,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "missing",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-30",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0500",
+        "approved_end": "2027-01-03T09:00-0500",
+        "feed_start": "2027-01-02T09:00",
+        "feed_end": "2027-01-03T09:00"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": true,
+      "overlap": 1140,
+      "feed_only": 300,
+      "checkout_only": 300,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "missing",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-31",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0000",
+        "approved_end": "2027-01-02T13:00+0000",
+        "feed_start": "2027-01-02T09:00",
+        "feed_end": "2027-01-02T13:00"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": true,
+      "overlap": 240,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "missing",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-32",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0000",
+        "approved_end": "2027-01-02T17:00+0000",
+        "feed_start": "2027-01-02T09:00",
+        "feed_end": "2027-01-02T17:00"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": true,
+      "overlap": 480,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "missing",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-33",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0000",
+        "approved_end": "2027-01-03T09:00+0000",
+        "feed_start": "2027-01-02T09:00",
+        "feed_end": "2027-01-03T09:00"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": true,
+      "overlap": 1440,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "missing",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-34",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0530",
+        "approved_end": "2027-01-02T13:00+0530",
+        "feed_start": "2027-01-02T09:00",
+        "feed_end": "2027-01-02T13:00"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": true,
+      "overlap": 0,
+      "feed_only": 240,
+      "checkout_only": 240,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "missing",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-35",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0530",
+        "approved_end": "2027-01-02T17:00+0530",
+        "feed_start": "2027-01-02T09:00",
+        "feed_end": "2027-01-02T17:00"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": true,
+      "overlap": 150,
+      "feed_only": 330,
+      "checkout_only": 330,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "missing",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-36",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0530",
+        "approved_end": "2027-01-03T09:00+0530",
+        "feed_start": "2027-01-02T09:00",
+        "feed_end": "2027-01-03T09:00"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": true,
+      "overlap": 1110,
+      "feed_only": 330,
+      "checkout_only": 330,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "wrongZ",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-37",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0800",
+        "approved_end": "2027-01-02T13:00-0800",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-02T13:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": false,
+      "overlap": 0,
+      "feed_only": 240,
+      "checkout_only": 240,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "wrongZ",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-38",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0800",
+        "approved_end": "2027-01-02T17:00-0800",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-02T17:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": false,
+      "overlap": 0,
+      "feed_only": 480,
+      "checkout_only": 480,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "wrongZ",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-39",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0800",
+        "approved_end": "2027-01-03T09:00-0800",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-03T09:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": false,
+      "overlap": 960,
+      "feed_only": 480,
+      "checkout_only": 480,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "wrongZ",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-40",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0500",
+        "approved_end": "2027-01-02T13:00-0500",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-02T13:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": false,
+      "overlap": 0,
+      "feed_only": 240,
+      "checkout_only": 240,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "wrongZ",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-41",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0500",
+        "approved_end": "2027-01-02T17:00-0500",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-02T17:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": false,
+      "overlap": 180,
+      "feed_only": 300,
+      "checkout_only": 300,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "wrongZ",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-42",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00-0500",
+        "approved_end": "2027-01-03T09:00-0500",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-03T09:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": false,
+      "overlap": 1140,
+      "feed_only": 300,
+      "checkout_only": 300,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "wrongZ",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-43",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0000",
+        "approved_end": "2027-01-02T13:00+0000",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-02T13:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 240,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "wrongZ",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-44",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0000",
+        "approved_end": "2027-01-02T17:00+0000",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-02T17:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 480,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "wrongZ",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-45",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0000",
+        "approved_end": "2027-01-03T09:00+0000",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-03T09:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": true,
+      "missing_offset": false,
+      "overlap": 1440,
+      "feed_only": 0,
+      "checkout_only": 0,
+      "decision": "MATCH"
+    },
+    {
+      "mode": "wrongZ",
+      "minutes": 240,
+      "inputs": {
+        "sku": "MAT-46",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0530",
+        "approved_end": "2027-01-02T13:00+0530",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-02T13:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": false,
+      "overlap": 0,
+      "feed_only": 240,
+      "checkout_only": 240,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "wrongZ",
+      "minutes": 480,
+      "inputs": {
+        "sku": "MAT-47",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0530",
+        "approved_end": "2027-01-02T17:00+0530",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-02T17:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": false,
+      "overlap": 150,
+      "feed_only": 330,
+      "checkout_only": 330,
+      "decision": "HOLD"
+    },
+    {
+      "mode": "wrongZ",
+      "minutes": 1440,
+      "inputs": {
+        "sku": "MAT-48",
+        "approved_cents": "2400",
+        "feed_cents": "2400",
+        "approved_start": "2027-01-02T09:00+0530",
+        "approved_end": "2027-01-03T09:00+0530",
+        "feed_start": "2027-01-02T09:00Z",
+        "feed_end": "2027-01-03T09:00Z"
+      },
+      "price_duration_match": true,
+      "same_window": false,
+      "missing_offset": false,
+      "overlap": 1110,
+      "feed_only": 330,
+      "checkout_only": 330,
+      "decision": "HOLD"
+    }
+  ]
+}

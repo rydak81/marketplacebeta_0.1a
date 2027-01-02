@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 329" width="380" height="329" role="img" aria-labelledby="title desc">
+<title id="title">Minutes of sale time shared with checkout</title>
+<desc id="desc">Synthetic test. Replacing the offset with Z. For four, eight and twenty-four hour sales, respectively, UTC minus eight shares 0, 0 and 960 minutes. Minus five shares 0, 180 and 1140. UTC shares 240, 480 and 1440. Plus five and a half shares 0, 150 and 1110.</desc>
+<rect width="380" height="329" fill="#09172e" rx="12"/>
+<g font-family="Arial,sans-serif" font-weight="bold" fill="white">
+<text x="16" y="31" font-size="19">Minutes shared with checkout</text>
+<text x="16" y="53" font-size="13" fill="#b9d6ff">Synthetic sales • Local clock relabeled as UTC</text>
+<g font-size="15" text-anchor="middle">
+<text x="52" y="84">Offset</text>
+<text x="142" y="84">4 hours</text>
+<text x="232" y="84">8 hours</text>
+<text x="322" y="84">24 hours</text>
+<text x="52" y="124">−08:00</text><rect x="100" y="96" width="84" height="42" rx="5" fill="#923615"/><text data-minute="0" x="142" y="124" font-size="18">0</text>
+<rect x="190" y="96" width="84" height="42" rx="5" fill="#923615"/><text data-minute="0" x="232" y="124" font-size="18">0</text>
+<rect x="280" y="96" width="84" height="42" rx="5" fill="#184788"/><text data-minute="960" x="322" y="124" font-size="18">960</text>
+<text x="52" y="172">−05:00</text><rect x="100" y="144" width="84" height="42" rx="5" fill="#923615"/><text data-minute="0" x="142" y="172" font-size="18">0</text>
+<rect x="190" y="144" width="84" height="42" rx="5" fill="#184788"/><text data-minute="180" x="232" y="172" font-size="18">180</text>
+<rect x="280" y="144" width="84" height="42" rx="5" fill="#184788"/><text data-minute="1140" x="322" y="172" font-size="18">1140</text>
+<text x="52" y="220">+00:00</text><rect x="100" y="192" width="84" height="42" rx="5" fill="#116754"/><text data-minute="240" x="142" y="220" font-size="18">240</text>
+<rect x="190" y="192" width="84" height="42" rx="5" fill="#116754"/><text data-minute="480" x="232" y="220" font-size="18">480</text>
+<rect x="280" y="192" width="84" height="42" rx="5" fill="#116754"/><text data-minute="1440" x="322" y="220" font-size="18">1440</text>
+<text x="52" y="268">+05:30</text><rect x="100" y="240" width="84" height="42" rx="5" fill="#923615"/><text data-minute="0" x="142" y="268" font-size="18">0</text>
+<rect x="190" y="240" width="84" height="42" rx="5" fill="#184788"/><text data-minute="150" x="232" y="268" font-size="18">150</text>
+<rect x="280" y="240" width="84" height="42" rx="5" fill="#184788"/><text data-minute="1110" x="322" y="268" font-size="18">1110</text>
+</g>
+<text x="16" y="310" font-size="13" fill="#d0e1ff">0 = no shared time • Full day = 1,440 minutes</text>
+</g>
+</svg>

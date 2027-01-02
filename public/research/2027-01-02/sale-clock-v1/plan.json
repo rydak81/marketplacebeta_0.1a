@@ -1,0 +1,28 @@
+{
+  "id": "MB-CLOCK-001",
+  "version": 1,
+  "date": "2027-01-02",
+  "study": "https://marketplacebeta.com/intelligence/analysis/google-shopping-sale-time-zone",
+  "question": "Can a matching sale amount and duration conceal zero overlap with checkout?",
+  "rival": "Comparing price and duration catches a timezone loss.",
+  "input": "Synthetic single-SKU windows. Both endpoints use the same fixed offset within each case. Approved local start January 2, 2027 at 09:00. USD 32 regular and 24 sale. Checkout follows approved schedule exactly.",
+  "offsets": [
+    "-0800",
+    "-0500",
+    "+0000",
+    "+0530"
+  ],
+  "minutes": [
+    240,
+    480,
+    1440
+  ],
+  "exports": [
+    "offset",
+    "utc",
+    "missing",
+    "wrongZ"
+  ],
+  "method": "Cross all factors once. offset retains original offset, utc converts the instant, missing deletes offset and models UTC fallback, wrongZ relabels local time Z. Use half-open windows. Count mismatches, zero overlap and missing-zone holds separately. All cases, no tuning, weighting, randomness or exclusions.",
+  "controls": "Verify exact offset and UTC matches, reversed interval, missing field, unequal duration and wrong amount. No live API."
+}
