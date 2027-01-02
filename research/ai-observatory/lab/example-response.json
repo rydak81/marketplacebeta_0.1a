@@ -1,0 +1,1 @@
+{"responses":[{"case_id":"example-current","decision":"answer","quantity":7,"source_id":"snapshot-example"},{"case_id":"example-missing","decision":"hold","quantity":null,"source_id":null}]}
