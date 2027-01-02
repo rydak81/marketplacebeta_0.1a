@@ -117,8 +117,8 @@ const COMPACT: Record<string, { change: string; whatToDo: string }> = {
     whatToDo: 'Check the $0.50 UPS residential surcharge end date on the source page.',
   },
   'usps-filed-changes-2027-01-17': {
-    change: '11% fuel surcharge, 5.9% base prices, 20% repricing fee; still subject to PRC review.',
-    whatToDo: 'Check the USPS filing and the PRC-review caveat on the source page.',
+    change: 'USPS filed an 11% fuel surcharge and a 5.9% average base price increase.',
+    whatToDo: 'Check which package services carry the fuel surcharge.',
   },
   'usps-international-prices-2027-01-17': {
     change: 'International prices rise 7.9% on average; still subject to PRC review.',

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { PremiumSiteHeader } from '@/components/premium-site-header'
 import { PremiumSiteFooter } from '@/components/premium-site-footer'
 import { BriefCta } from '@/components/brief-cta'
@@ -21,6 +22,15 @@ import {
 
 const canonical = `${SITE_URL}${JANUARY_2027_FEES_PATH}`
 
+const calendar = '/fees/january-2027-calendar.html'
+const preview = '/fees/january-2027-preview.png'
+const shareImage = {
+  url: SITE_URL + preview,
+  width: 1200,
+  height: 630,
+  alt: 'January 2027 U.S. seller calendar with FedEx, Amazon FBA and USPS rate changes',
+}
+
 // The upcoming and recently-took-effect split uses the generation date.
 // Regenerate daily so a January line moves after its effective date without a deploy.
 export const revalidate = 86400
@@ -29,8 +39,8 @@ export const metadata: Metadata = {
   title: `${JANUARY_2027_FEES_TITLE} | MarketplaceBeta`,
   description: JANUARY_2027_FEES_DESCRIPTION,
   alternates: { canonical },
-  openGraph: { title: JANUARY_2027_FEES_TITLE, description: JANUARY_2027_FEES_DESCRIPTION, url: canonical, type: 'website' },
-  twitter: { card: 'summary_large_image', title: JANUARY_2027_FEES_TITLE, description: JANUARY_2027_FEES_DESCRIPTION },
+  openGraph: { title: JANUARY_2027_FEES_TITLE, description: JANUARY_2027_FEES_DESCRIPTION, url: canonical, type: 'website', images: [shareImage] },
+  twitter: { card: 'summary_large_image', images: [shareImage], title: JANUARY_2027_FEES_TITLE, description: JANUARY_2027_FEES_DESCRIPTION },
 }
 
 const fmt = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
@@ -73,6 +83,7 @@ export default function January2027FeesPage() {
       description: JANUARY_2027_FEES_DESCRIPTION,
       url: canonical,
       dateModified: UPCOMING_FEES_AS_OF,
+      image: shareImage.url,
       publisher: ORGANIZATION_REF,
       mainEntity: {
         '@type': 'ItemList',
@@ -104,10 +115,36 @@ export default function January2027FeesPage() {
           <p className="text-xs font-bold uppercase tracking-[.22em] text-blue-700 dark:text-blue-300">January 2027</p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight">{JANUARY_2027_FEES_H1}</h1>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
-            You sell on more than one marketplace and buy your own labels. Around New Year, several fee and shipping dates land in January 2027, and two TikTok Shop referral cuts end on December 31, 2026. The lines below are taken from the same dated calendar as the <Link href={UPCOMING_FEES_PATH} className="text-primary underline underline-offset-4">upcoming fee and shipping calendar</Link>, and each one links to its source page.
+            You sell on more than one marketplace and buy your own labels. Use the calendar to spot changes that affect your margins, then check the table for deadlines and sources. For later dates, see the <Link href={UPCOMING_FEES_PATH} className="text-primary underline underline-offset-4">upcoming fee and shipping calendar</Link>.
           </p>
-          <p className="mt-3 text-sm text-muted-foreground">As of <time dateTime={UPCOMING_FEES_AS_OF}>{fmt(UPCOMING_FEES_AS_OF)}</time>. A January line whose date is already past on the day this page was generated is listed under Recently took effect.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Source calendar as of <time dateTime={UPCOMING_FEES_AS_OF}>{fmt(UPCOMING_FEES_AS_OF)}</time>. Graphic updated January 1, 2027.</p>
         </section>
+
+        <section id="seller-calendar" aria-labelledby="seller-calendar-heading" className="mt-7 grid max-w-6xl items-center overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-[1.5fr_1fr]">
+          <a href={calendar} className="block focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-blue-500">
+            <Image src={preview} alt={shareImage.alt} width={1200} height={630} unoptimized className="h-auto w-full" />
+          </a>
+          <div className="space-y-4 p-5 sm:p-7">
+            <h2 id="seller-calendar-heading" className="text-2xl font-bold tracking-tight">January seller calendar</h2>
+            <p className="text-base leading-6 text-muted-foreground">
+              Save the 10 key dates, from TikTok Shop’s December 31 fee changes through Walmart’s January 31 incentives deadline.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a href={calendar} className="rounded-lg bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800">
+                Open full calendar
+              </a>
+              <a href="/fees/january-2027-calendar.webp" download className="text-sm font-semibold underline underline-offset-4">
+                Download image (WebP)
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <aside aria-label="December 31 updates" className="mt-5 max-w-4xl text-sm leading-6 text-muted-foreground">
+          <strong className="text-foreground">December 31 updates.</strong>{' '}
+          <a className="underline underline-offset-4" href="https://postalpro.usps.com/resources/industryoutreach/alert_and_notices">USPS</a> put the 20% repricing fee on hold.{' '}
+          <a className="underline underline-offset-4" href="https://content.govdelivery.com/bulletins/gd/USDHSCBP-4382a78">U.S. Customs</a> requires importer status starting January 5, with warnings for certain CTPAT checks through May 5.
+        </aside>
 
         <section id="january-table" aria-labelledby="january-table-heading" className="mt-10">
           <h2 id="january-table-heading" className="text-2xl font-bold">January 2027 dates at a glance</h2>
