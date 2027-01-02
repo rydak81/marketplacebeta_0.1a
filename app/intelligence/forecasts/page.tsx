@@ -9,6 +9,7 @@ import { JsonLd } from '@/components/json-ld'
 import { UpgradeCta } from '@/components/upgrade-cta'
 import { FORECAST_EDITION, MIN_SCORED_FOR_CALIBRATION, calibrateForecasts, loadForecasts, scoreForecasts, type ForecastStatus } from '@/lib/forecasts'
 import { analystRunFreshness, loadLatestAnalystRun } from '@/lib/analyst'
+import { loadPulseHistory, type Trajectory } from '@/lib/forecast-pulse'
 
 const URL_ = 'https://marketplacebeta.com/intelligence/forecasts'
 const CTA = '/newsletter?source=campaign_forecasts#subscribe'
@@ -43,10 +44,35 @@ const SIGNAL_STYLE: Record<string, string> = {
   mixed: 'text-amber-700 dark:text-amber-300',
 }
 
+const TRAJECTORY_STYLE: Record<Trajectory, string> = {
+  on_track: 'text-emerald-700 dark:text-emerald-300',
+  at_risk: 'text-amber-700 dark:text-amber-300',
+  off_track: 'text-rose-700 dark:text-rose-300',
+  too_early: 'text-muted-foreground',
+}
+
+const TRAJECTORY_LABEL: Record<Trajectory, string> = {
+  on_track: 'On track',
+  at_risk: 'At risk',
+  off_track: 'Off track',
+  too_early: 'Too early to say',
+}
+
+/** "Jan 2027", for labelling a month of readings. */
+const fmtMonth = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' })
+
+const fmtReading = (p: { observedValue: number; observedUnit: string | null }) =>
+  `${p.observedValue}${p.observedUnit ? ` ${p.observedUnit}` : ''}`
+
 export const revalidate = 300
 
 export default async function ForecastScorecardPage() {
   const [forecasts, analystRun] = await Promise.all([loadForecasts(), loadLatestAnalystRun()])
+  // Monthly readings of where each open forecast's metric actually stands.
+  // Only the numerically measurable forecasts have any, so most rows render
+  // without one, and a month with no supporting coverage is simply absent.
+  const pulse = await loadPulseHistory(forecasts.map(f => Number(f.id.slice(1))).filter(Number.isInteger))
   const score = scoreForecasts(forecasts)
   const calibration = calibrateForecasts(forecasts)
   const analystFreshness = analystRun ? analystRunFreshness(analystRun.runDate) : null
@@ -102,7 +128,34 @@ export default async function ForecastScorecardPage() {
                   <td className="p-4 font-mono font-semibold">{f.id}</td>
                   <td className="p-4 whitespace-nowrap tabular-nums">{f.horizon}</td>
                   <td className="p-4 whitespace-nowrap tabular-nums font-semibold">{f.probability !== undefined ? fmtPct(f.probability) : <span className="font-normal text-muted-foreground">—</span>}</td>
-                  <td className="p-4 font-medium">{f.statement}{f.resolutionNote ? <p className="mt-2 text-xs text-muted-foreground">{f.resolutionNote}</p> : null}</td>
+                  <td className="p-4 font-medium">
+                    {f.statement}
+                    {f.resolutionNote ? <p className="mt-2 text-xs text-muted-foreground">{f.resolutionNote}</p> : null}
+                    {(() => {
+                      const readings = pulse.get(Number(f.id.slice(1))) ?? []
+                      const latest = readings[0]
+                      if (!latest) return null
+                      // Oldest first for the trend, newest last, so it reads
+                      // left to right the way a chart would.
+                      const trend = readings.slice(0, 6).reverse()
+                      return (
+                        <p className="mt-2 text-xs font-normal text-muted-foreground">
+                          <span className={`font-bold ${TRAJECTORY_STYLE[latest.trajectory]}`}>{TRAJECTORY_LABEL[latest.trajectory]}</span>
+                          {' · '}
+                          <span className="tabular-nums">{fmtReading(latest)}</span>
+                          {latest.targetValue !== null ? <span className="tabular-nums"> of {latest.targetValue}</span> : null}
+                          {latest.progressPct !== null ? <span className="tabular-nums"> ({Math.round(latest.progressPct)}% of target)</span> : null}
+                          {' · as of '}
+                          {fmtMonth(latest.period)}
+                          {trend.length > 1 ? (
+                            <span className="mt-1 block tabular-nums">
+                              {trend.map(r => `${fmtMonth(r.period)} ${r.observedValue}`).join(' → ')}
+                            </span>
+                          ) : null}
+                        </p>
+                      )
+                    })()}
+                  </td>
                   <td className="p-4 text-muted-foreground">{f.indicators}{f.indicatorSignal && f.indicatorSignal !== 'none' && f.indicatorNote ? <p className="mt-2 text-xs"><span className={`font-bold capitalize ${SIGNAL_STYLE[f.indicatorSignal] ?? ''}`}>{f.indicatorSignal}</span>{f.indicatorsCheckedAt ? <span> · checked {fmtDate(f.indicatorsCheckedAt.slice(0, 10))}</span> : null} — {f.indicatorNote}</p> : null}</td>
                   <td className="p-4 whitespace-nowrap tabular-nums">{fmtDate(f.resolveBy)}{f.resolveByBasis === 'horizon' ? <span className="block text-xs text-muted-foreground">end of horizon</span> : null}</td>
                   <td className="p-4"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${STATUS_STYLE[f.status]}`}>{f.status}</span></td>
@@ -212,6 +265,7 @@ export default async function ForecastScorecardPage() {
               <li><strong className="text-foreground">The probability is published with the call, and scored against it.</strong> Every forecast carries the probability we assigned before the outcome was known, so the record can be checked rather than taken on trust. A hit scores 1, a partial 0.5, a miss 0, and the Brier score is the mean squared gap between what we said and what happened — which means a confident miss is punished harder than a hedged one. An unresolvable forecast is excluded from the score rather than counted as a miss, since no ground truth exists to score it against.</li>
               <li><strong className="text-foreground">Indicators are checked by an agent, daily.</strong> An analyst agent reviews each open forecast&rsquo;s confirming and invalidating indicators against the day&rsquo;s classified coverage and posts its read on the ledger. When a forecast resolves, it writes a post-mortem to its memory, and future runs — and future forecasts — are made with those post-mortems in context.</li>
               <li><strong className="text-foreground">Resolution is automatic, evidenced, and logged.</strong> Once a forecast passes its resolve-by date an agent grades it, and every grade must cite the publication and the figure that settles it — a grade it cannot evidence is refused, and the forecast stays open until it can be. The agent is not shown the probability while grading, so it cannot grade toward the confidence we claimed. Each resolution is appended to a record that later runs cannot rewrite.</li>
+              <li><strong className="text-foreground">Open forecasts are read monthly, where a number exists to read.</strong> A forecast with a single numeric threshold carries a monthly reading of where its metric actually stands, so the months before it resolves show a trajectory rather than silence. A cumulative target is judged against the share of the window elapsed; a rate is compared with its threshold directly, because partial-period pace tells you nothing about a growth rate. Each reading must cite the publication and figure behind it, and a month with no supporting coverage records no reading at all — the gaps are left visible rather than filled in. Forecasts with no single measurable threshold carry no reading, and the monthly figures never revise the probability the call was made at.</li>
               <li><strong className="text-foreground">Nothing is deleted.</strong> Misses stay on the ledger. New editions add forecasts; they do not rewrite old ones.</li>
             </ul>
             <p className="mt-4 text-sm text-muted-foreground">The first grades arrive when the holiday forecasts (F1–F4) resolve in January 2027.</p>
