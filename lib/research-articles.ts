@@ -71,6 +71,8 @@ import { article as a41 } from '@/lib/analysis/articles/ai-confidence-review-que
 
 import { article as a42 } from '@/lib/analysis/articles/shopify-inventory-webhook-replay'
 
+import { article as a43 } from '@/lib/analysis/articles/google-shopping-sale-time-zone'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -116,4 +118,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a40,
   a41,
   a42,
+  a43,
 ]
