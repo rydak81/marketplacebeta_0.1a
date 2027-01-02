@@ -3,6 +3,7 @@ import {
   AT_RISK_TOLERANCE,
   TOO_EARLY_ELAPSED_PCT,
   buildPulsePrompt,
+  measurementWindowFor,
   periodFor,
   progressPct,
   sanitizePulseReadings,
@@ -20,7 +21,8 @@ const target = (
   targetValue: number,
   comparator: TargetComparator = 'gte',
   kind: TargetKind = 'rate',
-): PulseTarget => ({ metricLabel: 'metric', targetValue, comparator, kind, unit: 'percent' })
+  window: { windowStart: string | null; windowEnd: string | null } = { windowStart: null, windowEnd: null },
+): PulseTarget => ({ metricLabel: 'metric', targetValue, comparator, kind, unit: 'percent', ...window })
 
 const forecast = (t: PulseTarget, made = '2026-10-14', resolve = '2027-10-14'): MeasurableForecast => ({
   id: 1,
@@ -109,6 +111,66 @@ describe('trajectoryFor', () => {
     expect(trajectoryFor({ observed: 6, target: ceiling }, 50)).toBe('on_track')
     expect(trajectoryFor({ observed: 8, target: ceiling }, 50)).toBe('on_track')
     expect(trajectoryFor({ observed: 12, target: ceiling }, 50)).toBe('off_track')
+  })
+})
+
+describe('measurementWindowFor', () => {
+  it('uses the period the metric measures, not the forecast dates', () => {
+    const f4 = forecast(
+      target(20, 'gte', 'cumulative', { windowStart: '2026-01-01', windowEnd: '2026-12-31' }),
+      '2026-10-14',
+      '2027-01-31',
+    )
+    expect(measurementWindowFor(f4)).toEqual({ start: '2026-01-01', end: '2026-12-31' })
+  })
+
+  it('falls back to the forecast window when the target states none', () => {
+    // Right for a metric that accrues from publication, like F7 counting deals
+    // signed after the call was made.
+    const f7 = forecast(target(1, 'gte', 'cumulative'), '2026-10-14', '2027-04-30')
+    expect(measurementWindowFor(f7)).toEqual({ start: '2026-10-14', end: '2027-04-30' })
+  })
+})
+
+describe('pacing a cumulative target against its measured period', () => {
+  // F4: full-year 2026 GMV >= $20B, logged 2026-10-14, resolves 2027-01-31.
+  const f4 = forecast(
+    target(20, 'gte', 'cumulative', { windowStart: '2026-01-01', windowEnd: '2026-12-31' }),
+    '2026-10-14',
+    '2027-01-31',
+  )
+  const reading = { forecastId: 1, observedValue: 10, note: 'halfway', evidence: [{ title: TITLES[0], detail: '$10B' }] }
+
+  it('does not call a badly-behind total on track', () => {
+    // 84% of calendar 2026 gone, half the target banked. Pacing this from the
+    // publication date would read ~17% elapsed and publish "on track".
+    const row = toPulseRow(reading, f4, new Date('2026-11-02T00:00:00Z'))
+    expect(row.progressPct).toBeCloseTo(50, 10)
+    expect(row.trajectory).toBe('off_track')
+  })
+
+  it('keeps reading off track after the measured year has ended', () => {
+    // January advances the resolve-by clock but not the measured period, which
+    // is already over: a half-met full-year target cannot recover.
+    expect(toPulseRow(reading, f4, new Date('2027-01-15T00:00:00Z')).trajectory).toBe('off_track')
+  })
+
+  it('still reads on track when the accrual genuinely keeps pace', () => {
+    const onPace = { ...reading, observedValue: 17 }
+    expect(toPulseRow(onPace, f4, new Date('2026-11-02T00:00:00Z')).trajectory).toBe('on_track')
+  })
+
+  it('says too early before the measured period has begun', () => {
+    // F3 measures Cyber Week: Thanksgiving (Nov 26) through Cyber Monday
+    // (Nov 30), as published. Pacing from publication would instead publish
+    // "off track" in October for a week that has not happened.
+    const f3 = forecast(
+      target(2, 'gte', 'rate', { windowStart: '2026-11-26', windowEnd: '2026-11-30' }),
+      '2026-10-14',
+      '2027-01-31',
+    )
+    const row = toPulseRow({ ...reading, observedValue: 0 }, f3, new Date('2026-10-20T00:00:00Z'))
+    expect(row.trajectory).toBe('too_early')
   })
 })
 

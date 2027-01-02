@@ -22,6 +22,8 @@ const FALLBACK_MADE_ON = '2026-10-14'
 
 /** Per measurable forecast, searched across its own measurement window. */
 const TARGETED_PER_FORECAST = 6
+/** Slots reserved for the newest matching coverage, whatever its relevance rank. */
+const RECENT_PER_FORECAST = 3
 /** Total sources offered, after deduping. */
 const MAX_COVERAGE = 80
 
@@ -57,7 +59,7 @@ export async function GET(request: Request) {
     // this layer must not do.
     const { data: rows, error: ledgerError } = await supabase
       .from('intel_forecasts')
-      .select('id, statement, confirming_indicators, invalidating_indicators, outcome, made_on, resolve_by, metric_label, target_value, target_comparator, target_kind, target_unit')
+      .select('id, statement, confirming_indicators, invalidating_indicators, outcome, made_on, resolve_by, metric_label, target_value, target_comparator, target_kind, target_unit, target_window_start, target_window_end')
       .is('outcome', null)
       .not('target_value', 'is', null)
       .order('id', { ascending: true })
@@ -82,6 +84,8 @@ export async function GET(request: Request) {
           comparator: r.target_comparator as TargetComparator,
           kind: r.target_kind as TargetKind,
           unit: r.target_unit,
+          windowStart: r.target_window_start,
+          windowEnd: r.target_window_end,
         },
       }))
       .filter((f) => Number.isFinite(f.target.targetValue) && f.target.targetValue > 0)
@@ -98,21 +102,44 @@ export async function GET(request: Request) {
       measurable.map(async (f) => {
         const query = coverageQueryFor(f)
         if (!query) return []
-        const { data, error } = await supabase
-          .from('articles')
-          .select('title, source_name, ai_summary, summary, published_at')
-          .gte('published_at', `${f.loggedOn}T00:00:00Z`)
-          .lte('published_at', now)
-          .eq('relevant', true)
-          .gte('relevance_score', 50)
-          .textSearch('search_vector', query, { type: 'websearch', config: 'english' })
-          .order('relevance_score', { ascending: false })
-          .limit(TARGETED_PER_FORECAST)
-        if (error) {
-          console.error(`[Pulse] Coverage search failed for forecast ${f.id}:`, error.message)
+        const base = () =>
+          supabase
+            .from('articles')
+            .select('title, source_name, ai_summary, summary, published_at')
+            .gte('published_at', `${f.loggedOn}T00:00:00Z`)
+            .lte('published_at', now)
+            .eq('relevant', true)
+            .gte('relevance_score', 50)
+            .textSearch('search_vector', query, { type: 'websearch', config: 'english' })
+
+        // Two orderings, not one. Relevance alone is a trap here: the question
+        // asked of this coverage is "what is the LATEST reading", but once six
+        // older articles outrank a freshly published figure they hold every
+        // slot in every future run, so the new number never reaches the prompt
+        // and the pulse republishes a stale figure indefinitely. Recency alone
+        // would be just as wrong, dropping the authoritative report for noise.
+        const [byRelevance, byRecency] = await Promise.all([
+          base().order('relevance_score', { ascending: false }).limit(TARGETED_PER_FORECAST),
+          base().order('published_at', { ascending: false }).limit(RECENT_PER_FORECAST),
+        ])
+        const failure = byRelevance.error ?? byRecency.error
+        if (failure) {
+          console.error(`[Pulse] Coverage search failed for forecast ${f.id}:`, failure.message)
           return []
         }
-        return data ?? []
+
+        // Newest first, then alternating, so the most recent figure is present
+        // even when the cap bites, and dedupe keeps an article from spending
+        // two of this forecast's slots.
+        const merged: typeof byRelevance.data = []
+        const seen = new Set<string>()
+        for (const a of interleaveByRank([byRecency.data ?? [], byRelevance.data ?? []])) {
+          if (!a.title || seen.has(a.title)) continue
+          seen.add(a.title)
+          merged.push(a)
+          if (merged.length >= TARGETED_PER_FORECAST) break
+        }
+        return merged
       }),
     )
 
