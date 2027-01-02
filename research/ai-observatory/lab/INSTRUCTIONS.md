@@ -130,3 +130,31 @@ result or material blocker; otherwise keep repeated no-change checks quiet.
 Apply the four-part [Research product standard](../docs/RESEARCH-METHOD.md#research-product-standard--evidence-to-reusable-operator-tools-v1-2026-12-20) to each eligible study. Before execution select the comparative visual and operator decision; after running, produce the full report, verified output, figure specification or actual figure, public-safe downloadable evidence candidate (README, config, code, data/results, hashes, tests and reproduction instructions), and a usable operator tool/checklist/worksheet. Record each component status, reason for any omissions and real artifact links. The existing private storage and publication handoff remain mandatory. No dummy downloads, invented evidence, or publication from Lab. If the experiment is blocked, report the protocol and practical next test without claiming results.
 
 Use the product-photo playbook and issue #276 as structural inspiration: technical replication → geometry variations → synthetic batch → sensitivity/financial scenario → operational QA. Treat its 1,000-SKU mix, hidden-feature frequency, perfect gate and return-rate assumptions as hypothetical inputs, not measurements. Predeclare and test assumptions, effect of imperfect QA, break-even and cash vs P&L accounting; label ROI ratios correctly. Only current official source verification can establish actual platform fee rules. Do not let client approval override product truth. Avoid unreviewed legal clauses. Do not displace a higher-value eligible experiment solely to copy this example.
+
+## Response contracts for newly versioned studies
+
+Keep historical protocols, raw outputs, scorers and validity findings unchanged.
+An envelope failure may originate in the dispatch contract or output; inspect both
+before attributing it to model behavior. A transport repair cannot retrospectively
+make a frozen invalid trial valid.
+
+For each new study freeze response_contract.py, an explicit JSON envelope schema,
+case IDs, field types/labels, reviewer-facing example and normalization policy.
+Predeclare whole-message JSON fence removal and/or top-level array wrapping, or
+require strict output with neither. Never repair answer values, labels, missing
+cases, duplicate IDs or prose. Preserve raw bytes, raw/contract/payload hashes and
+normalization logs, including failures. Validate non-study examples before dispatch.
+Use the contract's accepted output only as input to the frozen factual scorer.
+
+The optional lab.py prepare --response-contract CONTRACT.json flag creates a new
+protocol variant and freezes the contract; score --use-response-contract
+--audit-directory NEW_DIRECTORY verifies it and retains audits. The original
+prepare/score path remains unchanged for original studies. Historical manifests
+without a frozen contract cannot opt in during scoring.
+
+Record desk_status, execution_status and experiment_validity separately in report
+metadata and existing observation conditions. Complete ingestion is compatible
+with an invalid or partial experiment. Protocol-valid execution still requires
+separate interpretation of shared-model, authored-fixture, ceiling and sampling
+limitations; it does not establish model superiority, human benefit or economics.
+

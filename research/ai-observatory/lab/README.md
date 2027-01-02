@@ -48,3 +48,13 @@ combine results from changed case sets. Human benefit remains a separate trial.
 
 See [INSTRUCTIONS.md](INSTRUCTIONS.md) for evidence storage and reporting rules.
 No public posting, production action, new schema or service credentials.
+
+## Response contracts for new study versions
+
+See [RESPONSE-CONTRACT.md](RESPONSE-CONTRACT.md) for the new contract validator,
+raw-output audit and separate execution/validity states. Original pilot commands
+above remain unchanged. New studies can freeze an explicit contract using
+`python lab.py prepare NEW_DIRECTORY --response-contract CONTRACT.json`, then
+score with `python lab.py score NEW_DIRECTORY --use-response-contract --audit-directory NEW_AUDIT`.
+Historical manifests cannot opt in after execution; preserve their original results.
+
