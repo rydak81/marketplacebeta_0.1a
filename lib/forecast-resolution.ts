@@ -132,6 +132,27 @@ export function coverageQueryFor(forecast: ResolvableForecast): string {
 }
 
 /**
+ * Round-robin per-forecast candidate lists, best-ranked first.
+ *
+ * Concatenating them instead would let the context cap fall entirely on the
+ * forecasts that happen to come last: twelve due forecasts offering six
+ * candidates each overflow any sane cap, and a straight concatenation then
+ * drops the final forecasts' evidence wholesale rather than the weakest
+ * candidate of each. Taking every forecast's first candidate before any
+ * forecast's second spreads the loss across the cohort instead.
+ */
+export function interleaveByRank<T>(lists: readonly (readonly T[])[]): T[] {
+  const out: T[] = []
+  const deepest = Math.max(0, ...lists.map((l) => l.length))
+  for (let rank = 0; rank < deepest; rank++) {
+    for (const list of lists) {
+      if (rank < list.length) out.push(list[rank])
+    }
+  }
+  return out
+}
+
+/**
  * The grading prompt. Deliberately carries the statement, indicators and
  * resolve-by date but NOT the probability, so the grade cannot be bent toward
  * the confidence that was claimed.

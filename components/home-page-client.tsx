@@ -4,6 +4,8 @@ import { useState, useEffect, useCallback, useRef, Fragment, useMemo, type React
 import { IntelligenceSpotlight } from "@/components/intelligence-spotlight"
 import { GuideCards } from "@/components/guide-cards"
 import { BriefCta } from "@/components/brief-cta"
+import { HomepageEditions } from "@/components/homepage-editions"
+import { HOLIDAY_HUB_LINK_LABEL, HOLIDAY_HUB_PATH } from "@/lib/holiday-hub"
 import { HomepageLatestAnalysis } from "@/components/homepage-latest-analysis"
 import { trackResourceEvent } from "@/lib/resource-analytics"
 import { BRIEF_CTA_KEYS } from "@/lib/brief-cta"
@@ -457,125 +459,11 @@ export default function HomePageClient({
         }
       />
 
-      <aside className="border-b border-blue-600/20 bg-blue-500/5" aria-label="Open intelligence announcement">
-        <div className="mx-auto site-width flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <p className="text-sm font-medium text-foreground"><span className="font-bold text-primary">MarketplaceBeta is going open source.</span> Connect your AI to our public MCP server and explore the research roadmap.</p>
-          <Link href="/open-intelligence" className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline">Explore Open Intelligence <ArrowRight className="h-4 w-4" /></Link>
-        </div>
-      </aside>
-
       {januaryCallout}
 
-      {/* Editorial masthead */}
-      <section className="editorial-hero border-b border-border bg-card">
-        <div className="mx-auto grid site-width gap-10 px-4 py-8 sm:px-6 md:py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(360px,.9fr)] lg:items-center lg:gap-12">
-          <div>
-            <Link href="/intelligence/dossier" className="mb-5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-blue-600/30 bg-blue-500/10 px-4 py-1.5 text-sm font-semibold text-blue-700 hover:border-blue-600/60 dark:text-blue-300">
-              <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[.68rem] font-bold uppercase tracking-wider text-white">New</span>
-              Intelligence Dossier, Edition 1: The 2026 Margin Squeeze
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-            <p className="mb-5 flex items-center gap-2.5 text-sm font-semibold tracking-wide text-blue-700 dark:text-blue-300">
-              <span className="h-2 w-2 rounded-full bg-blue-600" />Human-led ecommerce intelligence, amplified by AI
-            </p>
-            <h1 className="max-w-4xl text-[2.5rem] font-bold leading-[1.08] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-[3.25rem] dark:text-white">
-              Marketplace intelligence<br className="hidden sm:block" /> that keeps score.
-            </h1>
-            <BriefCta source={BRIEF_CTA_KEYS.homeLatest} className="mt-6 max-w-xl" />
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 md:text-xl dark:text-slate-300">
-              Built by people with years inside ecommerce — and built differently. Underneath the
-              news sits a decision-intelligence system: AI classifies every story into a growing
-              archive of market history, signal detection tracks indicator patterns across
-              platforms and time, and agentic AI research — directed by human judgment — turns it
-              into the dossiers and forecasts we grade in public when they resolve. Every data
-              point deepens the archive, and a human decides what it means — so agencies, brands,
-              and operators get a data-led read on the market, not another headline feed.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" asChild className="h-12 rounded-lg bg-blue-600 px-6 text-base font-semibold text-white hover:bg-blue-700">
-                <Link href="/intelligence/forecasts">See the forecast scorecard<ArrowRight className="ml-2 h-4 w-4" /></Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild className="h-12 rounded-lg border-border bg-card px-6 text-base">
-                <Link href="/intelligence/pressure-index">This week&apos;s Pressure Index</Link>
-              </Button>
-            </div>
-            <p className="mt-5 text-sm text-muted-foreground">
-              Human-led analysis, AI-classified news, and a public scorecard —{" "}
-              <Link href="/editorial-policy" className="font-medium text-primary underline underline-offset-4">read how we work</Link>.
-            </p>
-            {currentUser && personalizationLabel ? <p className="mt-2 text-sm text-muted-foreground">{personalizationLabel}. <Link href="/account" className="font-medium text-primary underline underline-offset-4">Edit your preferences</Link></p> : null}
-          </div>
-          <IntelligenceSpotlight articles={articles} />
-        </div>
-      </section>
-
+      {latestAnalysis.length === 0 && <h1 className="mx-auto site-width px-4 pt-5 text-2xl font-bold sm:px-6">Marketplace intelligence</h1>}
       <HomepageLatestAnalysis articles={latestAnalysis} />
-
-      {feeReferences}
-
-      <section className="border-b border-border bg-background" aria-labelledby="keeps-score-title">
-        <div className="mx-auto site-width px-4 py-10 sm:px-6">
-          <h2 id="keeps-score-title" className="sr-only">How MarketplaceBeta intelligence keeps score</h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            <Link href="/intelligence/dossier" className="rounded-2xl border border-border bg-card p-6 hover:border-blue-600/50">
-              <p className="editorial-eyebrow">Historical archive</p>
-              <p className="mt-3 text-3xl font-bold tabular-nums">8,541 articles</p>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">8,541 articles from 54 sources since March 2026, AI-classified by category, platform and impact. The base for every pattern we report.</p>
-            </Link>
-            <Link href="/intelligence/forecasts" className="rounded-2xl border border-border bg-card p-6 hover:border-blue-600/50">
-              <p className="editorial-eyebrow">Public forecasts</p>
-              <p className="mt-3 text-3xl font-bold tabular-nums">12 logged, graded in public</p>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">Each with the indicators that confirm or kill it and a resolve-by date. Hits and misses stay on the scorecard.</p>
-            </Link>
-            <Link href="/intelligence/pressure-index" className="rounded-2xl border border-border bg-card p-6 hover:border-blue-600/50">
-              <p className="editorial-eyebrow">Evidence labels</p>
-              <p className="mt-3 text-3xl font-bold">Observed · Reported · Hypothesis · Forecast</p>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">Every claim says how we know it. Our weekly Marketplace Pressure Index shows where coverage is building before it becomes the consensus.</p>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-border bg-card" aria-labelledby="why-title">
-        <div className="mx-auto site-width grid gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
-          <div>
-            <p className="editorial-eyebrow">Why this exists</p>
-            <h2 id="why-title" className="mt-3 max-w-xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-              Most news tells you what happened. We built a system to tell you what it means.
-            </h2>
-            <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 dark:text-slate-300">
-              MarketplaceBeta started with a frustration familiar to anyone who has run an
-              ecommerce business: plenty of headlines, very little you could act on. After years
-              operating across Amazon, Walmart, eBay, and the channels in between, we built the
-              resource we always wanted — one that treats the news as data, and research as
-              something you can hold us to.
-            </p>
-            <p className="mt-4 max-w-xl text-base leading-8 text-slate-600 dark:text-slate-300">
-              Every article that enters the archive is classified and scored. Pattern and signal
-              detection run across platforms, categories, and time. Forecasts go on a public
-              scorecard with the indicators that would confirm or kill them — hits and misses
-              stay on the record, so you can judge the next call by how the last ones aged. A
-              resident analyst agent reviews that ledger daily against the new coverage, keeps
-              its own memory, and writes a post-mortem when a forecast resolves — so the next
-              call is made with the record of the last one in view. And the archive underneath
-              is never finished: every new article deepens the market history the pattern
-              detection reads.
-            </p>
-          </div>
-          <div className="grid content-center gap-4">
-            {[
-              { title: "It compounds continuously", text: "Every classified article extends the market history our pattern and signal detection reads, so each new data point lands on more context than the last. The scorecard keeps us honest about the results." },
-              { title: "It reads the market in patterns", text: "Indicator movements, coverage pressure, and historical context across platforms — never a single headline taken at face value." },
-              { title: "It exists to guide decisions", text: "For the agency, the brand, and the operator who needs a defensible, data-led call — with an evidence label saying exactly how we know." },
-            ].map((point) => (
-              <div key={point.title} className="rounded-2xl border border-border bg-background p-6">
-                <h3 className="text-lg font-bold">{point.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-muted-foreground">{point.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HomepageEditions />
 
       {/* Active Filter Indicator — only shows when a filter is active */}
       {selectedCategory !== "all" && (
@@ -1138,6 +1026,82 @@ export default function HomePageClient({
           </aside>
         </div>
       </main>
+
+      <div className="mx-auto grid site-width items-start gap-6 px-4 py-8 sm:px-6 lg:grid-cols-2">
+        <div>
+          <BriefCta source={BRIEF_CTA_KEYS.homeLatest} className="mt-0" />
+          <p className="mt-4 text-sm text-muted-foreground"><Link href="/editorial-policy" className="font-semibold text-primary underline">Our editorial method</Link> · <Link href={HOLIDAY_HUB_PATH} className="text-primary underline">{HOLIDAY_HUB_LINK_LABEL}</Link></p>
+          {currentUser && personalizationLabel ? <p className="mt-2 text-sm text-muted-foreground">{personalizationLabel}. <Link href="/account" className="font-medium text-primary underline">Edit your preferences</Link></p> : null}
+        </div>
+        <IntelligenceSpotlight articles={articles} />
+      </div>
+
+      {feeReferences}
+
+      <section className="border-b border-border bg-background" aria-labelledby="keeps-score-title">
+        <div className="mx-auto site-width px-4 py-10 sm:px-6">
+          <h2 id="keeps-score-title" className="sr-only">How MarketplaceBeta intelligence keeps score</h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            <Link href="/intelligence/dossier" className="rounded-2xl border border-border bg-card p-6 hover:border-blue-600/50">
+              <p className="editorial-eyebrow">Historical archive</p>
+              <p className="mt-3 text-3xl font-bold tabular-nums">8,541 articles</p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">8,541 articles from 54 sources since March 2026, AI-classified by category, platform and impact. The base for every pattern we report.</p>
+            </Link>
+            <Link href="/intelligence/forecasts" className="rounded-2xl border border-border bg-card p-6 hover:border-blue-600/50">
+              <p className="editorial-eyebrow">Public forecasts</p>
+              <p className="mt-3 text-3xl font-bold tabular-nums">12 logged, graded in public</p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">Each with the indicators that confirm or kill it and a resolve-by date. Hits and misses stay on the scorecard.</p>
+            </Link>
+            <Link href="/intelligence/pressure-index" className="rounded-2xl border border-border bg-card p-6 hover:border-blue-600/50">
+              <p className="editorial-eyebrow">Evidence labels</p>
+              <p className="mt-3 text-3xl font-bold">Observed · Reported · Hypothesis · Forecast</p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">Every claim says how we know it. Our weekly Marketplace Pressure Index shows where coverage is building before it becomes the consensus.</p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border bg-card" aria-labelledby="why-title">
+        <div className="mx-auto site-width grid gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+          <div>
+            <p className="editorial-eyebrow">Why this exists</p>
+            <h2 id="why-title" className="mt-3 max-w-xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+              Most news tells you what happened. We built a system to tell you what it means.
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 dark:text-slate-300">
+              MarketplaceBeta started with a frustration familiar to anyone who has run an
+              ecommerce business: plenty of headlines, very little you could act on. After years
+              operating across Amazon, Walmart, eBay, and the channels in between, we built the
+              resource we always wanted — one that treats the news as data, and research as
+              something you can hold us to.
+            </p>
+            <p className="mt-4 max-w-xl text-base leading-8 text-slate-600 dark:text-slate-300">
+              Every article that enters the archive is classified and scored. Pattern and signal
+              detection run across platforms, categories, and time. Forecasts go on a public
+              scorecard with the indicators that would confirm or kill them — hits and misses
+              stay on the record, so you can judge the next call by how the last ones aged. A
+              resident analyst agent reviews that ledger daily against the new coverage, keeps
+              its own memory, and writes a post-mortem when a forecast resolves — so the next
+              call is made with the record of the last one in view. And the archive underneath
+              is never finished: every new article deepens the market history the pattern
+              detection reads.
+            </p>
+          </div>
+          <div className="grid content-center gap-4">
+            {[
+              { title: "It compounds continuously", text: "Every classified article extends the market history our pattern and signal detection reads, so each new data point lands on more context than the last. The scorecard keeps us honest about the results." },
+              { title: "It reads the market in patterns", text: "Indicator movements, coverage pressure, and historical context across platforms — never a single headline taken at face value." },
+              { title: "It exists to guide decisions", text: "For the agency, the brand, and the operator who needs a defensible, data-led call — with an evidence label saying exactly how we know." },
+            ].map((point) => (
+              <div key={point.title} className="rounded-2xl border border-border bg-background p-6">
+                <h3 className="text-lg font-bold">{point.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-muted-foreground">{point.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
 
       <section className="mx-auto site-width px-4 pt-10 sm:px-6" aria-labelledby="fee-tables-title">
         <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">

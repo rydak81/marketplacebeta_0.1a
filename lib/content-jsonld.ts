@@ -6,6 +6,7 @@
  * The publisher is the same Organization as the root layout (`@id`), with the
  * name and the logo already published from /public/icon-192.png.
  */
+import { analysisCover } from './analysis/cover'
 import type { AnalysisArticle } from '@/lib/analysis/types'
 import { jsonLdScriptJson } from '@/lib/json-ld-script'
 import { ORGANIZATION_ID, SITE_URL, organizationJsonLd } from '@/lib/site-jsonld'
@@ -52,11 +53,13 @@ export function analysisCanonicalUrl(slug: string): string {
  */
 export function analysisArticleJsonLd(article: AnalysisArticle): Record<string, unknown>[] {
   const url = analysisCanonicalUrl(article.slug)
+  const cover = analysisCover(article)
   return [
     {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: article.headline,
+      ...(cover && { image: new URL(cover.src, SITE_URL).href }),
       description: article.metaDescription,
       datePublished: article.publishedOn,
       dateModified: article.updatedOn,

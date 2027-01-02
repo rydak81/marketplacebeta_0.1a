@@ -1,3 +1,4 @@
+import { editorialShareImages } from '@/lib/editorial-covers'
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { ANSWER_PAGES, answerPath, getAnswer } from "@/lib/answers"
@@ -27,10 +28,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: page.description,
       url: canonical,
       type: "article",
+      images: editorialShareImages("answers", slug),
       publishedTime: page.sources[0]?.checkedOn,
       modifiedTime: page.sources[0]?.checkedOn,
     },
-    twitter: { card: "summary_large_image", title: page.question, description: page.description },
+    twitter: { images: editorialShareImages("answers", slug), card: "summary_large_image", title: page.question, description: page.description },
   }
 }
 

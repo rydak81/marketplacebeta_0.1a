@@ -1,0 +1,54 @@
+.feature { padding: clamp(.85rem, 2vw, 1.65rem) 0 0; }
+.sectionHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.7rem; }
+.sectionHead h1 { font-size:clamp(1.15rem,2.2vw,1.75rem); font-weight:760; line-height:1.1; letter-spacing:-.04em; }
+.sectionHead a, .read, .action { display:inline-flex; align-items:center; gap:.45rem; font-weight:700; }
+.sectionHead a { min-height:2.75rem; font-size:.85rem; color:var(--primary); }
+.featureFrame { overflow:hidden; border:1px solid #203552; border-radius:1.15rem; background:#071328; color:#f8fafc; }
+.stage { display:grid; touch-action:pan-y pinch-zoom; }
+.slide { grid-area:1/1; min-width:0; visibility:hidden; }
+.slide[data-active="true"] { visibility:visible; }
+.story { display:grid; height:100%; color:inherit; text-decoration:none; }
+.cover { display:block; width:100%; height:auto; align-self:center; aspect-ratio:1280/670; object-fit:contain; background:#040c1b; }
+.storyBody { align-self:center; padding:1rem 1.1rem 1.15rem; min-width:0; }
+.storyBody time, .kicker { display:block; color:#aecded; font-size:.72rem; font-weight:700; letter-spacing:.06em; }
+.storyBody h2 { margin:.38rem 0; font-weight:760; letter-spacing:-.04em; line-height:1.09; font-size:clamp(1.35rem,3vw,2.65rem); text-wrap:balance; }
+.storyBody p { color:#c0ccdf; line-height:1.5; font-size:.93rem; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.read { color:#9ecbff; margin-top:.8rem; font-size:.86rem; }
+.story:hover .read, .promo:hover .action, .sectionHead a:hover { text-decoration:underline; text-underline-offset:3px; }
+.controls { display:flex; align-items:center; gap:.3rem; padding:.18rem .7rem; background:#101f36; border-top:1px solid #2a3e57; }
+.controls button { display:inline-flex; align-items:center; justify-content:center; gap:.43rem; min-width:44px; min-height:44px; border-radius:.45rem; color:white; font-size:.78rem; font-weight:650; cursor:pointer; }
+.controls button:first-child { padding:0 .45rem; }
+.controls button:hover { background:#263a55; }
+.progress { display:flex; align-items:center; gap:4px; margin-left:.25rem; }
+.progress i { width:14px; height:3px; border-radius:3px; background:#51637a; }
+.progress i[data-current="true"] { background:#7ebbff; }
+.position { margin-left:auto; font:600 .78rem/1 ui-monospace,monospace; color:#c3d5ee; padding-right:.35rem; }
+.editions { display:grid; gap:.72rem; padding-block:.8rem 1.15rem; }
+.promo { position:relative; isolation:isolate; display:flex; align-items:center; overflow:hidden; min-width:0; min-height:8.6rem; border-radius:1rem; color:white; text-decoration:none; }
+.dossier { background:#171d28; border:1px solid #49423a; }
+.mcp { background:linear-gradient(115deg,#123c9d,#1645b4 65%,#0c2559); border:1px solid #3167cb; }
+.promo img { position:absolute; z-index:-1; inset:0 0 0 auto; height:100%; width:45%; object-fit:cover; object-position:50% 47%; mask-image:linear-gradient(90deg,transparent,#000 35%); }
+.mcp img { mix-blend-mode:luminosity; opacity:.85; }
+.promo > div { width:72%; padding:.9rem 0 1rem 1.05rem; }
+.kicker { font-size:.65rem; line-height:1.35; letter-spacing:.055em; }
+.dossier .kicker,.dossier .action { color:#ffd08b; }
+.mcp .kicker,.mcp .action { color:#e0eeff; }
+.promo h2 { margin:.35rem 0 .55rem; font-size:clamp(1.12rem,2.25vw,1.9rem); font-weight:750; line-height:1.08; letter-spacing:-.035em; text-wrap:balance; }
+.action { font-size:.78rem; line-height:1.3; }
+.action svg { flex:none; }
+.feature :focus-visible, .promo:focus-visible { outline:3px solid #71bcff; outline-offset:-3px; }
+@media(min-width:700px) {
+  .editions { grid-template-columns:1fr 1fr; gap:1rem; padding-block:1rem 1.5rem; }
+  .promo { min-height:10.5rem; }
+  .promo > div { padding-left:1.35rem; }
+  .story { grid-template-columns:minmax(0,1.38fr) minmax(0,1fr); }
+  .story:has(.storyBody:only-child) { grid-template-columns:1fr; }
+  .storyBody { padding:1.35rem clamp(1.25rem,2.8vw,2.7rem); }
+  .storyBody p { -webkit-line-clamp:3; }
+  .controls { padding-inline:1.15rem; }
+}
+@media(max-width:359px) {
+  .promo > div { width:76%; }
+  .promo img { width:38%; }
+  .storyBody { padding:.9rem; }
+}

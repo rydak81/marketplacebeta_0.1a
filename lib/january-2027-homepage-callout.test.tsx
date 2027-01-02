@@ -113,13 +113,14 @@ describe('January 2027 homepage callout', () => {
     await act(async () => { root.unmount() })
   })
 
-  it('is rendered on the server homepage above the editorial masthead', () => {
+  it('is rendered on the server homepage above the latest analysis section', () => {
     const page = readFileSync(join(process.cwd(), 'app/page.tsx'), 'utf8')
     const home = readFileSync(join(process.cwd(), 'components/home-page-client.tsx'), 'utf8')
     expect(page).toContain('january2027HomepageCalloutVisible()')
     expect(page).toContain('<HomepageJanuary2027Callout')
     expect(page).toContain('januaryCallout=')
     expect(home).toContain('{januaryCallout}')
-    expect(home.indexOf('{januaryCallout}')).toBeLessThan(home.indexOf('Editorial masthead'))
+    expect(home.indexOf('{januaryCallout}')).toBeLessThan(home.indexOf('<HomepageLatestAnalysis'))
+    expect(home.indexOf('<HomepageLatestAnalysis')).toBeLessThan(home.indexOf('<HomepageEditions'))
   })
 })

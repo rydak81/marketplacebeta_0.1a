@@ -3,12 +3,18 @@
  * so loading the catalog does not cycle back through the article files.
  */
 
+export interface AnalysisFigure {
+  src: string
+  alt: string
+  caption: string
+}
+
 export interface AnalysisSection {
   id: string
   title: string
   /** Plain text with optional [label](href) links. */
   paragraphs: string[]
-  figure?: { src: string; alt: string; caption: string }
+  figure?: AnalysisFigure
   bullets?: string[]
   table?: { caption: string; headings: string[]; rows: string[][] }
 }
@@ -40,6 +46,7 @@ export interface AnalysisArticle {
    * Each entry is an analysis slug or a site path such as `/fees/amazon/holiday-peak-2026`.
    */
   newerCoverage?: string[]
+  cover?: AnalysisFigure
   sections: AnalysisSection[]
   sources: { label: string; href: string; context: string }[]
 }

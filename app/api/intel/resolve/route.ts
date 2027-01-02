@@ -6,6 +6,7 @@ import {
   dueForResolution,
   sanitizeResolutions,
   coverageQueryFor,
+  interleaveByRank,
   type ResolvableForecast,
   type ResolutionSource,
 } from '@/lib/forecast-resolution'
@@ -139,9 +140,16 @@ export async function GET(request: Request) {
       }),
     )
 
+    // Targeted evidence is placed before the general recent slice, and
+    // round-robined across the due forecasts, so the cap falls on the weakest
+    // candidate of each forecast rather than wiping out whichever forecasts
+    // come last. A general relevance score ranks seller interest, not
+    // pertinence to a particular forecast, so recent coverage must not be able
+    // to crowd out the one article that settles a grade.
+    //
     // Deduped by title, which is also the citation key the grader must quote.
     const byTitle = new Map<string, ResolutionSource>()
-    for (const a of [...(recentRows ?? []), ...targeted.flat()]) {
+    for (const a of [...interleaveByRank(targeted), ...(recentRows ?? [])]) {
       if (!a.title || byTitle.has(a.title)) continue
       byTitle.set(a.title, {
         title: a.title,
