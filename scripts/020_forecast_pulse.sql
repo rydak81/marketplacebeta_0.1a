@@ -80,7 +80,11 @@ from (values
   -- run to their stated dates, F6 tracks prints across its whole horizon.
   (1,  'US online holiday sales growth, YoY',                        6,   'gte', 'rate',       'percent',           '2026-11-01', '2026-12-31'),
   (2,  'Effective Q4 residential parcel cost inflation for DTC',     8,   'gte', 'rate',       'percent',           '2026-10-01', '2026-12-31'),
-  (3,  'AI-referred retail traffic, YoY multiple during Cyber Week', 2,   'gte', 'rate',       'x',                 '2026-11-24', '2026-12-01'),
+  -- Cyber Week 2026 is Thanksgiving (Nov 26) through Cyber Monday (Nov 30), as
+  -- Adobe defines it and as our own Q4 forecast article publishes it. A wider
+  -- window would put the structured data at odds with the published copy and
+  -- invite a reading taken over the wrong number of days.
+  (3,  'AI-referred retail traffic, YoY multiple during Cyber Week', 2,   'gte', 'rate',       'x',                 '2026-11-26', '2026-11-30'),
   (4,  'TikTok Shop US full-year 2026 GMV',                          20,  'gte', 'cumulative', 'USD billions',      '2026-01-01', '2026-12-31'),
   (6,  'Walmart marketplace growth, YoY',                            40,  'gte', 'rate',       'percent',           null,         null),
   (7,  'Additional top-10 US marketplaces with agent-access deals',  1,   'gte', 'cumulative', 'marketplaces',      null,         null),

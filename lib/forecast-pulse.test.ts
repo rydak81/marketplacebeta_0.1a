@@ -161,10 +161,11 @@ describe('pacing a cumulative target against its measured period', () => {
   })
 
   it('says too early before the measured period has begun', () => {
-    // F3 measures Cyber Week. Pacing from publication would publish "off track"
-    // in October for a week that has not happened.
+    // F3 measures Cyber Week: Thanksgiving (Nov 26) through Cyber Monday
+    // (Nov 30), as published. Pacing from publication would instead publish
+    // "off track" in October for a week that has not happened.
     const f3 = forecast(
-      target(2, 'gte', 'rate', { windowStart: '2026-11-24', windowEnd: '2026-12-01' }),
+      target(2, 'gte', 'rate', { windowStart: '2026-11-26', windowEnd: '2026-11-30' }),
       '2026-10-14',
       '2027-01-31',
     )
