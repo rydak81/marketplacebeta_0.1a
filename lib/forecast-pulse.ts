@@ -63,6 +63,17 @@ export interface PulseTarget {
   comparator: TargetComparator
   kind: TargetKind
   unit: string | null
+  /**
+   * The period the metric measures. This is deliberately NOT the forecast's
+   * publication and resolve-by dates: F4 measures calendar 2026 but was logged
+   * in October 2026, and pacing it from publication would report $10B of a $20B
+   * full-year target as on track in November, when 84% of the measured year is
+   * already spent. Null falls back to the forecast's own window, which is right
+   * only where the metric accrues from publication (F7 counts deals signed
+   * after the call was made).
+   */
+  windowStart: string | null
+  windowEnd: string | null
 }
 
 /**
@@ -111,6 +122,19 @@ export function progressPct(observed: number, target: number): number | null {
  * overshooting, and a malformed or zero-length window reads 100 rather than
  * dividing by zero, since a window with no duration is already over.
  */
+/**
+ * The period the metric actually measures, falling back to the forecast's own
+ * window when the target does not state one.
+ */
+export function measurementWindowFor(
+  forecast: MeasurableForecast,
+): { start: string; end: string } {
+  return {
+    start: forecast.target.windowStart ?? forecast.loggedOn,
+    end: forecast.target.windowEnd ?? forecast.resolveBy,
+  }
+}
+
 export function windowElapsedPct(loggedOn: string, resolveBy: string, asOf: Date = new Date()): number {
   const start = Date.parse(loggedOn)
   const end = Date.parse(resolveBy)
@@ -162,13 +186,14 @@ export function toPulseRow(
   forecast: MeasurableForecast,
   asOf: Date = new Date(),
 ): PulseRow {
+  const measured = measurementWindowFor(forecast)
   return {
     ...reading,
     period: periodFor(asOf),
     progressPct: progressPct(reading.observedValue, forecast.target.targetValue),
     trajectory: trajectoryFor(
       { observed: reading.observedValue, target: forecast.target },
-      windowElapsedPct(forecast.loggedOn, forecast.resolveBy, asOf),
+      windowElapsedPct(measured.start, measured.end, asOf),
     ),
   }
 }
@@ -186,14 +211,20 @@ export function buildPulsePrompt(
   asOf: Date = new Date(),
 ): string {
   const today = asOf.toISOString().slice(0, 10)
-  const items = forecasts.map(f => [
+  const items = forecasts.map(f => {
+    const measured = measurementWindowFor(f)
+    return [
     `Forecast ${f.id}:`,
     `  Statement: ${f.statement}`,
     `  Metric to read: ${f.target.metricLabel}`,
     `  Threshold: ${f.target.comparator === 'gte' ? 'at least' : 'no more than'} ${f.target.targetValue}${f.target.unit ? ` ${f.target.unit}` : ''}`,
-    `  Measurement window: ${f.loggedOn} to ${f.resolveBy}`,
+    // The period the figure must describe, which is not the forecast's own
+    // dates: a full-year-2026 figure is the right reading for F4 even though
+    // the forecast was published in October 2026.
+    `  Measurement window: ${measured.start} to ${measured.end}`,
     `  Where the figure comes from: ${f.confirmingIndicators ?? '(none recorded)'}`,
-  ].join('\n')).join('\n\n')
+    ].join('\n')
+  }).join('\n\n')
 
   const sources = coverage
     .map((c, i) => `${i + 1}. "${c.title}" (${c.sourceName ?? 'unknown source'}, ${c.publishedAt.slice(0, 10)})${c.summary ? ` — ${c.summary}` : ''}`)
