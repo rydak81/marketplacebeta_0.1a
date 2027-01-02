@@ -137,7 +137,7 @@ const COMPACT: Record<string, { change: string; whatToDo: string }> = {
     whatToDo: 'Check the 40 to 50 pound handling change on the source page.',
   },
   'cbp-entry-type-13-2027-01-20': {
-    change: 'Compliance date for mail-entry rules that send covered parcels to Entry Type 13.',
+    change: 'Covered mail parcels need formal entry or, if eligible, Entry Type 13.',
     whatToDo: 'Read the Entry Type 13 compliance date on the source page.',
   },
   'walmart-customer-favorites-2027-01-31': {
