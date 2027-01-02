@@ -21,6 +21,25 @@ const allText = (a: (typeof ANALYSIS_ARTICLES)[number]) => [
   ...a.sections.flatMap(s => [s.title, ...s.paragraphs, ...(s.bullets ?? []), ...(s.table ? [s.table.caption, ...s.table.headings, ...s.table.rows.flat()] : [])]),
 ].join('\n')
 
+/**
+ * Forecast odds belong on the scorecard, where the Brier score and the
+ * reliability bands give them context, not loose in article prose.
+ *
+ * The ban is on a *forecast's* probability, which is why the original
+ * `likelihood of F\d` branch was already forecast-scoped. A bare /probabilit/
+ * was not: these articles also publish measurement experiments whose
+ * methodology genuinely needs the word, and a Brier score over an agent's
+ * stated confidence in a catalog edit is not a forecast's odds. So the
+ * probability branches are tied to a forecast id, while `odds` stays a blanket
+ * ban — no article has had a legitimate use for it.
+ */
+const FORECAST_ODDS = [
+  /\bodds\b/i,
+  /\blikelihood of F\d/i,
+  /probabilit\w*\s+(?:of|for|on|assigned to)\s+F\d/i,
+  /F\d\b[^.]{0,60}?probabilit/i,
+]
+
 const INTERNAL_PREFIXES = ['/intelligence', '/intelligence/forecasts', '/intelligence/dossier', '/intelligence/pressure-index', '/fees', '/newsletter', '/guides', '/tools', '/research', '/answers']
 
 describe('analysis articles', () => {
@@ -67,8 +86,31 @@ describe('analysis articles', () => {
     const ids = new Set(FORECASTS.map(f => f.id))
     for (const a of ANALYSIS_ARTICLES) {
       for (const id of a.forecastIds) expect(ids.has(id)).toBe(true)
-      expect(allText(a)).not.toMatch(/probabilit|\bodds\b|\blikelihood of F\d/i)
+      for (const re of FORECAST_ODDS) expect(allText(a)).not.toMatch(re)
     }
+  })
+
+  it('would still catch a forecast probability leaked into prose', () => {
+    // Narrowing the guard is only safe if it still refuses what it exists to
+    // refuse, so the leak shapes are asserted rather than assumed.
+    for (const leak of [
+      'We put the probability of F4 at 65%.',
+      'F4 carries a stated probability of 65%.',
+      "F4's probability is 65%, our most confident call.",
+      'The likelihood of F4 clearing its bar is high.',
+      'The odds are better than even.',
+      'Probability for F12: 40%.',
+    ]) expect(FORECAST_ODDS.some(re => re.test(leak))).toBe(true)
+  })
+
+  it('allows measurement methodology that needs the word probability', () => {
+    // A Brier score over an agent's stated confidence in a catalog edit is not
+    // a forecast's odds, and explaining it without the word is not possible.
+    for (const legitimate of [
+      'Before that check, p is the agent\u2019s stated probability that the edit is correct, written as a decimal.',
+      'Frozen batch, sampling probabilities and six economic scenarios.',
+      'Statistics Canada \u00b7 Probability sampling',
+    ]) expect(FORECAST_ODDS.some(re => re.test(legitimate))).toBe(false)
   })
 
   it('do not name internal data vendors or the old index abbreviation', () => {

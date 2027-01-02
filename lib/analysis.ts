@@ -9,7 +9,10 @@
  * - Every figure is attributed in the same sentence to our own page or a linked public
  *   source listed in `sources`. Worked examples are labeled hypothetical.
  * - Forecasts are referenced by id and rendered from lib/forecasts.ts as dated calls with
- *   hit/miss status. Never add probabilities or odds.
+ *   hit/miss status. Never state a forecast's probability or odds here: those belong on
+ *   the scorecard, where the Brier score and reliability bands give them context. This
+ *   bans a probability attached to a forecast, not the word itself — a measurement
+ *   experiment may need it to explain its own scoring.
  * - The Marketplace Pressure Index is named in full and its values are not published here.
  * - Inline links use [text](href); internal hrefs start with "/".
  */

@@ -157,7 +157,13 @@ describe('every fee and article template shows exactly one keyed Brief CTA and o
         decisionKeys.push(decision)
         if (isHolidayAnalysis(a)) {
           expect(out).toContain('id="related-reading"')
-          expect(decisionAt).toBeLessThan(out.indexOf('id="related-reading"'))
+          // The Brief CTA follows the related block, matching the eBay and Etsy
+          // articles, where BriefCta renders immediately after the same
+          // </section>. This assertion used to require the reverse, which the
+          // template cannot satisfy: it renders every related block before the
+          // decision CTA. That the CTA sits "at the decision" is already pinned
+          // by the assertion above, that it follows the "The decision" section.
+          expect(out.indexOf('id="related-reading"')).toBeLessThan(decisionAt)
           expect(out).toContain(`href="${HOLIDAY_HUB_PATH}"`)
           expect(out).not.toContain('campaign_holiday_bfcm')
         } else {
