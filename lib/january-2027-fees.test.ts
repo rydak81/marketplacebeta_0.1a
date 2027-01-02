@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { createElement, type ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
@@ -116,6 +117,10 @@ describe('/fees/january-2027 page', () => {
     expect(JANUARY_2027_FEES_DESCRIPTION.length).toBeLessThanOrEqual(160)
     expect(metadata.title).toBe(`${JANUARY_2027_FEES_TITLE} | MarketplaceBeta`)
     expect(String(metadata.title).length).toBeLessThanOrEqual(60)
+    expect(metadata.openGraph?.images).toEqual([expect.objectContaining({
+      url: SITE + '/fees/january-2027-preview.png', width: 1200, height: 630,
+    })])
+    expect(metadata.twitter?.images).toEqual(metadata.openGraph?.images)
     expect(metadata.description).toBe(JANUARY_2027_FEES_DESCRIPTION)
     expect(metadata.alternates?.canonical).toBe(`${SITE}${JANUARY_2027_FEES_PATH}`)
     expect(revalidate).toBe(86400)
@@ -130,6 +135,14 @@ describe('/fees/january-2027 page', () => {
     const { upcoming, recent } = partitionJanuary2027Fees(january, builtOn)
     expect(html).toContain(JANUARY_2027_FEES_H1)
     expect(html).toContain('You sell on more than one marketplace and buy your own labels.')
+    for (const file of ['january-2027-calendar.html', 'january-2027-calendar.webp', 'january-2027-preview.png']) {
+      expect(existsSync('public/fees/' + file)).toBe(true)
+      expect(html).toContain('/fees/' + file)
+    }
+    expect(html).toContain('Open full calendar')
+    expect(html).toContain('Download image')
+    expect(html).toContain('20% repricing fee on hold')
+    expect(html).not.toContain('20% repricing fee applies')
     expect(html).toContain('Date')
     expect(html).toContain('Marketplace/carrier')
     expect(html).toContain('What to do')
