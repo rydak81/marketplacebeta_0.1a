@@ -164,6 +164,15 @@ def prepare(directory, response_contract=None):
     if response_contract is not None:
         from response_contract import validate_contract, canonical, sha256, response_schema
         validate_contract(response_contract)
+        expected_fields = {
+            'case_id': {'type': 'string'},
+            'decision': {'type': 'string', 'enum': ['approve', 'reject']},
+            'assumption_id': {'type': 'string', 'enum': ['A', 'B', 'C']},
+            'evidence_id': {'type': 'string', 'enum': ['R1', 'R2', 'R3']},
+        }
+        if (response_contract['fields'] != expected_fields
+                or response_contract['conditional_nulls']):
+            raise ValueError('Lab contract must use the exact nonnullable review fields and enums')
         if set(response_contract['expected_case_ids']) != {k['case_id'] for k in key}:
             raise ValueError('Contract case IDs must match the frozen packet')
         manifest['protocol_version'] = VERSION + '-response-contract-v1'
