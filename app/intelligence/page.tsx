@@ -1,3 +1,5 @@
+import { EditorialCover } from '@/components/editorial-cover'
+import { analysisCover } from '@/lib/analysis/cover'
 import { ORGANIZATION_REF } from '@/lib/site-jsonld'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -58,6 +60,7 @@ export default async function IntelligencePage({ searchParams }: { searchParams:
         <Link href="/intelligence/analysis" className="text-sm font-bold text-primary">All analysis →</Link>
       </div>
       <ul className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{analysis.map(a => <li key={a.slug}><Link href={`/intelligence/analysis/${a.slug}`} className="editorial-elevated editorial-lift block h-full rounded-xl border border-border bg-card p-6">
+        <EditorialCover cover={analysisCover(a)} thumbnail />
         <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground"><time dateTime={a.publishedOn}>{fmtDate(a.publishedOn)}</time> · {a.readTime}</p>
         <p className="mt-3 text-lg font-bold leading-snug">{a.headline}</p>
         <p className="mt-3 text-sm leading-6 text-muted-foreground">{a.dek}</p>

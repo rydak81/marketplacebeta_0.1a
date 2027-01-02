@@ -1,3 +1,5 @@
+import { EditorialCover } from '@/components/editorial-cover'
+import { editorialCover, editorialShareImages } from '@/lib/editorial-covers'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, BookOpen, Download, LineChart, ShieldCheck } from 'lucide-react'
@@ -15,11 +17,13 @@ export const metadata: Metadata = {
   description:
     'Edition 1 of the MarketplaceBeta Intelligence Dossier: proprietary pattern analysis across 8,500+ classified articles, sourced market evidence, a scored opportunity ranking, and a logged 12-forecast ledger.',
   alternates: { canonical: 'https://marketplacebeta.com/intelligence/dossier' },
+  twitter: { card: 'summary_large_image', images: editorialShareImages('dossier', 'margin-squeeze') },
   openGraph: {
     title: 'Intelligence Dossier: The 2026 Margin Squeeze',
     description: 'What the data says is happening in e-commerce, what is likely next, and what operators should do before it becomes obvious.',
     url: 'https://marketplacebeta.com/intelligence/dossier',
     type: 'article',
+    images: editorialShareImages('dossier', 'margin-squeeze'),
   },
 }
 
@@ -76,6 +80,7 @@ export default function DossierPage() {
           </div>
         </section>
 
+        <EditorialCover cover={editorialCover('dossier', 'margin-squeeze')} />
         <dl className="my-8 grid gap-4 sm:grid-cols-4">
           <div className="editorial-elevated rounded-2xl border border-border bg-card p-5"><dt className="text-sm text-muted-foreground">US e-commerce growth, Q2 2026</dt><dd className="mt-2 text-3xl font-bold tabular-nums">+12.2%</dd><dd className="mt-1 text-xs text-muted-foreground">vs +6.7% total retail · Census</dd></div>
           <div className="editorial-elevated rounded-2xl border border-border bg-card p-5"><dt className="text-sm text-muted-foreground">Median net margin at record gross</dt><dd className="mt-2 text-3xl font-bold tabular-nums">10.6%</dd><dd className="mt-1 text-xs text-muted-foreground">gross 49.5% · eCommerceFuel</dd></div>

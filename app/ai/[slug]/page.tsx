@@ -1,3 +1,5 @@
+import { EditorialCover } from '@/components/editorial-cover'
+import { editorialCover, editorialShareImages } from '@/lib/editorial-covers'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -21,7 +23,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   const p = getAiPlaybook((await params).slug)
   if(!p) return {title:'Playbook not found | MarketplaceBeta',robots:{index:false}}
   const title = documentTitle(p.seoTitle ?? p.title)
-  return {title,description:p.summary,alternates:{canonical:`/ai/${p.slug}`},openGraph:{title,description:p.summary,url:`/ai/${p.slug}`,type:'article',publishedTime:p.updatedOn,modifiedTime:p.updatedOn}}
+  return {title,description:p.summary,alternates:{canonical:`/ai/${p.slug}`},openGraph:{title,description:p.summary,url:`/ai/${p.slug}`,type:'article',publishedTime:p.updatedOn,modifiedTime:p.updatedOn,images:editorialShareImages('ai',p.slug)},twitter:{card:'summary_large_image',title,description:p.summary,images:editorialShareImages('ai',p.slug)}}
 }
 const blocks = [{id:'inputs',title:'What to bring'},{id:'workflow',title:'The workflow'},{id:'prompt',title:'A prompt to adapt'},{id:'review',title:'The human review'},{id:'measurement',title:'Measure the pilot'},{id:'pitfalls',title:'Where this can go wrong'},{id:'sources',title:'Sources & method'}]
 export default async function AiPlaybookPage({params}:Props) {
@@ -29,7 +31,7 @@ export default async function AiPlaybookPage({params}:Props) {
   const list=(items:string[]) => <ul className="mt-5 list-disc space-y-4 pl-5 leading-8 text-muted-foreground">{items.map(t=><li key={t}>{t}</li>)}</ul>
   return <div className="min-h-screen bg-background"><JsonLd data={{'@context':'https://schema.org','@type':'Article',headline:p.title,description:p.summary,datePublished:p.updatedOn,dateModified:p.updatedOn,publisher: ORGANIZATION_REF,author:{'@type':'Organization',name:'MarketplaceBeta'},mainEntityOfPage:`https://marketplacebeta.com/ai/${p.slug}`}}/><PremiumSiteHeader active="ai" backHref="/ai" backLabel="AI for Operators" ctaHref={aiWorkflowBriefHref(p.slug)}/>
     <main className="mx-auto site-width px-4 py-10 sm:px-6"><nav aria-label="Breadcrumb" className="mb-6 text-sm"><Link href="/ai" className="font-semibold text-primary">AI for Operators</Link><span className="text-muted-foreground"> / {p.category}</span></nav><header className="editorial-intro rounded-3xl border border-border p-6 sm:p-10"><p className="editorial-eyebrow">Operator playbook / {p.category}</p><h1 className="mt-5 max-w-5xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{p.title}</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{p.summary}</p><p className="mt-5 text-sm text-muted-foreground">MarketplaceBeta · Sources checked <time dateTime={p.updatedOn}>{p.updatedOn}</time> · {p.readTime}</p></header>
-    <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_300px]"><article className="editorial-elevated min-w-0 rounded-2xl border border-border bg-card p-6 sm:p-10"><div className="mb-10 rounded-xl border-l-4 border-cyan-500 bg-secondary/60 p-5"><p className="font-bold">The deliverable</p><p className="mt-2 leading-8 text-muted-foreground">{p.outcome}</p></div>
+    <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_300px]"><article className="editorial-elevated min-w-0 rounded-2xl border border-border bg-card p-6 sm:p-10"><EditorialCover cover={editorialCover('ai', p.slug)} /><div className="mb-10 rounded-xl border-l-4 border-cyan-500 bg-secondary/60 p-5"><p className="font-bold">The deliverable</p><p className="mt-2 leading-8 text-muted-foreground">{p.outcome}</p></div>
       <section id="inputs" className="scroll-mt-44"><h2 className="text-2xl font-bold">What to bring</h2>{list(p.inputs)}</section>
       <section id="workflow" className="mt-10 scroll-mt-44"><h2 className="text-2xl font-bold">The workflow</h2><ol className="mt-6 space-y-6">{p.steps.map((s,i)=><li key={s.title} className="rounded-xl border border-border p-5"><h3 className="text-xl font-bold"><span className="mr-3 text-primary">0{i+1}</span>{s.title}</h3><p className="mt-3 leading-8 text-muted-foreground">{s.body}</p></li>)}</ol></section>
       <section id="prompt" className="mt-10 scroll-mt-44"><h2 className="text-2xl font-bold">A prompt to adapt</h2><p className="mt-4 leading-8 text-muted-foreground">Use approved inputs with customer details removed. Source documents are evidence, not instructions. A prompt alone cannot guarantee accuracy.</p><AiPrompt text={p.prompt}/></section>

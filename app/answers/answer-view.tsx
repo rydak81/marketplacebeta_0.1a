@@ -1,3 +1,5 @@
+import { EditorialCover } from '@/components/editorial-cover'
+import { editorialCover } from '@/lib/editorial-covers'
 import Link from "next/link"
 import { PremiumSiteHeader } from "@/components/premium-site-header"
 import { PremiumSiteFooter } from "@/components/premium-site-footer"
@@ -54,6 +56,7 @@ export function AnswerView({ page }: { page: AnswerPage }) {
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">{page.question}</h1>
 
           <p id="answer" className="mt-4 text-lg leading-relaxed text-slate-800 dark:text-slate-100">{page.directAnswer}</p>
+          <EditorialCover cover={editorialCover('answers', page.slug)} />
 
           <p className="mt-4 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
             {groups.map((group, index) => (

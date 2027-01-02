@@ -1,3 +1,5 @@
+import { EditorialCover } from '@/components/editorial-cover'
+import { editorialCover, editorialShareImages } from '@/lib/editorial-covers'
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ExternalLink } from "lucide-react"
@@ -44,8 +46,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical },
-  openGraph: { title, description, url: canonical, type: "article", publishedTime: PUBLISHED_ON, modifiedTime: CHECKED_ON },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { title, description, url: canonical, type: "article", images: editorialShareImages("fees", "tiktok-shop-fee-change-2026"), publishedTime: PUBLISHED_ON, modifiedTime: CHECKED_ON },
+  twitter: { images: editorialShareImages("fees", "tiktok-shop-fee-change-2026"), card: "summary_large_image", title, description },
 }
 
 function Cite({ id }: { id: string }) {
@@ -126,6 +128,7 @@ export default function TikTokFeeChange2026Page() {
           cites a TikTok notice, and we couldn&apos;t find one. The one place that settles it for your shop is the referral fee
           line on your own settlement report. The steps are below.
         </p>
+        <EditorialCover cover={editorialCover('fees', "tiktok-shop-fee-change-2026")} />
 
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
           <span>Sources checked {checked}</span>

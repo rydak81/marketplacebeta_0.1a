@@ -20,6 +20,11 @@ export const article: AnalysisArticle = {
     "F12"
   ],
   "newsletterSource": "campaign_kw_google_ai_mode_shopping",
+  "cover": {
+    "src": "/images/analysis-covers/google-ai-mode-shopping-feed-checklist.jpg",
+    "alt": "A blue daypack with a $74 sale tag. In this illustrative example the product feed still lists the same pack at $89.",
+    "caption": "A hypothetical 30-liter daypack. The seller can check the feed price against the sale page before investigating its visibility in AI shopping."
+  },
   "sections": [
     {
       "id": "what-changed",

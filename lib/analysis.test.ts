@@ -1,4 +1,9 @@
 import { existsSync } from 'node:fs'
+import { editorialCover } from './editorial-covers'
+import { OPERATOR_GUIDES } from './operator-guides'
+import { AI_PLAYBOOKS } from './ai-playbooks'
+import { ANSWER_PAGES } from './answers'
+import { analysisCover } from './analysis/cover'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { ANALYSIS_ARTICLES, getAnalysis, latestAnalysis, parseInlineLinks } from '@/lib/analysis'
@@ -157,7 +162,7 @@ describe('newer coverage', () => {
     expect(() => newerCoveragePath('https://example.com/fees')).toThrow(/site path/)
   })
 
-  it('renders the callout under the date on that page only', async () => {
+  it('links from the date to newer coverage after the sources on that page only', async () => {
     const { default: Page } = await import('@/app/intelligence/analysis/[slug]/page')
     const html = renderToStaticMarkup(await Page({ params: Promise.resolve({ slug: 'q4-2026-parcel-surcharge-calendar' }) }))
     const marker = html.indexOf('id="newer-coverage-label"')
@@ -165,7 +170,11 @@ describe('newer coverage', () => {
     expect(dateAt).toBeGreaterThan(-1)
     expect(marker).toBeGreaterThan(html.indexOf('<h1'))
     expect(marker).toBeGreaterThan(dateAt)
-    expect(marker).toBeLessThan(html.indexOf('The decision'))
+    const pointer = html.indexOf('href="#newer-coverage-label"')
+    expect(pointer).toBeGreaterThan(dateAt)
+    expect(pointer).toBeLessThan(html.indexOf('The decision'))
+    expect(html.indexOf('id="sources"')).toBeGreaterThan(pointer)
+    expect(marker).toBeGreaterThan(html.indexOf('id="sources"'))
     expect(html).toContain('>Newer coverage<')
     for (const link of newerCoverageLinks(ANALYSIS_ARTICLES.find(article => article.slug === 'q4-2026-parcel-surcharge-calendar')!, ANALYSIS_ARTICLES)) {
       expect(html).toContain(`href="${link.href}"`)
@@ -177,4 +186,32 @@ describe('newer coverage', () => {
     expect(other).not.toContain('id="newer-coverage-label"')
     expect(other).not.toContain('>Newer coverage<')
   })
+})
+
+
+describe('original analysis covers', () => {
+  it.each(ANALYSIS_ARTICLES)('$slug has an illustrated cover with a text alternative', article => {
+    const cover = analysisCover(article)
+    expect(cover?.alt.trim()).toBeTruthy()
+    expect(cover?.src).toMatch(/\.(?:jpe?g|png)$/i)
+    if (cover?.src.startsWith('/')) expect(existsSync(`public${cover.src}`)).toBe(true)
+  })
+})
+
+
+describe('team editorial covers', () => {
+  const sections = [
+    ['guides', OPERATOR_GUIDES.map(g => g.slug)],
+    ['ai', AI_PLAYBOOKS.map(p => p.slug)],
+    ['answers', ANSWER_PAGES.map(a => a.slug)],
+    ['fees', ['amazon-holiday-peak-2026', 'tiktok-shop-fee-change-2026']],
+    ['dossier', ['margin-squeeze']],
+  ] as const
+  for (const [desk, slugs] of sections) {
+    it.each([...slugs])(`${desk}/%s has accessible local cover art`, slug => {
+      const cover = editorialCover(desk, slug)
+      expect(cover?.alt.trim()).toBeTruthy()
+      expect(existsSync(`public${cover?.src}`)).toBe(true)
+    })
+  }
 })

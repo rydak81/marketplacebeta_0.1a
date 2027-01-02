@@ -1,3 +1,4 @@
+import { EditorialCover } from '@/components/editorial-cover'
 import Link from 'next/link'
 import type { HomepageAnalysisCard } from '@/lib/homepage-latest'
 import { HOLIDAY_HUB_LINK_LABEL, HOLIDAY_HUB_PATH } from '@/lib/holiday-hub'
@@ -22,6 +23,7 @@ export function HomepageLatestAnalysis({ articles }: { articles: HomepageAnalysi
           {articles.map(article => (
             <li key={article.slug}>
               <Link href={article.href} className="editorial-elevated editorial-lift block h-full rounded-xl border border-border bg-card p-6">
+                <EditorialCover cover={article.cover} thumbnail />
                 <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
                   <time dateTime={article.date}>{article.dateLabel}</time>
                 </p>

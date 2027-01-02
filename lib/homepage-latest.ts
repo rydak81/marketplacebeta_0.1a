@@ -1,3 +1,4 @@
+import { analysisCover } from './analysis/cover'
 import { latestAnalysis, type AnalysisArticle } from '@/lib/analysis'
 
 /** Homepage shows the newest handful. A new analysis entry appears here with no manual edit. */
@@ -12,6 +13,7 @@ export interface HomepageAnalysisCard {
   dateLabel: string
   summary: string
   href: string
+  cover?: { src: string; alt: string }
 }
 
 function formatAnalysisDate(iso: string): string {
@@ -40,5 +42,6 @@ export function homepageLatestAnalysis(
     dateLabel: formatAnalysisDate(article.publishedOn),
     summary: article.dek,
     href: `/intelligence/analysis/${article.slug}`,
+    cover: analysisCover(article),
   }))
 }
