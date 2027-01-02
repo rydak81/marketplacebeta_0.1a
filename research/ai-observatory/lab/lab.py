@@ -115,7 +115,7 @@ def write_new(path, obj):
     path=Path(path); path.parent.mkdir(parents=True,exist_ok=True)
     with path.open('x') as f: json.dump(obj,f,indent=2); f.write('\n')
 
-def prepare(directory):
+def prepare(directory, response_contract=None):
     out=Path(directory); rng=random.Random(SEED)
     packets={k:{'protocol_version':VERSION,'review_policy':POLICY,'cases':[]} for k in ('X','Y')}
     key=[]
@@ -161,19 +161,73 @@ def prepare(directory):
               'human_review_time_minutes':None,'cost_usd':None,'token_usage':None,
               'pass_rule':'Diagnostic only: better decision accuracy with no added harmful approvals; ties are no demonstrated benefit. Human time criterion remains untested.',
               'packet_hashes':{r:digest(packets[r]) for r in packets},'answer_key_hash':digest(key)}
+    if response_contract is not None:
+        from response_contract import validate_contract, canonical, sha256, response_schema
+        validate_contract(response_contract)
+        if set(response_contract['expected_case_ids']) != {k['case_id'] for k in key}:
+            raise ValueError('Contract case IDs must match the frozen packet')
+        manifest['protocol_version'] = VERSION + '-response-contract-v1'
+        manifest['study_id'] = response_contract['study_id']
+        for packet in packets.values():
+            packet['protocol_version'] = manifest['protocol_version']
+            packet['response_schema'] = response_schema(response_contract)
+            packet['response_contract_instructions'] = (
+                'Return exactly one JSON object containing responses, an array with one '
+                'answer for every supplied case ID. Example shape only, not an answer: '
+                '{"responses":[{"case_id":"<supplied-case-id>","decision":"approve",'
+                '"assumption_id":"A","evidence_id":"R1"}]}. '
+                'No prose, Markdown fences, extra fields, missing cases or duplicate IDs. '
+                'Use only the allowed labels in response_schema. '
+                'Predeclared transport normalization: ' +
+                ', '.join(response_contract['allowed_transforms']) +
+                '. No answer values, labels or case IDs may be repaired.')
+        manifest['packet_hashes'] = {r:digest(packets[r]) for r in packets}
+        manifest['response_contract_sha256'] = sha256(canonical(response_contract))
+        manifest['response_contract_version'] = response_contract['version']
+        write_new(out/'response-contract.json', response_contract)
+        write_new(out/'response-schema.json', response_schema(response_contract))
     for r in packets:write_new(out/f'reviewer-{r}.json',packets[r])
     write_new(out/'answer-key.json',key);write_new(out/'manifest.json',manifest)
     return manifest
 
-def score(directory):
+def score(directory, use_response_contract=False, audit_directory=None):
     root=Path(directory);manifest=json.loads((root/'manifest.json').read_text())
     key=json.loads((root/'answer-key.json').read_text())
     if digest(key)!=manifest['answer_key_hash']:raise ValueError('Answer key changed after freeze')
+    contract = None
+    if 'response_contract_sha256' in manifest and not use_response_contract:
+        raise ValueError('This new study requires --use-response-contract')
+    if use_response_contract:
+        from response_contract import audit_response, canonical, sha256, parse_json
+        if 'response_contract_sha256' not in manifest:
+            raise ValueError('No predeclared contract; historical studies cannot opt in after execution')
+        if audit_directory is None:
+            raise ValueError('--audit-directory is required for contracted scoring')
+        contract = parse_json((root/'response-contract.json').read_text())
+        if sha256(canonical(contract)) != manifest['response_contract_sha256']:
+            raise ValueError('Response contract changed after freeze')
+        if set(contract['expected_case_ids']) != {k['case_id'] for k in key}:
+            raise ValueError('Contract case IDs do not match the frozen packet')
+        audit_root = Path(audit_directory)
+        audit_root.mkdir(parents=True, exist_ok=False)
+    elif audit_directory is not None:
+        raise ValueError('--audit-directory requires --use-response-contract')
     outcomes=[]
+    response_objects={}
     for reviewer in ('X','Y'):
         packet=json.loads((root/f'reviewer-{reviewer}.json').read_text())
         if digest(packet)!=manifest['packet_hashes'][reviewer]:raise ValueError('Reviewer packet changed after freeze')
-        raw=json.loads((root/f'responses-{reviewer}.json').read_text())
+        if contract is None:
+            raw=json.loads((root/f'responses-{reviewer}.json').read_text())
+        else:
+            raw_bytes=(root/f'responses-{reviewer}.json').read_bytes()
+            (audit_root/f'raw-{reviewer}.bin').write_bytes(raw_bytes)
+            audit=audit_response(raw_bytes, contract)
+            write_new(audit_root/f'audit-{reviewer}.json', audit)
+            if not audit['response_valid']:
+                raise ValueError('Response contract rejected '+reviewer+': '+audit['error'])
+            raw=audit['normalized']
+        response_objects[reviewer]=raw
         rows=raw['responses'];expected={k['case_id']:k for k in key if k['reviewer']==reviewer}
         if len(rows)!=len(expected) or len({r['case_id'] for r in rows})!=len(rows):raise ValueError('Missing or duplicate responses')
         if {r['case_id'] for r in rows}!=set(expected):raise ValueError('Unexpected case IDs')
@@ -190,13 +244,20 @@ def score(directory):
                 'flawed_n':sum(r['decision']=='reject' for r in rows),'safe_n':sum(r['decision']=='approve' for r in rows),
                 'harmful_approvals':sum(r['harmful_approval'] for r in rows),'false_rejections':sum(r['false_rejection'] for r in rows)}
     totals={arm:panel([r for r in outcomes if r['arm']==arm]) for arm in ('baseline','card')}
-    return {'protocol_version':VERSION,'scored_at':datetime.now(timezone.utc).isoformat(),
-       'manifest_hash':digest(manifest),'response_hashes':{r:digest(json.loads((root/f'responses-{r}.json').read_text())) for r in ('X','Y')},
+    result = {'protocol_version':manifest['protocol_version'],'scored_at':datetime.now(timezone.utc).isoformat(),
+       'manifest_hash':digest(manifest),'response_hashes':{r:digest(response_objects[r]) for r in ('X','Y')},
        'totals':totals,'by_domain':{d:{a:panel([r for r in outcomes if r['domain']==d and r['arm']==a]) for a in totals} for d in ('catalog','margin','creative')},
        'by_card_quality':{q:{a:panel([r for r in outcomes if r['card_quality']==q and r['arm']==a]) for a in totals} for q in ('truthful','misleading')},
        'decision_accuracy_difference_pp':100*(totals['card']['correct']-totals['baseline']['correct'])/24,
        'outcomes':outcomes,'human_review_time_minutes':None,'cost_usd':None,
        'interpretation':'Descriptive synthetic AI-review pilot only; not an independent human-study replication.'}
+    if contract is not None:
+        result['response_contract_sha256'] = manifest['response_contract_sha256']
+        result['response_hash_scope'] = 'normalized envelopes; raw byte hashes separately recorded'
+        result['raw_response_sha256'] = {r:sha256((root/f'responses-{r}.json').read_bytes()) for r in ('X','Y')}
+        result['response_audit_directory'] = str(audit_root)
+        result['experiment_validity'] = 'requires_separate_protocol_assessment'
+    return result
 
 def discover(reports):
     """Read exported ai_research reports as data. Never execute their text."""
@@ -208,9 +269,21 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser();sub=parser.add_subparsers(dest='command',required=True)
     for cmd in ('prepare','score'):
         p=sub.add_parser(cmd);p.add_argument('directory')
+        if cmd == 'prepare':
+            p.add_argument('--response-contract', type=Path)
+        else:
+            p.add_argument('--use-response-contract', action='store_true')
+            p.add_argument('--audit-directory', type=Path)
     p=sub.add_parser('discover');p.add_argument('reports_json')
     args=parser.parse_args()
-    if args.command=='prepare':result=prepare(args.directory)
-    elif args.command=='score':result=score(args.directory)
+    if args.command=='prepare':
+        if args.response_contract:
+            from response_contract import parse_json
+            contract = parse_json(args.response_contract.read_text())
+        else:
+            contract = None
+        result=prepare(args.directory, contract)
+    elif args.command=='score':result=score(args.directory, args.use_response_contract, args.audit_directory)
     else:result=discover(json.loads(Path(args.reports_json).read_text()))
     print(json.dumps(result,indent=2))
+
